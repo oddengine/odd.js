@@ -1,0 +1,45 @@
+test/rtc.renegotiation.js
+  s_7a79cc801c28d6::t_bd6cf6fd5cc4d0 58-68,71-81
+test/im.conversation.js
+  s_7a79cc801c28d6::t_b8b0904acbaa95 59-75
+src/rtc/rtc.stats.js
+  s_7a79cc801c28d6::t_d499fac080ee8d 85-106
+src/rtc/rtc.netstream.js
+  s_7a79cc801c28d6::t_bf99875c7fc15c 513,537
+  s_7a79cc801c28d6::t_6e9b99cd6c7909 1801
+  s_7a79cc801c28d6::t_d499fac080ee8d 64,76-79,123,208-210,521,543,579,600,636,993,998,1002,1025-1034,1039-1054,1820-1826
+  s_7a79cc801c28d6::t_dc4879fbd08928 49-63,65-75,80-83,1550-1551
+src/rtc/ui/ui.js
+  s_7a79cc801c28d6::t_b11fb22ca41b87 69-70,661,771,777-778,781-782,790,792-819,821-826,828-840,843,850,864,870,878
+  s_7a79cc801c28d6::t_454adb361e7c6b 26,68,139-142,494-496,510,776,779-780,783-789,849,852-853,857-858,861-863,865-869,871-877,879-886,1036,1648-1652
+  s_7a79cc801c28d6::t_946785e4e619a6 520,568,820,827,851
+  s_7a79cc801c28d6::t_0f89bddbb335b6 791,854-856
+css/odd.brand-tokens.css
+  s_7a79cc801c28d6::t_db7f92345fe186 28,59,90,121,152,183,214,245,276,307,338,369,400,431
+css/odd.glass.css
+  s_7a79cc801c28d6::t_04c70c71df0d21 31,41,55
+css/odd.im.material.css
+  s_7a79cc801c28d6::t_2712214710ff66 4
+css/odd.media.css
+  s_7a79cc801c28d6::t_17c46f42be61d2 241,248-251,258-259,263,268,337,449-463
+src/im/ui/ui.conversation.js
+  s_7a79cc801c28d6::t_24df8c81d24ae1 107,109-114,128-130
+src/rtc/rtc.constraints.js
+  s_7a79cc801c28d6::t_f3acdc4f870120 38,50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "90b9884f8702c74876ab8bc430a8e414b911c144",
+  "prompts": {},
+  "sessions": {
+    "s_7a79cc801c28d6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d888-c622-76b1-b80a-c6076ab1198b",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Spencer <670292548@qq.com>"
+    }
+  }
+}
