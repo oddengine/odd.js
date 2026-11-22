@@ -11,6 +11,8 @@
             'media.first_frame': ['durationMs'],
             'playback.window': ['intervalMs', 'activeMs', 'bufferingMs', 'bufferingStarts', 'bufferMs', 'frames', 'dropped'],
             'transport.state': ['state'],
+            'transport.path': ['localType', 'remoteType', 'protocol', 'changes'],
+            'transport.recovery': ['outcome', 'attempts', 'durationMs'],
             'im.publish': ['durationMs', 'outcome', 'errorCode'],
             'media.window': ['intervalMs', 'stream', 'kind', 'direction', 'bytes', 'packets', 'lost', 'rttMs',
                 'jitterMs', 'frames', 'dropped', 'freezes', 'freezeMs', 'concealedSamples', 'samples',
@@ -166,7 +168,7 @@
         _this.session = function (component) {
             var generation = _generation, scope = '', selected = false, started = _clock(),
                 closed = false, ready = false, first = false, statsAt = 0, previous = new Map(),
-                video = null, frameCallback = null, streamSequence = 0,
+                video = null, frameCallback = null, streamSequence = 0, lastPair, pairChanges = 0,
                 playbackAt = _clock(), windowAt = playbackAt, activeMs = 0, bufferingMs = 0, bufferingStarts = 0,
                 playing = false, waiting = false, seeking = false, visible = !document.hidden,
                 playbackFrames = null, playbackDropped = null;
@@ -257,6 +259,24 @@
                     var now = _clock();
                     if (statsAt && now - statsAt < _this.interval()) { return; }
                     statsAt = now;
+                    // A bundled peer uses one selected ICE pair for all RTP tracks.
+                    var selectedPair;
+                    report.forEach(function (item) {
+                        if (item.type === 'transport' && item.selectedCandidatePairId) {
+                            selectedPair = report.get(item.selectedCandidatePairId) || selectedPair;
+                        } else if (!selectedPair && item.type === 'candidate-pair' && item.nominated && item.state === 'succeeded') {
+                            selectedPair = item;
+                        }
+                    });
+                    if (selectedPair && selectedPair.id !== lastPair) {
+                        if (lastPair) { pairChanges++; }
+                        lastPair = selectedPair.id;
+                        var local = report.get(selectedPair.localCandidateId), remote = report.get(selectedPair.remoteCandidateId);
+                        var types = ['host', 'srflx', 'prflx', 'relay'];
+                        record('transport.path', 'info', { localType: local && types.indexOf(local.candidateType),
+                            remoteType: remote && types.indexOf(remote.candidateType),
+                            protocol: local && ['udp', 'tcp'].indexOf(local.protocol), changes: pairChanges });
+                    }
                     var next = new Map();
                     report.forEach(function (item) {
                         if ((item.type !== 'inbound-rtp' && item.type !== 'outbound-rtp') ||
@@ -270,7 +290,7 @@
                         next.set(item.id, snapshot);
                         if (!before || !(snapshot.timestamp > before.timestamp)) { return; }
                         var transport = item.transportId && report.get(item.transportId),
-                            pair = transport && report.get(transport.selectedCandidatePairId),
+                            pair = (transport && report.get(transport.selectedCandidatePairId)) || selectedPair,
                             rtt = pair && Number.isFinite(pair.currentRoundTripTime) ? pair.currentRoundTripTime * 1000 : undefined;
                         var inbound = item.type === 'inbound-rtp', values = { stream: snapshot.stream, intervalMs: snapshot.timestamp - before.timestamp,
                             kind: item.kind === 'video' ? 1 : 0, direction: inbound ? 0 : 1, rttMs: rtt, jitterMs: item.jitter * 1000 };
@@ -280,12 +300,15 @@
                         values.bytes = delta(inbound ? 'bytesReceived' : 'bytesSent');
                         values.packets = delta(inbound ? 'packetsReceived' : 'packetsSent');
                         values.lost = delta('packetsLost');
-                        values.frames = delta(inbound ? 'framesDecoded' : 'framesEncoded');
-                        values.dropped = delta('framesDropped');
-                        values.freezes = delta('freezeCount');
-                        values.freezeMs = delta('totalFreezesDuration') * 1000;
-                        values.concealedSamples = delta('concealedSamples');
-                        values.samples = delta('totalSamplesReceived');
+                        if (item.kind === 'video') {
+                            values.frames = delta(inbound ? 'framesDecoded' : 'framesEncoded');
+                            values.dropped = delta('framesDropped');
+                            values.freezes = delta('freezeCount');
+                            values.freezeMs = delta('totalFreezesDuration') * 1000;
+                        } else {
+                            values.concealedSamples = delta('concealedSamples');
+                            values.samples = delta('totalSamplesReceived');
+                        }
                         var emitted = delta('jitterBufferEmittedCount'), delay = delta('jitterBufferDelay');
                         if (emitted > 0 && Number.isFinite(delay)) { values.jitterBufferMs = delay * 1000 / emitted; }
                         // Window counters are cheap and needed to distinguish

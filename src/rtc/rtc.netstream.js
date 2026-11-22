@@ -77,6 +77,7 @@
             _candidates = [],
             _candidateBytes = 0,
             _candidatePending = false,
+            _recovery,
             _negotiated = false,
             _sdpTask,
             _sdpOffer,
@@ -541,6 +542,9 @@
         };
 
         _this.renegotiate = function () {
+            if (_recovery && _recovery.busy()) {
+                return Promise.reject({ name: 'InvalidStateError', message: 'ICE recovery is in progress.' });
+            }
             if (_sdpTask) { return _sdpTask; }
             if ((_readyState !== State.PUBLISHING && _readyState !== State.PLAYING) || (!_participant && !_media) || !_location) {
                 return Promise.reject({ name: 'NotSupportedError', message: 'This media endpoint cannot update an existing publication.' });
@@ -1284,7 +1288,8 @@
 
         async function _requestLive(method, url, body, type, etag, deadline, limit) {
             var media = _media;
-            if (!media || url !== (method === 'POST' ? media.url : media.resource) ||
+            var legacyPatch = !media && method === 'PATCH' && _location && url === _location;
+            if ((!legacyPatch && (!media || url !== (method === 'POST' ? media.url : media.resource))) ||
                 _requests.length >= (method === 'DELETE' ? 33 : 32) ||
                 (body !== undefined && (typeof body !== 'string' || body.length > 1048576))) {
                 throw { name: 'InvalidAccessError', message: 'Invalid live media request.' };
@@ -1296,7 +1301,7 @@
             if (deadline <= Date.now()) {
                 throw { name: 'TimeoutError', message: 'Live media request timed out.' };
             }
-            var controller = new AbortController(), headers = media.headers(method), reader,
+            var controller = new AbortController(), headers = legacyPatch ? { Authorization: 'Bearer ' + _token } : media.headers(method), reader,
                 timer = setTimeout(function () { controller.abort(); }, Math.max(1, deadline - Date.now()));
             if (type) {
                 headers['Content-Type'] = type;
@@ -1549,15 +1554,18 @@
             var pc = e.target;
             _logger.log(`onConnectionStateChange: id=${_this.config.id}, stream=${_name}, state=${pc.connectionState}`);
 
-            if (pc === _pc && _quality) {
+            if (pc !== _pc) { return; }
+            _onIceConnectionStateChange(e);
+            if (_quality) {
                 if (pc.connectionState === 'connected') { _quality.ready(); }
                 _quality.event('transport.state', 'trace', {
                     state: ['new', 'connecting', 'connected', 'disconnected', 'failed', 'closed'].indexOf(pc.connectionState),
                 });
-                if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { _quality.fail({}); _quality.close(true); }
+                if (pc.connectionState === 'closed' || (pc.connectionState === 'failed' && !_recovery)) { _quality.fail({}); _quality.close(true); }
             }
             switch (pc.connectionState) {
                 case 'failed':
+                    if (_recovery && ['failed', 'disconnected', 'checking'].includes(pc.iceConnectionState)) { break; }
                 case 'closed':
                     _this.close(pc.connectionState);
                     break;
@@ -1566,11 +1574,28 @@
 
         function _onIceConnectionStateChange(e) {
             var pc = e.target;
-            _logger.log(`onIceConnectionStateChange: id=${_this.config.id}, stream=${_name}, state=${pc.iceConnectionState}`);
+            if (pc !== _pc || !_negotiated || !_location) { return; }
+            if (!_recovery) {
+                _recovery = new utils.IceRecovery(pc, {
+                    available: function () { return !_sdpTask && !_sdpOffer && !_candidatePending; },
+                    begin: function () { _candidates = []; _candidateBytes = 0; },
+                    patch: async function (body) {
+                        var args = ['PATCH', _location, body, 'application/trickle-ice-sdpfrag', '*',
+                            Date.now() + _this.config.timeout, 65536];
+                        var res = _participant ? await _participant.send(...args) : await _requestLive(...args);
+                        return { status: res.status, etag: res.headers.get('ETag'), type: res.headers.get('Content-Type'), body: res.body };
+                    },
+                    commit: function (etag) { _etag = etag; },
+                    flush: _flushCandidates,
+                    observe: function (metrics) { if (_quality) { _quality.event('transport.recovery', 'info', metrics); } },
+                    failed: function () { if (_quality) { _quality.fail({}); } _this.close('ICE recovery exhausted.'); },
+                });
+            }
+            _recovery.changed();
         }
 
         function _onIceCandidate(e) {
-            if (_this.config.trickle !== true || _readyState === State.CLOSING || _readyState === State.CLOSED) {
+            if (e.target !== _pc || _this.config.trickle !== true || _readyState === State.CLOSING || _readyState === State.CLOSED) {
                 return;
             }
             var candidate = e.candidate;
@@ -1596,7 +1621,7 @@
         }
 
         async function _flushCandidates() {
-            if (!_negotiated || !_location || _candidatePending || _sdpTask) {
+            if (!_negotiated || !_location || _candidatePending || _sdpTask || (_recovery && _recovery.busy())) {
                 return;
             }
             _candidatePending = true;
@@ -1770,6 +1795,7 @@
                 case State.PUBLISHING:
                 case State.PLAYING:
                     _readyState = State.CLOSING;
+                    if (_recovery) { _recovery.close(); _recovery = null; }
                     if (_quality) { _quality.close(false); _quality = null; }
                     if (_writer) { _writer.close(); }
                     _captures.forEach(function (capture) {

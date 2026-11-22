@@ -73,6 +73,7 @@
             _stats,
             _candidates,
             _candidateTask = null,
+            _recovery,
             _operation,
             _busy,
             _requests,
@@ -623,7 +624,7 @@
             if (_candidateTask) {
                 return _candidateTask;
             }
-            if (!_resource.etag || !_candidates.length) {
+            if ((_recovery && _recovery.busy()) || !_resource.etag || !_candidates.length) {
                 return Promise.resolve();
             }
             var operation = _operation;
@@ -706,7 +707,11 @@
             var pc = e.target;
             _logger.log(`onConnectionStateChange: id=${_this.config.id}, state=${pc.connectionState}`);
 
-            if (pc === _pc) { _this.dispatchEvent(Event.CHANGE, { name: 'connection', value: pc.connectionState }); }
+            if (pc !== _pc) { return; }
+            _onIceConnectionStateChange(e);
+            var recovering = !!_recovery && ['disconnected', 'failed'].includes(pc.connectionState) &&
+                ['disconnected', 'failed', 'checking'].includes(pc.iceConnectionState);
+            _this.dispatchEvent(Event.CHANGE, { name: 'connection', value: pc.connectionState, recovering: recovering });
             switch (pc.connectionState) {
                 case 'connected':
                     if (pc === _pc) {
@@ -715,6 +720,7 @@
                     }
                     break;
                 case 'failed':
+                    if (_recovery && ['failed', 'disconnected', 'checking'].includes(pc.iceConnectionState)) { break; }
                 case 'closed':
                     if (pc === _pc) {
                         if (_quality && pc.connectionState === 'failed') { _quality.fail({}); }
@@ -726,7 +732,23 @@
 
         function _onIceConnectionStateChange(e) {
             var pc = e.target;
-            _logger.log(`onIceConnectionStateChange: id=${_this.config.id}, state=${pc.iceConnectionState}`);
+            if (pc !== _pc || !_resource.etag || !pc.remoteDescription) { return; }
+            if (!_recovery) {
+                _recovery = new utils.IceRecovery(pc, {
+                    available: function () { return !_candidateTask; },
+                    begin: function () { _candidates = []; },
+                    patch: async function (body) {
+                        var res = await _request('PATCH', new URL(_resource.location), body, 'application/trickle-ice-sdpfrag', '*');
+                        return { status: res.status, etag: res.getResponseHeader('ETag'),
+                            type: res.getResponseHeader('Content-Type'), body: res.responseText };
+                    },
+                    commit: function (etag) { _resource.etag = etag; },
+                    flush: function () { _flushCandidates().catch(function (error) { _logger.warn(error.name); }); },
+                    observe: function (metrics) { if (_quality) { _quality.event('transport.recovery', 'info', metrics); } },
+                    failed: function () { if (_quality) { _quality.fail({}); } _disconnect(true); },
+                });
+            }
+            _recovery.changed();
         }
 
         function _onIceCandidate(e) {
@@ -778,6 +800,7 @@
         }
 
         function _disconnect(unexpected) {
+            if (_recovery) { _recovery.close(); _recovery = null; }
             if (_quality) { _quality.close(!!unexpected); _quality = null; }
             if (_pc) { _this.dispatchEvent(Event.CHANGE, { name: 'connection', value: 'disconnected' }); }
             clearInterval(_inputTimer);

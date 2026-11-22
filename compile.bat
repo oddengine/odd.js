@@ -49,7 +49,9 @@ set scripts[35]=".\src\utils\utils.mediacontrols.js"
 set scripts[36]=".\src\utils\utils.vod.js"
 set scripts[37]=".\src\utils\utils.playbacksession.js"
 set scripts[38]=".\src\utils\mpd\mpd.manifest.js"
-set length=39
+set scripts[39]=".\src\utils\utils.quality.js"
+set scripts[40]=".\src\utils\utils.icerecovery.js"
+set length=41
 
 cd.>.\release\odd.common.js
 
