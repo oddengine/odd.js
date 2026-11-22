@@ -46,6 +46,41 @@
             },
         };
 
+    var hdReceiveCapability;
+
+    async function setMediaOffer(pc, receiving) {
+        var offer = await pc.createOffer();
+        offer.sdp = offer.sdp.replace(/a=rtcp-fb:\d+ goog-remb(\n|\r\n)/gi, '');
+        // Some encoders signal level 3.2 in the SPS even at 720p30. Only
+        // advertise this receive profile when the native WebRTC decoder supports it.
+        var baseline = /^a=fmtp:\d+ [^\r\n]*\bprofile-level-id=42e01f\b[^\r\n]*/gim;
+        if (receiving && /a=rtpmap:\d+ H264\/90000/i.test(offer.sdp) &&
+            offer.sdp.search(baseline) !== -1 && navigator.mediaCapabilities && navigator.mediaCapabilities.decodingInfo) {
+            if (!hdReceiveCapability) {
+                hdReceiveCapability = navigator.mediaCapabilities.decodingInfo({ type: 'webrtc', video: {
+                    contentType: 'video/H264;level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e020',
+                    width: 1280, height: 720, framerate: 60, bitrate: 20000000,
+                } }).then(function (info) { return info.supported; }, function () { return false; });
+            }
+            if (await hdReceiveCapability) {
+                var extended = { type: offer.type, sdp: offer.sdp.replace(baseline, function (line) {
+                    return /\bpacketization-mode=1(?:;|$)/i.test(line) && /\blevel-asymmetry-allowed=1(?:;|$)/i.test(line)
+                        ? line.replace(/profile-level-id=42e01f/i, 'profile-level-id=42e020') : line;
+                }) };
+                if (extended.sdp !== offer.sdp) {
+                    try {
+                        await pc.setLocalDescription(extended);
+                        return pc.localDescription.sdp;
+                    } catch (error) {
+                        if (pc.signalingState !== 'stable') { throw error; }
+                    }
+                }
+            }
+        }
+        await pc.setLocalDescription(offer);
+        return offer.sdp;
+    }
+
     function NetStream(config, logger, participation) {
         EventDispatcher.call(this, 'NetStream', { logger: logger }, [Event.ERROR, Event.RELEASE], NetStatusEvent);
 
@@ -85,6 +120,7 @@
             _saver,
             _writer,
             _stats,
+            _cameraTuning,
             _quality = null,
             _properties = {},
             _readyState;
@@ -169,6 +205,9 @@
                 return value && typeof value === 'object' ? input.applyConstraints(value) : Promise.resolve();
             }));
             if (generation !== _generation || stream !== _stream) { throw { name: 'AbortError', message: 'Constraints change was cancelled.' }; }
+            if (_readyState === State.PUBLISHING && constraints.video && constraints.video.maxBitrate) {
+                await _setMaxBitrate(next.video);
+            }
             _this.constraints = next;
         };
 
@@ -285,11 +324,6 @@
                     maxBitrate: bitrate,
                 },
             });
-            if (_readyState === State.PUBLISHING) {
-                _setMaxBitrate().catch(function (err) {
-                    _logger.warn(`Failed to set max bitrate: id=${_this.config.id}, stream=${_name}, error=${err}`);
-                });
-            }
         };
 
         _this.getUserMedia = async function (constraints) {
@@ -476,7 +510,7 @@
 
         // Capture only missing inputs. The existing microphone, MediaStream,
         // PeerConnection, publication ID and participation lease stay alive.
-        _this.updateInputs = function (constraints) {
+        _this.updateInputs = function (constraints, muteAudio) {
             if (_inputUpdate) { return _inputUpdate; }
             if ((_readyState !== State.CONNECTED && _readyState !== State.PUBLISHING) || _screensharing || !_stream) {
                 return Promise.reject({ name: 'InvalidStateError', message: 'Input publication is not active.' });
@@ -484,7 +518,7 @@
             var stream = _stream, added = [], generation = _generation, beautyInput, captured;
             _inputUpdate = Promise.resolve().then(async function () {
                 // Recover an uncertain previous response with its exact offer.
-                if (_sdpOffer) { await _this.renegotiate(); }
+                if (_sdpOffer) { await _this.renegotiate(constraints.video); }
                 var missing = {
                     audio: constraints.audio && !stream.getAudioTracks().length ? constraints.audio : false,
                     video: constraints.video && !stream.getVideoTracks().length ? constraints.video : false,
@@ -500,12 +534,13 @@
                     await _prepareBeauty(captured);
                 }
                 captured.getTracks().forEach(function (track) {
+                    if (track.kind === 'audio' && muteAudio && muteAudio()) { track.enabled = false; }
                     stream.addTrack(track);
                     var item = { track: track };
                     added.push(item);
                     if (_readyState === State.PUBLISHING) { item.sender = _this.addTrack(track, stream); }
                 });
-                if (_readyState === State.PUBLISHING) { await _this.renegotiate(); }
+                if (_readyState === State.PUBLISHING) { await _this.renegotiate(constraints.video); }
                 if (generation !== _generation || stream !== _stream) { throw { name: 'AbortError', message: 'Input update was cancelled.' }; }
                 ['audio', 'video'].forEach(function (kind) {
                     if (constraints[kind]) { _this.constraints[kind] = utils.extendz({}, { value: constraints[kind] }).value; }
@@ -541,7 +576,7 @@
             return _inputUpdate;
         };
 
-        _this.renegotiate = function () {
+        _this.renegotiate = function (videoConstraints) {
             if (_recovery && _recovery.busy()) {
                 return Promise.reject({ name: 'InvalidStateError', message: 'ICE recovery is in progress.' });
             }
@@ -562,10 +597,7 @@
                         });
                         await _setCodecPreferences('receiver');
                     } else { await _setCodecPreferences('sender'); }
-                    var offer = await pc.createOffer();
-                    offer.sdp = offer.sdp.replace(/a=rtcp-fb:\d+ goog-remb(\n|\r\n)/gi, '');
-                    await pc.setLocalDescription(offer);
-                    _sdpOffer = offer.sdp;
+                    _sdpOffer = await setMediaOffer(pc, _readyState === State.PLAYING);
                 }
                 var response;
                 while (true) {
@@ -601,7 +633,7 @@
                 if (_readyState === State.PUBLISHING) {
                     // SDP is committed. A sender tuning failure must not undo
                     // tracks which the server has already accepted.
-                    try { await _setMaxBitrate(); await _checkVideoEncodings(); }
+                    try { await _setMaxBitrate(videoConstraints); await _checkVideoEncodings(); }
                     catch (error) { _logger.warn('Track update sender settings: ' + error.message); }
                 }
                 return _this;
@@ -958,16 +990,16 @@
             }
         }
 
-        async function _setMaxBitrate() {
+        async function _setMaxBitrate(video = _this.constraints.video) {
             var senders = _pc ? _pc.getSenders() : [];
             for (var i = 0; i < senders.length; i++) {
                 var sender = senders[i];
                 if (!sender.track || sender.track.kind !== 'video' ||
-                    !_this.constraints.video || !_this.constraints.video.maxBitrate) {
+                    !video || !video.maxBitrate) {
                     continue;
                 }
 
-                var bitrate = _this.constraints.video.maxBitrate * 1000;
+                var bitrate = video.maxBitrate * 1000;
                 var parameters = sender.getParameters();
                 var configured = _this.config.video.encodings;
                 var maximum = 0;
@@ -990,8 +1022,34 @@
                     encoding.maxBitrate = Math.max(1, Math.round(bitrate * ratio));
                 }
                 await sender.setParameters(parameters);
+                if (!_screensharing && parameters.encodings.length === 1) {
+                    var hd = video.height >= 720;
+                    var tuning = _cameraTuning;
+                    if (!tuning || tuning.sender !== sender || tuning.ceiling !== bitrate || tuning.hd !== hd) {
+                        tuning = _cameraTuning = { sender: sender, ceiling: bitrate, hd: hd, policy: new RTC.CameraAdaptation() };
+                    }
+                    if (hd || parameters.degradationPreference === 'maintain-resolution') {
+                        await _preferCamera(tuning, hd ? tuning.policy.preference : 'balanced');
+                    }
+                } else { _cameraTuning = null; }
                 _logger.log(`Set max bitrate: id=${_this.config.id}, stream=${_name}, value=${bitrate}`);
             }
+        }
+
+        async function _preferCamera(tuning, preference) {
+            if (tuning.pending || tuning.unsupported || tuning.applied === preference) { return; }
+            tuning.pending = true;
+            try {
+                var parameters = tuning.sender.getParameters();
+                if (parameters.degradationPreference !== preference) {
+                    parameters.degradationPreference = preference;
+                    await tuning.sender.setParameters(parameters);
+                }
+                tuning.applied = preference;
+            } catch (error) {
+                tuning.unsupported = error.name === 'NotSupportedError' || error.name === 'TypeError';
+                _logger.warn('Camera degradation preference: ' + error.name);
+            } finally { tuning.pending = false; }
         }
 
         function _setJitterBufferTarget() {
@@ -1489,13 +1547,8 @@
             _pc.addTransceiver('video', { direction: 'recvonly' });
             try {
                 await _setCodecPreferences('receiver');
-                var offer = await _pc.createOffer();
-                offer.sdp = offer.sdp.replace(/a=rtcp-fb:\d+ goog-remb(\n|\r\n)/gi, '');
-                _logger.log(`createOffer success: id=${_this.config.id}, stream=${_name}, sdp=\n${offer.sdp}`);
-
-                await _pc.setLocalDescription(offer);
-
-                var response = await _post(`${_this.config.whep}/${encodeURIComponent(_name)}`, offer.sdp, 'play');
+                var sdp = await setMediaOffer(_pc, true);
+                var response = await _post(`${_this.config.whep}/${encodeURIComponent(_name)}`, sdp, 'play');
                 var answer = new RTCSessionDescription({ type: 'answer', sdp: response });
                 await _pc.setRemoteDescription(answer);
                 if (_readyState !== State.CONNECTING) {
@@ -1745,7 +1798,7 @@
             if (_stream) {
                 _stream.getTracks().forEach(function (track) {
                     if (track.kind === kind) {
-                        track.enabled = !!value;
+                        track.enabled = !!value && (kind !== 'audio' || _audioAllowed);
                     }
                 });
             }
@@ -1764,6 +1817,13 @@
                 if (quality && quality === _quality) { quality.stats(report); }
                 report.forEach((item) => {
                     _stats.parse(item);
+                    var tuning = _cameraTuning;
+                    if (tuning && tuning.hd && !tuning.unsupported && _readyState === State.PUBLISHING &&
+                        item.type === 'outbound-rtp' && item.kind === 'video' && tuning.sender.track?.enabled) {
+                        var transport = report.get(item.transportId);
+                        var pair = transport && report.get(transport.selectedCandidatePairId);
+                        _preferCamera(tuning, tuning.policy.observe(item, pair, tuning.ceiling));
+                    }
                 });
                 return Promise.resolve(_stats.report);
             }).catch((err) => {

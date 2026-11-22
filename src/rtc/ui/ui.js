@@ -23,7 +23,7 @@
             previewOnly: false,
             publishable: true,
             settingsScope: 'next-session',
-            speakerLabels: { prefix: 'Speaking: ', unnamed: 'Participant' },
+            speakerLabels: { prefix: 'Speaking: ', unnamed: 'Participant', showMain: 'Show on main screen' },
             presentation: 'full', // full, mini, popup
             skin: 'classic',
             plugins: [],
@@ -65,6 +65,9 @@
             _rail,
             _videoOrder = new WeakMap(),
             _videoIndex = 0,
+            _manualOrder = [],
+            _attendees = null,
+            _portraits = new Map(),
             _constraints,
             _audioAllowed = true,
             _api,
@@ -133,6 +136,10 @@
             _rail = utils.createElement('div', 'pe-rtc-rail');
             _content.appendChild(_main);
             _content.appendChild(_rail);
+            if (_this.config.inputPublishing) {
+                _rail.addEventListener('click', _promoteThumbnail);
+                _rail.addEventListener('keydown', _promoteThumbnail);
+            }
             _speakerHint = utils.createElement('span', 'pe-rtc-speaker-hint');
             _speakerHint.hidden = true;
             _speakerHint.setAttribute('role', 'status');
@@ -484,7 +491,9 @@
             if (allowed === undefined) { return _audioAllowed; }
             _audioAllowed = !!allowed;
             _api.audioPolicy(_audioAllowed);
-            if (!_audioAllowed && _wrapper) { _this.microphone(false).catch(function (err) { _onControlError('microphone', err); }); }
+            if (!_audioAllowed && _wrapper && (_inputWanted.audio || _this.microphone())) {
+                _this.microphone(false).catch(function (err) { _onControlError('microphone', err); });
+            }
         };
 
         function _inputControls(audio, video) {
@@ -498,7 +507,7 @@
 
         function _enableInputTracks(ns, wanted) {
             if (!ns || !ns.stream()) { return; }
-            ns.stream().getTracks().forEach(function (track) { track.enabled = !!wanted[track.kind]; });
+            ns.stream().getTracks().forEach(function (track) { track.enabled = !!wanted[track.kind] && (track.kind !== 'audio' || _audioAllowed); });
         }
 
         // Explicit opt-in for existing meeting participation. Studio controls
@@ -508,7 +517,7 @@
                 return Promise.reject({ name: 'InvalidStateError', message: 'Input publishing is not enabled.' });
             }
             return _updateInputs(audio, video).then(function () {
-                if (_this.publishable() && (_inputWanted.audio || _inputWanted.video)) { return _this.call(); }
+                if (_this.publishable() && (_inputWanted.audio || _inputWanted.video)) { return _calling || _this.call(); }
                 return _calling;
             });
         };
@@ -556,7 +565,7 @@
                                         await (kind === 'video' ? ns.setCamera(constraints[kind].deviceId) : ns.setMicrophone(constraints[kind].deviceId));
                                     }
                                 }
-                                await ns.updateInputs(constraints);
+                                await ns.updateInputs(constraints, () => !_inputWanted.audio || !_audioAllowed);
                             }
                             else {
                                 var generation = _previewGeneration;
@@ -649,7 +658,7 @@
                     /^[1-9][0-9]{0,19}$/.test(binding.publisherGeneration) &&
                     owned.indexOf(binding.netStream) >= 0 && binding.netStream;
             }).map(function (binding) {
-                return { resourceId: binding.resourceId, publisherGeneration: String(binding.publisherGeneration), netStream: binding.netStream, screen: binding.netStream === _sharing || binding.purpose === 'screen' };
+                return { resourceId: binding.resourceId, publisherGeneration: String(binding.publisherGeneration), userId: binding.userId, netStream: binding.netStream, screen: binding.netStream === _sharing || binding.purpose === 'screen' };
             });
             _speakerView = { source: snapshot.source === 'local' ? 'local' : 'directory', known: !!snapshot.known && typeof snapshot.observedAt === 'number', items: snapshot.items.map(function (item) { return Object.assign({}, item); }) };
             _speakerAt = typeof snapshot.observedAt === 'number' ? snapshot.observedAt : performance.now();
@@ -759,21 +768,122 @@
 
         function _attachVideo(video) {
             if (!_videoOrder.has(video)) { _videoOrder.set(video, ++_videoIndex); }
+            video.addEventListener('resize', _layoutVideos);
             _rail.appendChild(video);
             _layoutVideos();
         }
 
+        function _promoteThumbnail(event) {
+            var video = event.target.closest('[role="button"]');
+            if (!video || video.parentNode !== _rail) { return; }
+            if (event.type === 'keydown' && (event.repeat || (event.key !== 'Enter' && event.key !== ' '))) { return; }
+            event.preventDefault();
+            var main = _main.querySelector('[data-meeting-tile]');
+            var rail = Array.from(_rail.querySelectorAll('[data-meeting-tile]')).sort(function (a, b) {
+                return Number(getComputedStyle(a).order) - Number(getComputedStyle(b).order);
+            });
+            _manualOrder = [main].concat(rail);
+            _manualOrder[_manualOrder.indexOf(video)] = main;
+            _manualOrder[0] = video;
+            _layoutVideos();
+            if (event.type === 'keydown') { main.focus({ preventScroll: true }); }
+        }
+
+        _this.attendees = function (members) {
+            _attendees = members;
+            var ids = new Set(members.map(member => member.userId));
+            _portraits.forEach(function (element, id) {
+                if (!ids.has(id)) { element.remove(); _portraits.delete(id); }
+            });
+            _layoutVideos();
+        };
+
+        function _attendeeTiles(videos) {
+            if (!_attendees) { return videos; }
+            var tiles = new Set(videos);
+            for (var member of _attendees) {
+                var binding = _speakerBindings.find(item => !item.screen && item.userId === member.userId);
+                var ns = binding?.netStream || (member.self ? _calling || _preview : null);
+                var video = ns?.element();
+                var picture = video && videos.includes(video) && ns.stream()?.getVideoTracks().some(track =>
+                    track.readyState === 'live' && track.enabled && !track.muted) && video.videoWidth > 0;
+                var portrait = _portraits.get(member.userId);
+                if (!portrait) {
+                    portrait = utils.createElement('div', 'pe-rtc-attendee');
+                    portrait.appendChild(document.createElement('span')).setAttribute('aria-hidden', 'true');
+                    portrait.appendChild(document.createElement('strong'));
+                    portrait.dataset.attendeeId = member.userId;
+                    _portraits.set(member.userId, portrait);
+                    _videoOrder.set(portrait, ++_videoIndex);
+                }
+                var name = member.displayName || _this.config.speakerLabels.unnamed;
+                portrait.toggleAttribute('data-self', member.self);
+                if (portrait.lastChild.textContent !== name) {
+                    portrait.firstChild.textContent = Array.from(name.trim())[0] || '•';
+                    portrait.lastChild.textContent = name;
+                }
+                if (video) {
+                    video.dataset.attendeeId = member.userId;
+                    video.toggleAttribute('data-self', member.self);
+                    video.toggleAttribute('data-voice-only', !picture);
+                    if (!picture) { tiles.delete(video); video.removeAttribute('data-meeting-tile'); }
+                }
+                if (picture) { portrait.remove(); }
+                else {
+                    if (!portrait.parentNode) { _rail.appendChild(portrait); }
+                    if (portrait.style.order !== (video?.style.order || '')) { portrait.style.order = video?.style.order || ''; }
+                    tiles.add(portrait);
+                }
+            }
+            return Array.from(tiles).filter(tile => !tile.hasAttribute('data-voice-only'));
+        }
+
         function _layoutVideos() {
             if (!_main) { return; }
-            var videos = Array.prototype.slice.call(_content.querySelectorAll('video'));
+            var videos = _attendeeTiles(Array.from(_content.querySelectorAll('video')));
             videos.sort(function (a, b) {
                 var ap = a.classList.contains('pe-rtc-sharing') || a.classList.contains('pe-rtc-screen') ? -32 : Number(a.style.order) || 0;
                 var bp = b.classList.contains('pe-rtc-sharing') || b.classList.contains('pe-rtc-screen') ? -32 : Number(b.style.order) || 0;
                 return ap - bp || _videoOrder.get(a) - _videoOrder.get(b);
             });
+            var interactive = _this.config.inputPublishing && _this.layout() !== 'grid';
+            _manualOrder = _manualOrder.map(tile => videos.includes(tile) ? tile :
+                tile.dataset.attendeeId && videos.find(item => item.dataset.attendeeId === tile.dataset.attendeeId));
+            if (!interactive || !videos.includes(_manualOrder[0])) { _manualOrder = []; }
+            if (_manualOrder.length) {
+                // A portrait and its newly attached video may have coexisted for
+                // one layout pass. Move each resolved tile into the DOM only once.
+                _manualOrder = Array.from(new Set(_manualOrder.filter(tile => videos.includes(tile)).concat(videos)));
+                videos = _manualOrder;
+            }
             videos.forEach(function (video, index) {
                 var parent = index === 0 ? _main : _rail;
-                if (video.parentNode !== parent) { parent.appendChild(video); }
+                if (video.parentNode !== parent) {
+                    if (parent.moveBefore && video.isConnected) { parent.moveBefore(video, null); }
+                    else {
+                        var playing = video.tagName === 'VIDEO' && !video.paused;
+                        parent.appendChild(video);
+                        if (playing) { video.play().catch(function () {}); }
+                    }
+                }
+                if (!_this.config.inputPublishing) { return; }
+                video.setAttribute('data-meeting-tile', '');
+                if (_manualOrder.length) { video.style.setProperty('--pe-thumbnail-order', index); }
+                else { video.style.removeProperty('--pe-thumbnail-order'); }
+                video.toggleAttribute('data-manual-order', !!_manualOrder.length);
+                if (interactive && index > 0) {
+                    var binding = _speakerBindings.find(item => item.netStream.element() === video);
+                    var speaker = binding && _speakerView && _speakerView.items.find(item =>
+                        item.resourceId === binding.resourceId && item.publisherGeneration === binding.publisherGeneration);
+                    var who = speaker && speaker.displayName || _attendees?.find(person => person.userId === video.dataset.attendeeId)?.displayName || _this.config.speakerLabels.unnamed;
+                    video.setAttribute('aria-label', _this.config.speakerLabels.showMain + ' · ' + who);
+                    video.setAttribute('role', 'button');
+                    video.tabIndex = 0;
+                } else {
+                    video.removeAttribute('aria-label');
+                    video.removeAttribute('role');
+                    video.removeAttribute('tabindex');
+                }
             });
             _rail.hidden = videos.length < 2;
             _content.style.setProperty('--pe-grid-columns', String(videos.length < 2 ? 1 : videos.length <= 4 ? 2 : 3));
@@ -923,6 +1033,7 @@
             if (state !== undefined) {
                 if (['right', 'bottom', 'left', 'top', 'hidden', 'grid'].indexOf(state) < 0) { throw { name: 'DataError', message: 'Unknown media layout.' }; }
                 _wrapper.setAttribute('layout', state);
+                _layoutVideos();
                 _wrapper.setAttribute('thumbnails', state === 'hidden' ? 'hidden' : 'expanded');
                 _speakerFresh = null; _localOrderAt = 0;
                 _orderSpeakers(performance.now());
@@ -1534,6 +1645,11 @@
                     _releasePreview();
                     if (_meterFrame) { cancelAnimationFrame(_meterFrame); _meterFrame = 0; }
                     document.removeEventListener('visibilitychange', _onVisibility);
+                    _manualOrder = [];
+                    if (_rail) {
+                        _rail.removeEventListener('click', _promoteThumbnail);
+                        _rail.removeEventListener('keydown', _promoteThumbnail);
+                    }
                     _speakerView = null;
                     _speakerBindings = [];
                     _meters.forEach(function (meter) { meter.remove(); });

@@ -35,7 +35,7 @@
                     width: 1280,
                     height: 720,
                     frameRate: 15,
-                    maxBitrate: 1200,
+                    maxBitrate: 1600,
                 },
             },
             '720P_2': {
@@ -47,7 +47,7 @@
                     width: 1280,
                     height: 720,
                     frameRate: 30,
-                    maxBitrate: 1600,
+                    maxBitrate: 2500,
                 },
             },
             '540P_1': {

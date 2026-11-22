@@ -55,9 +55,30 @@ window.runTrackRegression = async function () {
             async close() { await ns.close('regression-finished'); server.close(); await sleep(10); } };
     }
     try {
+        const policy = new odd.RTC.CameraAdaptation();
+        const observe = (t, capacity, reason = 'bandwidth') =>
+            policy.observe({ timestamp:t * 1000, framesPerSecond:25, qualityLimitationReason:reason },
+                { availableOutgoingBitrate:capacity }, 2500000);
+        for (const t of [1,2,3]) assert(observe(t, 600000) === 'maintain-resolution', 'brief pressure changed preference');
+        assert(observe(4, 600000) === 'balanced', 'sustained pressure must allow spatial degradation');
+        for (const t of [5,6,7,8]) observe(t, 2200000);
+        observe(9, 1200000);
+        for (let t = 10; t < 18; t++) assert(observe(t, 2200000) === 'balanced', 'early HD recovery');
+        assert(observe(18, 2200000) === 'maintain-resolution', 'stable headroom should restore HD');
+        results.push('PASS HD camera tolerates short dips and needs uninterrupted recovery');
         let f = await fixture();
         try {
-            await f.ns.updateInputs({ audio: true, video: true }); f.check();
+            await f.ns.updateInputs({ audio: true, video: odd.RTC.Constraints['720P_2'].video }); f.check();
+            const videoSender = f.ns.getSenders().find(s => s.track.kind === 'video');
+            const cap = () => videoSender.getParameters().encodings[0].maxBitrate;
+            assert(cap() === 2500000, 'late 720p camera missed the profile cap');
+            await f.ns.setProfile('360P_1');
+            assert(cap() === odd.RTC.Constraints['360P_1'].video.maxBitrate * 1000, 'active encoder kept previous cap');
+            await f.ns.setBitrate(850);
+            assert(cap() === 850000, 'explicit bitrate did not reach encoder');
+            await f.ns.setProfile('720P_2');
+            assert(cap() === 2500000, 'could not restore HD sender');
+            f.check();
             assert(f.ns.stream().getVideoTracks().length === 1, 'video missing');
             assert(f.calls.filter(c => c.method === 'PATCH').length === 1, 'unexpected renegotiation count');
             await f.ns.updateInputs({ audio: true, video: true }); f.check();

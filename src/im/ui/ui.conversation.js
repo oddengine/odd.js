@@ -104,9 +104,14 @@
                 });
                 messages.update(rows.map(function (row) {
                     row.showSender = _group;
-                    if (typeof config.formatMessage !== 'function') { return row; }
+                    if (typeof config.formatMessage !== 'function' && typeof config.messageSenderName !== 'function') { return row; }
                     var copy = utils.extendz({}, row);
-                    copy.text = String(config.formatMessage(row.text, { target: _this.target(), incoming: row.incoming }));
+                    if (typeof config.formatMessage === 'function') {
+                        copy.text = String(config.formatMessage(row.text, { target: _this.target(), incoming: row.incoming }));
+                    }
+                    if (!row.channelEvent && typeof config.messageSenderName === 'function') {
+                        copy.from = config.messageSenderName(row.senderId || row.from, !row.incoming);
+                    }
                     return copy;
                 }));
                 var index = rows.findIndex(function (row) { return row.id === anchor; });
@@ -120,6 +125,9 @@
             _retryHistory.hidden = !_pageError;
             _tools.hidden = _latestButton.hidden && _retryHistory.hidden;
         }
+        _this.refreshMessageNames = function () {
+            if (_readyState === State.READY) { render(_older); }
+        };
         function load(older) {
             var channel = _channel, generation = _generation;
             if (!channel || !channel.storage) { return Promise.resolve(); }

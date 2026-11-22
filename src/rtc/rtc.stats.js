@@ -82,6 +82,28 @@
         _init();
     }
 
+    // The browser owns bitrate control. Only change the HD camera's preference
+    // when several consecutive observations justify trading detail for motion.
+    function CameraAdaptation() {
+        var since, last, direction;
+        this.preference = 'maintain-resolution';
+        this.observe = function (video, pair, ceiling) {
+            var now = video.timestamp, available = pair && pair.availableOutgoingBitrate;
+            var known = Number.isFinite(available) && available > 0;
+            var reason = video.qualityLimitationReason;
+            var poor = reason === 'cpu' || known && available < ceiling * 0.35 ||
+                reason === 'bandwidth' && video.framesPerSecond > 0 && video.framesPerSecond < 10;
+            var clear = !poor && (known ? available >= ceiling * 0.65 : reason === 'none') && reason !== 'cpu';
+            var next = poor ? 'balanced' : clear ? 'maintain-resolution' : null;
+            if (now <= last) { return this.preference; }
+            if (!next || next === this.preference || next !== direction || now - last > 2500) { since = now; }
+            direction = next;
+            last = now;
+            if (next && now - since >= (poor ? 3000 : 8000)) { this.preference = next; }
+            return this.preference;
+        };
+    }
+    RTC.CameraAdaptation = CameraAdaptation;
     RTC.Stats = Stats;
 })(odd);
 

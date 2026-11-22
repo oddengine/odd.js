@@ -25,7 +25,7 @@
     --odd-glass-send: rgb(211 232 216 / 0.96);
     --odd-glass-line: rgb(39 61 50 / 0.23);
     --odd-glass-edge: rgb(255 255 255 / .85);
-    --odd-glass-shadow: 0 12px 32px rgb(21 62 45 / 0.1), inset 0 1px 0 rgb(255 255 255 / .85);
+    --odd-glass-shadow: 0 12px 32px rgb(21 62 45 / 0.1);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -56,7 +56,7 @@
     --odd-glass-send: rgb(63 95 77 / 0.96);
     --odd-glass-line: rgb(240 248 240 / 0.26);
     --odd-glass-edge: rgb(175 217 189 / 0.27);
-    --odd-glass-shadow: 0 12px 32px rgb(28 72 51 / 0.18), inset 0 1px 0 rgb(255 255 255 / .12);
+    --odd-glass-shadow: 0 12px 32px rgb(28 72 51 / 0.18);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -87,7 +87,7 @@
     --odd-glass-send: rgb(214 232 244 / 0.96);
     --odd-glass-line: rgb(37 53 64 / 0.23);
     --odd-glass-edge: rgb(255 255 255 / .85);
-    --odd-glass-shadow: 0 12px 32px rgb(22 61 101 / 0.1), inset 0 1px 0 rgb(255 255 255 / .85);
+    --odd-glass-shadow: 0 12px 32px rgb(22 61 101 / 0.1);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -118,7 +118,7 @@
     --odd-glass-send: rgb(54 84 106 / 0.96);
     --odd-glass-line: rgb(238 246 250 / 0.26);
     --odd-glass-edge: rgb(170 213 243 / 0.27);
-    --odd-glass-shadow: 0 12px 32px rgb(18 57 86 / 0.18), inset 0 1px 0 rgb(255 255 255 / .12);
+    --odd-glass-shadow: 0 12px 32px rgb(18 57 86 / 0.18);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -149,7 +149,7 @@
     --odd-glass-send: rgb(239 217 222 / 0.96);
     --odd-glass-line: rgb(62 48 51 / 0.23);
     --odd-glass-edge: rgb(255 255 255 / .85);
-    --odd-glass-shadow: 0 12px 32px rgb(88 21 44 / 0.1), inset 0 1px 0 rgb(255 255 255 / .85);
+    --odd-glass-shadow: 0 12px 32px rgb(88 21 44 / 0.1);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -180,7 +180,7 @@
     --odd-glass-send: rgb(101 64 78 / 0.96);
     --odd-glass-line: rgb(255 243 238 / 0.26);
     --odd-glass-edge: rgb(230 182 195 / 0.27);
-    --odd-glass-shadow: 0 12px 32px rgb(82 28 52 / 0.18), inset 0 1px 0 rgb(255 255 255 / .12);
+    --odd-glass-shadow: 0 12px 32px rgb(82 28 52 / 0.18);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -211,7 +211,7 @@
     --odd-glass-send: rgb(234 214 188 / 0.96);
     --odd-glass-line: rgb(64 49 38 / 0.23);
     --odd-glass-edge: rgb(255 255 255 / .85);
-    --odd-glass-shadow: 0 12px 32px rgb(93 60 42 / 0.1), inset 0 1px 0 rgb(255 255 255 / .85);
+    --odd-glass-shadow: 0 12px 32px rgb(93 60 42 / 0.1);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -242,7 +242,7 @@
     --odd-glass-send: rgb(98 75 55 / 0.96);
     --odd-glass-line: rgb(255 244 229 / 0.26);
     --odd-glass-edge: rgb(229 188 152 / 0.27);
-    --odd-glass-shadow: 0 12px 32px rgb(79 51 37 / 0.18), inset 0 1px 0 rgb(255 255 255 / .12);
+    --odd-glass-shadow: 0 12px 32px rgb(79 51 37 / 0.18);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -273,7 +273,7 @@
     --odd-glass-send: rgb(211 232 216 / 0.96);
     --odd-glass-line: rgb(39 61 50 / 0.23);
     --odd-glass-edge: rgb(255 255 255 / .85);
-    --odd-glass-shadow: 0 12px 32px rgb(21 62 45 / 0.1), inset 0 1px 0 rgb(255 255 255 / .85);
+    --odd-glass-shadow: 0 12px 32px rgb(21 62 45 / 0.1);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -304,7 +304,7 @@
     --odd-glass-send: rgb(63 95 77 / 0.96);
     --odd-glass-line: rgb(240 248 240 / 0.26);
     --odd-glass-edge: rgb(175 217 189 / 0.27);
-    --odd-glass-shadow: 0 12px 32px rgb(28 72 51 / 0.18), inset 0 1px 0 rgb(255 255 255 / .12);
+    --odd-glass-shadow: 0 12px 32px rgb(28 72 51 / 0.18);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -335,7 +335,7 @@
     --odd-glass-send: rgb(220 223 220 / 0.96);
     --odd-glass-line: rgb(45 50 53 / 0.23);
     --odd-glass-edge: rgb(255 255 255 / .85);
-    --odd-glass-shadow: 0 12px 32px rgb(43 48 51 / 0.1), inset 0 1px 0 rgb(255 255 255 / .85);
+    --odd-glass-shadow: 0 12px 32px rgb(43 48 51 / 0.1);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -366,7 +366,7 @@
     --odd-glass-send: rgb(69 75 72 / 0.96);
     --odd-glass-line: rgb(243 243 236 / 0.26);
     --odd-glass-edge: rgb(222 226 217 / 0.27);
-    --odd-glass-shadow: 0 12px 32px rgb(43 48 51 / 0.18), inset 0 1px 0 rgb(255 255 255 / .12);
+    --odd-glass-shadow: 0 12px 32px rgb(43 48 51 / 0.18);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -397,7 +397,7 @@
     --odd-glass-send: rgb(228 221 237 / 0.96);
     --odd-glass-line: rgb(40 39 53 / 0.23);
     --odd-glass-edge: rgb(255 255 255 / .85);
-    --odd-glass-shadow: 0 12px 32px rgb(39 38 56 / 0.1), inset 0 1px 0 rgb(255 255 255 / .85);
+    --odd-glass-shadow: 0 12px 32px rgb(39 38 56 / 0.1);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);
@@ -428,7 +428,7 @@
     --odd-glass-send: rgb(69 64 93 / 0.96);
     --odd-glass-line: rgb(243 238 248 / 0.26);
     --odd-glass-edge: rgb(206 195 234 / 0.27);
-    --odd-glass-shadow: 0 12px 32px rgb(22 24 35 / 0.18), inset 0 1px 0 rgb(255 255 255 / .12);
+    --odd-glass-shadow: 0 12px 32px rgb(22 24 35 / 0.18);
     --odd-bg: var(--odd-glass-solid);
     --odd-surface: var(--odd-glass-content);
     --odd-line: var(--odd-glass-line);

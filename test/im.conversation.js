@@ -56,5 +56,21 @@
     const before=queries.length;await sleep(800);assert(queries.length===before,'failure does not retry in a loop');
     chat.destroy();const count=reads.length;window.dispatchEvent(new Event('focus'));await sleep(600);
     assert(reads.length===count,'destroy removes visibility listeners');
-    window.testResult={passed:true,checks:15};
+    fail=false;
+    const participant='2e579891-94f4-42b1-a543-b2a015d194b2';
+    const profiles=new Map();
+    const saved={...row(65),from:participant,senderId:participant};
+    store.history=async()=>[saved];
+    im.history=async()=>({records:[],hasMore:false});
+    const meeting=odd.IM.UI.createView(im,{kind:'Conversation',container:document.querySelector('#chat'),
+        messageSenderName:id=>profiles.get(id)||'参会者'});
+    await meeting.open({type:'channel',id:'meeting',name:'会议聊天'});
+    const messages=meeting.components.messages.element();
+    assert(messages.innerText.includes('参会者')&&!messages.innerText.includes(participant),'unknown sender has a readable fallback');
+    profiles.set(participant,'小林');
+    meeting.refreshMessageNames();
+    assert(messages.querySelector('.im-message-meta').textContent.includes('小林'),'stored message adopts the resolved name');
+    assert(saved.senderId===participant && saved.from===participant,'rendering preserves the stored identity');
+    meeting.destroy();
+    window.testResult={passed:true,checks:18};
 })().catch(error=>{window.testResult={passed:false,error:error.stack};});

@@ -238,31 +238,34 @@
 .pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-content { height: calc(100% - var(--pe-controls-height)); padding: 0; display: block; overflow: hidden; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-rtc-main { position: absolute; inset: 0; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-content video { border-radius: 0; border: 0; object-fit: cover; background: var(--pe-media-stage); }
-.pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-rtc-main video { width: 100%; height: 100%; object-fit: contain; }
+.pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-rtc-main :is(video, .pe-rtc-attendee) { width: 100%; height: 100%; object-fit: contain; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"]:not([layout="grid"]) .pe-rtc-main video:not(.pe-rtc-sharing):not(.pe-rtc-screen) { object-fit: cover; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-rtc-rail {
     width: clamp(160px, 22%, 272px); position: absolute; inset: 12px 12px 12px auto;
     z-index: 2; display: flex; flex-direction: column; gap: 8px; overflow: auto;
     scrollbar-width: thin; scrollbar-color: var(--pe-media-line) var(--pe-media-stage);
 }
-.pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-rtc-rail video { width: 100%; height: auto; aspect-ratio: 16 / 9; flex: 0 0 auto; border: 0; border-radius: var(--odd-radius-tertiary); box-shadow: 0 4px 16px #0005; }
+.pe-rtc-rail :is(video, .pe-rtc-attendee)[role="button"] { cursor: pointer; touch-action: manipulation; }
+.pe-rtc-rail :is(video, .pe-rtc-attendee)[role="button"]:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+.pe-rtc-rail :is(video, .pe-rtc-attendee)[data-manual-order] { order: var(--pe-thumbnail-order) !important; }
+.pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-rtc-rail :is(video, .pe-rtc-attendee) { width: 100%; height: auto; aspect-ratio: 16 / 9; flex: 0 0 auto; border: 0; border-radius: var(--odd-radius-tertiary); box-shadow: 0 4px 16px #0005; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"][thumbnails="compact"] .pe-rtc-rail { width: clamp(96px, 12%, 144px); }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"][thumbnails="hidden"]:not([layout="grid"]) .pe-rtc-rail { display: none; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="left"] .pe-rtc-rail { inset: 12px auto 12px 12px; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="top"] .pe-rtc-rail,
 .pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="bottom"] .pe-rtc-rail { width: auto; height: clamp(80px, 24%, 144px); inset: 12px 12px auto; flex-direction: row; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="bottom"] .pe-rtc-rail { inset: auto 12px 12px; }
-.pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="top"] .pe-rtc-rail video,
-.pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="bottom"] .pe-rtc-rail video { height: 100%; width: auto; }
+.pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="top"] .pe-rtc-rail :is(video, .pe-rtc-attendee),
+.pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="bottom"] .pe-rtc-rail :is(video, .pe-rtc-attendee) { height: 100%; width: auto; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="grid"] .pe-content { display: grid; grid-template-columns: repeat(var(--pe-grid-columns, 2), minmax(0, 1fr)); grid-template-rows: repeat(var(--pe-grid-rows, 1), minmax(0, 1fr)); gap: 8px; padding: 8px; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="grid"] .pe-rtc-main,
 .pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="grid"] .pe-rtc-rail { display: contents; }
-.pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="grid"] .pe-content video { width: 100%; height: 100%; aspect-ratio: auto; grid-column: auto; object-fit: contain; border-radius: var(--odd-radius-tertiary); }
+.pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="grid"] .pe-content :is(video, .pe-rtc-attendee) { width: 100%; height: 100%; aspect-ratio: auto; grid-column: auto; object-fit: contain; border-radius: var(--odd-radius-tertiary); }
 @container (max-width: 800px) {
     .pe-ui-classic.pe-media-window[controls][kind="rtc"]:is([layout="right"], [layout="left"]) .pe-rtc-rail { width: clamp(104px, 28%, 160px); }
     .pe-ui-classic.pe-media-window[controls][kind="rtc"]:is([layout="right"], [layout="left"])[thumbnails="compact"] .pe-rtc-rail { width: 88px; }
     .pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="grid"] .pe-content { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); }
-    .pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="grid"] .pe-content:has(video:only-child):not(:has(.pe-rtc-rail video)) { grid-template-columns: 1fr; }
+    .pe-ui-classic.pe-media-window[controls][kind="rtc"][layout="grid"] .pe-content:has(:is(video, .pe-rtc-attendee):only-child):not(:has(.pe-rtc-rail :is(video, .pe-rtc-attendee))) { grid-template-columns: 1fr; }
 }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-content video[speaking="true"] { outline: 2px solid var(--pe-media-focus); outline-offset: -2px; }
 .pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-rtc-meter { z-index: 3; }
@@ -331,6 +334,7 @@
 }
 .pe-ui-classic.pe-media-window[controls][kind] .pe-controlbar {
     background: var(--odd-glass-media); border-radius: var(--odd-radius-secondary);
+    box-shadow: 0 4px 16px #00000024;
     padding: calc((var(--odd-controlbar-size) - 44px) / 2 - 1px) calc(var(--odd-controlbar-cap) - 1px);
     left: var(--odd-controlbar-edge); right: var(--odd-controlbar-edge); bottom: calc(var(--odd-controlbar-bottom) + var(--odd-controlbar-offset)); width: auto;
 }
@@ -441,4 +445,19 @@
     .pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-settings-content :is(.pe-settings-row,.pe-settings-strength,.pe-settings-toggle,.pe-settings-encoding-switches) { min-height:44px; }
     .pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-settings-content select { min-height:40px; height:40px; font-size:16px; }
     .pe-ui-classic.pe-media-window[controls][kind="rtc"] .pe-settings-footer button { min-height:44px; font-size:14px; }
+}
+
+.pe-media-window .pe-rtc-attendee {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55em;
+    min-width: 0; min-height: 0; overflow: hidden; box-sizing: border-box; padding: .6em;
+    background: var(--pe-media-stage, #1b1c26); color: #f4f2fb; text-align: center;
+    container-type: inline-size;
+}
+.pe-rtc-attendee > span {
+    display: grid; place-items: center; width: clamp(28px, 18cqi, 84px); aspect-ratio: 1;
+    border-radius: 50%; background: #444359; color: #fff; font-size: clamp(14px, 8cqi, 36px);
+}
+.pe-rtc-attendee strong { max-width: 94%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(12px, 5cqi, 18px); }
+.pe-media-window .pe-content video[data-voice-only] {
+    position: absolute; pointer-events: none; opacity: 0; width: 1px !important; height: 1px !important;
 }

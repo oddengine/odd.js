@@ -1,7 +1,7 @@
 /* Shared IM material; density and navigation remain separate. */
 :is(.odd-view, .im-ui-classic)[class] .im-message-bubble {
     color: var(--odd-glass-ink); background: var(--odd-glass-content);
-    border: 1px solid var(--odd-glass-edge); box-shadow: inset 0 1px 0 var(--odd-glass-edge);
+    border: 1px solid var(--odd-glass-edge);
 }
 :is(.odd-view, .im-ui-classic)[class] .im-message[align="right"] .im-message-bubble { background: var(--odd-glass-send); }
 :is(.odd-view, .im-ui-classic)[class] .im-message-bubble header { color: var(--odd-glass-muted); }
