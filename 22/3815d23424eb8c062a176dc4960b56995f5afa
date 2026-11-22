@@ -1,0 +1,32 @@
+test/rtc.ice-recovery.cjs
+  s_7a79cc801c28d6::t_70464f677bf3b4 3-8,10-25,28,31-32,34-65,67,70,72-99,101-114,116-122,124-141,144-154,156-158,160-188,190-194,196-200,202-219
+  s_7a79cc801c28d6::t_00dce4eb854525 1-2,9,26-27,29-30,33,66,68-69,71,100,115,123,142-143,155,159,189,195,201
+compile.bat
+  s_7a79cc801c28d6::t_9d97e4c8c946db 52-54
+compile.sh
+  s_7a79cc801c28d6::t_d925be2e64f064 52
+src/famicom/famicom.js
+  s_7a79cc801c28d6::t_ac6ddfad4b4037 76,627,710-714,723,735-751,803
+src/rtc/rtc.netstream.js
+  s_7a79cc801c28d6::t_7defcdaf17ab04 80,545-547,1291-1292,1304,1557-1559,1564,1568,1577-1594,1598,1624,1798
+src/utils/utils.icerecovery.js
+  s_7a79cc801c28d6::t_76e150d525fd6c 1-116
+src/utils/utils.quality.js
+  s_7a79cc801c28d6::t_12180d20d10473 14-15,171,262-279,293,303-311
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "223815d23424eb8c062a176dc4960b56995f5afa",
+  "prompts": {},
+  "sessions": {
+    "s_7a79cc801c28d6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d888-c622-76b1-b80a-c6076ab1198b",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Spencer <670292548@qq.com>"
+    }
+  }
+}
