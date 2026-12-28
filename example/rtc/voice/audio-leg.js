@@ -34,7 +34,10 @@ export async function audioLeg(grant, track, signal, onFailure) {
         }
     };
     try {
-        const transceiver = pc.addTransceiver(track || 'audio', { direction:track ? 'sendonly' : 'recvonly' });
+        // WHIP requires a named stream. Associate only the approved track.
+        const transceiver = track
+            ? pc.addTransceiver(track, { direction:'sendonly', streams:[new MediaStream([track])] })
+            : pc.addTransceiver('audio', { direction:'recvonly' });
         await pc.setLocalDescription(await pc.createOffer());
         deadline.throwIfAborted();
         if (pc.iceGatheringState !== 'complete') {
