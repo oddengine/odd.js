@@ -1,0 +1,41 @@
+example/rtc/room.md
+  s_af0e97fac08488::t_9a642eb989b4bb 13-43
+example/rtc/voice/assistant.js
+  s_af0e97fac08488::t_d326a1dd94d39a 1-71
+example/rtc/voice/audio-leg.js
+  s_af0e97fac08488::t_ad7fbe09304595 1-88
+example/rtc/voice/broker.js
+  s_af0e97fac08488::t_1dbd78a42af22d 1-118
+example/rtc/voice/demo.css
+  s_af0e97fac08488::t_68f63608a275e0 1-15
+example/rtc/voice/demo.js
+  s_af0e97fac08488::t_395f4e6589b4b8 1-90
+example/rtc/voice/index.html
+  s_af0e97fac08488::t_3f6cac2ee56d93 1-33
+example/rtc/voice/session.js
+  s_af0e97fac08488::t_0eab4bdc7be3d4 1-117
+example/rtc/voice/speech.js
+  s_af0e97fac08488::t_11181176dde665 1-44
+example/rtc/voice/support.js
+  s_af0e97fac08488::t_4d48c97f655f67 1-58
+skills/odd-media/SKILL.md
+  s_af0e97fac08488::t_2e25b0e3b045a3 1-31
+skills/odd-media/references/diagnostics.md
+  s_af0e97fac08488::t_96913c4d918ea7 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "81d403ed875b570d1a2f19240fbbc54151ce9e83",
+  "prompts": {},
+  "sessions": {
+    "s_af0e97fac08488": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b660-da2a-7563-91fd-f15937f209ed",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Spencer <670292548@qq.com>"
+    }
+  }
+}
