@@ -237,6 +237,8 @@
                 var input = {
                     operationId: context.operationId, createdAt: context.createdAt, instanceId: context.instanceId,
                     streamId: context.streamId, direction: context.direction, protocol: context.protocol,
+                    participantId: credentials.product === 'rtc' && context.direction === 'publish' && !context.callBinding ?
+                        context.participantId : undefined,
                     appId: credentials.appId, channelAppId: credentials.channelAppId,
                     product: credentials.product, userId: credentials.userId,
                     purpose: context.direction === 'publish' ? context.purpose : undefined,

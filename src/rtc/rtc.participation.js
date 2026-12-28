@@ -288,7 +288,7 @@
                     if (!error.code || !error.code.startsWith('seat_')) {
                         error = { name: error.name || 'NetworkError', status: error.status,
                             code: rejected ? (error.status === 401 ? 'seat_login' : error.status === 403 ? 'seat_forbidden' :
-                                error.status === 409 ? 'seat_conflict' : error.status === 429 ? 'seat_capacity' : 'seat_invalid') : 'seat_unknown',
+                                error.status === 409 ? 'seat_conflict' : error.status === 429 ? 'seat_rate' : 'seat_invalid') : 'seat_unknown',
                             message: rejected ? 'Publisher seat request was rejected.' : 'Publisher seat result could not be confirmed.' };
                     }
                     throw error;
@@ -437,6 +437,16 @@
                             (direction === 'publish' && (typeof value.ticket !== 'string' || !value.ticket ||
                                 value.ticket.length > 16384 || /[^\x21-\x7e]/.test(value.ticket)))) {
                             throw { name: 'DataError', message: 'RTC routing changed the assigned participation or resource.' };
+                        }
+                        // A customer-managed stage obtains its binding from the trusted
+                        // allocation response. Managed meeting seats are never replaced.
+                        if (value.seatBinding !== undefined) {
+                            if (direction !== 'publish' || entry.callBinding || config.publishSeats ||
+                                typeof value.seatBinding !== 'string' || !value.seatBinding ||
+                                value.seatBinding.length > 8192 || /[^\x21-\x7e]/.test(value.seatBinding)) {
+                                throw { name: 'DataError', message: 'Invalid RTC stage binding.' };
+                            }
+                            seatBinding = value.seatBinding;
                         }
                         var media = {
                             seatBinding: seatBinding, instanceId: instance, generation: value.generation, ticket: value.ticket,
@@ -693,7 +703,10 @@
                     _release(member);
                 }
             }, Math.max(1, deadline - Date.now()));
-            if (_current && _current.credentials.connectBefore > Date.now() / 1000) {
+            // A changed room policy can invalidate a still unexpired cached JWT.
+            // Renew once on the shared participant, preserving active subscriptions.
+            if (_current && _current.credentials.connectBefore > Date.now() / 1000 &&
+                (!config.credentialCurrent || config.credentialCurrent(_current.credentials.token))) {
                 _deliver(member);
             } else {
                 _prepare(deadline, false);
