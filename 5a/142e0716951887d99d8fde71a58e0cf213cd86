@@ -1,0 +1,21 @@
+src/rtc/rtc.participation.js
+  s_af0e97fac08488::t_ac2e55a5e380f6 291,441-450,706-709
+src/utils/utils.routing.js
+  s_af0e97fac08488::t_9da71285cdfb42 240-241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "5a142e0716951887d99d8fde71a58e0cf213cd86",
+  "prompts": {},
+  "sessions": {
+    "s_af0e97fac08488": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b660-da2a-7563-91fd-f15937f209ed",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Spencer <670292548@qq.com>"
+    }
+  }
+}
