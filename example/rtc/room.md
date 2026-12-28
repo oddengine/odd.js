@@ -10,6 +10,37 @@ Serve the SDK sources and examples from the same HTTPS origin as the account API
 4. With a single local publication, choose Record locally and then Stop Record. Pick the completed download under Local replay. Recording uses the browser media recorder and the same-origin recording worker. Playback uses a temporary local URL. Format support depends on the browser. A failed or cancelled download may be incomplete.
 5. Disconnect before changing rooms. This closes local sessions and clears the view. It leaves the account's membership intact. If the connection ends, rejoin and obtain fresh playback credentials.
 
+For version-specific setup and troubleshooting, see the [odd-media developer skill](../../skills/odd-media/SKILL.md).
+
+## Test an assistant interruption locally
+
+Open the [synthetic audio example](voice/index.html) over HTTPS. Grant consent, send a tone and interrupt it while waiting or playing. A delayed reply should time out. Withdrawing consent or handing off stops the assistant's output track. Start again to obtain a fresh track. This standalone exercise uses no live room credentials, personal audio or external model. Confirm actual human participation separately in the two-profile exercise above.
+
+## Connect an isolated audio assistant
+
+[connectSupport](voice/support.js) is a reference integration for a trusted customer host. It uses a separate, restricted support room on the account resource API. Leave the ordinary human room and its membership alone. Do not use this adapter with a general product application token.
+
+- Provision separate caller and assistant identities in the support room. Permit only audio publishing and playback there. Give the assistant no other room membership. Supply two authenticated account clients with `userId` and an abortable `request(path, method, body, signal)` function using your account API. Keep their sessions outside the model and visitor page.
+- Run this reference in a trusted WebRTC-capable host. Supply an already authorized audio track, an active AudioContext, approved HTTPS media origins, the current call's AbortSignal and consent from that caller. Abort on withdrawal, source change, sign-out or disconnection. For a distributed deployment keep [broker.js](voice/broker.js) at the customer backend and propagate cancellation in both directions.
+- The broker creates two dedicated audio resources. The caller publishes a clone of its selected input. The assistant plays only that input and publishes a separate reply track. The caller subscribes to the reply. The worker receives finite stream grants. No IM session or customer private key is needed by the adapter.
+- `respond(buffer, signal)` accepts a mono AudioBuffer at the current context sample rate. Return a mono reply of at most five seconds at that rate. Start with an in-memory echo. Stop processing on abort, never persist samples and keep any model credential in the approved backend. Regional processing and any external model require separate approval.
+- `receive(track, signal)` attaches the reply to the caller and stops playback on abort. `notify(event, latency)` receives lifecycle events and local processing duration. `admitHuman()` must resolve only after a human actually connects. Keep the room's own exit and human contact actions available even if setup fails.
+
+An illustrative call in the trusted host follows.
+
+```js
+const bridge = await connectSupport({
+    room, caller, assistant, allowedOrigins, context, track, consent, signal,
+    respond: async (buffer, cancel) => {
+        cancel.throwIfAborted();
+        return buffer;
+    },
+    receive, notify, admitHuman,
+});
+```
+
+Use `bridge.interrupt()` to discard queued output or `await bridge.handoff()` to detach and connect a human. Use `await bridge.close()` on withdrawal. Retry a pending revocation with the same broker. If setup itself fails with unconfirmed cleanup, the error exposes a retryClose function. A successful DELETE acknowledges resource revocation, not full physical drain. Confirm terminal node state separately. The sample limits one consent to 60 seconds and ten turns and times out each reply after three seconds. It requires non-trickle ICE connectivity and has no built-in model or agent queue. Report timing and billing from actual sessions only.
+
 ## Deployment notes
 
 The credential request includes channelId. Deploy the compatible account authority before this example. The server still authorizes each resource using the authenticated account and stored room. A mismatched room must fail even for a member of both rooms. Check the selected room, stream ID, media permissions, origin and signing configuration if access fails. Never paste tokens, session cookies, or raw logs into support requests.
