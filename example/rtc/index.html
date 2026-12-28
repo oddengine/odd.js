@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>odd.js - WebRTC Example</title>
+    <title>odd.js · Interactive room</title>
 
     <meta charset="utf-8" />
     <meta name="odd-api" content="/api/account" />
@@ -64,30 +64,27 @@
 
 <body ontouchstart=''>
     <p>Sign in and create or select a channel in the <a href="../im/" target="_blank" rel="noopener">account and channel demo</a>,
-        then enter its channel UUID below. Media signing and cluster admission must be configured on the servers.</p>
+        then use the same channel UUID in both windows. Sign in as different participants in separate browser profiles.</p>
     <div class='wrap'>
         <div class=''>
             <section>
                 <div class='rtc-parameters'>
                     <div class='row'>
                         <span>
-                            <label>Channel:</label>
+                            <label for='in_channel'>Channel</label>
                             <input id='in_channel' placeholder='Channel UUID'>
                         </span>
                         <span>
-                            <label>Nick:</label>
-                            <input id='in_nick'>
-                        </span>
-                        <span>
-                            <label>Online:</label>
-                            <input id='in_online' value='0'>
+                            <label for='in_nick'>User</label>
+                            <input id='in_nick' readonly>
                         </span>
                     </div>
                 </div>
                 <div class='toolbar'>
                     <a class='btn green' onclick='onJoinClick();'>Join</a>
-                    <a class='btn red' onclick='onLeaveClick();'>Leave</a>
+                    <a class='btn red' onclick='onLeaveClick();'>Disconnect</a>
                 </div>
+                <p id="status" role="status">Join a room to chat and share media.</p>
                 <div class='rtc-parameters'>
                     <div class='row'>
                         <span>
@@ -134,7 +131,7 @@
                     <a class='btn red' onclick='onStopPreviewClick();'>Stop Preview</a>
                     <a class='btn green' onclick='onPublishClick();'>Publish</a>
                     <a class='btn red' onclick='onUnpublishClick();'>Unpublish</a>
-                    <a class='btn green' onclick='onRecordClick();'>Record</a>
+                    <a class='btn green' onclick='onRecordClick();'>Record locally</a>
                     <a class='btn red' onclick='onStopRecordClick();'>Stop Record</a>
                 </div>
                 <div class='toolbar'>
@@ -145,7 +142,7 @@
                 <div class='rtc-parameters'>
                     <div class='row'>
                         <span>
-                            <label>Data:</label>
+                            <label for='in_data'>Stream ID</label>
                             <input id='in_data'>
                         </span>
                     </div>
@@ -155,6 +152,18 @@
                     <a class='btn red' onclick='onStopClick();'>Stop</a>
                 </div>
                 <div id='view'></div>
+                <section class="room-tools" aria-labelledby="room-chat">
+                    <h2 id="room-chat">Room chat</h2>
+                    <ol id="messages" role="log" aria-label="Recent room messages"></ol>
+                    <form onsubmit="onSend(event)">
+                        <input id="in_message" aria-label="Message" maxlength="1000" autocomplete="off" placeholder="Message the room">
+                        <button id="send" type="submit" disabled>Send</button>
+                    </form>
+                    <h2>Local replay</h2>
+                    <label for="in_file">Choose a saved media file. It stays on this device.</label>
+                    <input id="in_file" type="file" accept=".webm,.mp4,.m4a,.ogg,.wav" onchange="onPlaybackChange()">
+                    <video id="replay" controls playsinline hidden></video>
+                </section>
             </section>
         </div>
     </div>

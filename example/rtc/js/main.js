@@ -17,46 +17,85 @@ var utils = odd.utils,
     _renewal,
     _hasIM = !!(IM && odd.im && IM.Protocol),
     _joinedChannel,
-    _requestedChannel,
     _channelGeneration = 0,
-    _imReady = false,
-    _pendingJoin,
+    _playbackURL,
     _detected = false,
     _preview,
     _writer;
 
 var im;
 
-function onReady(e) {
-    _imReady = true;
-    _scheduleRenewal();
-    im.logger.log(`onReady: user=${im.userId()}`);
-    if (_pendingJoin) {
-        _joinChannel(_pendingJoin);
-        _pendingJoin = undefined;
+async function onJoinClick() {
+    var channel = _value('in_channel', '').trim().toLowerCase();
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(channel)) {
+        _status('Enter a channel UUID.');
+        return;
     }
-}
-
-async function onJoinClick(e) {
-    var channel = _value('in_channel', '');
+    if (_el('in_channel').readOnly) { return; }
+    onLeaveClick();
+    var generation = _channelGeneration;
+    _setValue('in_channel', channel);
+    _el('in_channel').readOnly = true;
+    _status('Joining...');
     try {
-        _session = await _request('/session');
+        var session = await _request('/session');
+        if (generation !== _channelGeneration) { return; }
+        if (!_hasIM || !session.im) { throw new Error('IM is unavailable.'); }
         await _request('/channels/' + encodeURIComponent(channel) + '/members/me', 'PUT');
-        if (_setupIM(channel) && _imReady) {
-            _joinChannel(channel);
-        }
+        if (generation !== _channelGeneration) { return; }
+        _session = session;
+        var client = im = odd.im.create();
+        client.addEventListener(IMEvent.MESSAGE, onMessage);
+        client.addEventListener(IMEvent.NOTIFY, onNotify);
+        client.addEventListener(Event.CLOSE, onClose);
+        await client.setup({
+            url: session.im.url,
+            credentials: function (context) {
+                return _request('/session/im-ticket', 'POST', {
+                    audience: session.im.audience,
+                    connectionId: context.connectionId,
+                    generation: context.generation,
+                    channelId: channel,
+                });
+            },
+        });
+        if (client !== im) { return; }
+        await client.subscribe({ type: 'room', id: channel }, {
+            actions: IM.Protocol.Action.MESSAGE_SUBSCRIBE | IM.Protocol.Action.MESSAGE_PUBLISH,
+        });
+        if (client !== im) { return; }
+        _joinedChannel = channel;
+        _setValue('in_nick', client.userId());
+        _el('send').disabled = false;
+        _scheduleRenewal();
+        _status('Joined. Share your published stream ID with the other participant.');
     } catch (err) {
+        if (generation !== _channelGeneration) { return; }
+        onLeaveClick();
+        _status('Could not join. Check sign-in and room permissions, then retry.');
         _imError(err);
     }
 }
 
-function onLeaveClick(e) {
-    rtc.stop();
+function onLeaveClick() {
     _channelGeneration++;
-    _pendingJoin = undefined;
-    var channel = _requestedChannel || _joinedChannel;
-    _requestedChannel = _joinedChannel = undefined;
-    if (_imReady && channel) { im.unsubscribe({ type: 'room', id: channel }).catch(_imError); }
+    var client = im;
+    im = _session = _joinedChannel = undefined;
+    clearTimeout(_renewal);
+    _el('in_channel').readOnly = false;
+    _el('send').disabled = true;
+    _el('messages').textContent = '';
+    _setValue('in_nick', '');
+    _setValue('in_message', '');
+    _setValue('in_data', '');
+    if (client) { client.destroy(); }
+    onStopRecordClick();
+    _writer = undefined;
+    onStopPreviewClick();
+    rtc.stop();
+    _setValue('in_file', '');
+    onPlaybackChange();
+    _status('Disconnected. Join to connect again.');
 }
 
 // Explicit AV1/SVC opt-in; browser support is checked by the SDK.
@@ -65,7 +104,7 @@ var _simulcast = _rtcOptions.get('simulcast') === '1';
 var _svc = _rtcOptions.get('svc') === '1';
 var _av1 = _svc || _rtcOptions.get('av1') === '1';
 
-var rtc = odd.rtc.create({ mode: 'feedback', url: 'https://fc.oddengine.com/rtc/log', interval: 60 });
+var rtc = odd.rtc.create();
 rtc.addEventListener(NetStatusEvent.NETSTATUS, onStatus);
 rtc.addEventListener(Event.CLOSE, onClose);
 rtc.setup({
@@ -116,42 +155,6 @@ rtc.setup({
     getProfiles();
     await getDevices();
 })();
-
-function _setupIM(channel) {
-    if (_hasIM === false || !_session || !_session.im) {
-        rtc.logger.warn('IM is not available.');
-        return false;
-    }
-    if (im) {
-        if (!_imReady) { _pendingJoin = channel; }
-        return true;
-    }
-
-    _pendingJoin = channel;
-    im = odd.im.create();
-    im.addEventListener(Event.READY, onReady);
-    im.addEventListener(IMEvent.MESSAGE, onMessage);
-    im.addEventListener(IMEvent.NOTIFY, onNotify);
-    im.addEventListener(Event.CLOSE, onClose);
-    im.setup({
-        retry: { count: 0 },
-        url: _session.im.url,
-        credentials: function (context) {
-            return _request('/session/im-ticket', 'POST', {
-                audience: _session.im.audience,
-                connectionId: context.connectionId,
-                generation: context.generation,
-                channelId: _pendingJoin || _requestedChannel || _joinedChannel || channel,
-            });
-        },
-    }).catch((err) => {
-        _imReady = false;
-        _pendingJoin = undefined;
-        im = undefined;
-        rtc.logger.warn(`Failed to setup IM: error=${err}`);
-    });
-    return true;
-}
 
 function getProfiles() {
     var labels = ['1080P_1', '720P_1', '540P_1', '360P_1', '180P_1'];
@@ -218,7 +221,7 @@ function onPreviewClick(e) {
             } catch (err) {
                 console.warn(`${err}`);
             }
-            _preview = undefined;
+            if (_preview === ns) { _preview = undefined; }
         });
         _preview = ns;
 
@@ -251,6 +254,7 @@ function onStopPreviewClick(e) {
 }
 
 function onPublishClick(e) {
+    if (!_joinedChannel) { _status('Join a room before publishing.'); return; }
     var constraints = utils.extendz({}, Constraints[sl_profiles.value || '180P_1'], {
         video: { deviceId: sl_cameras.value },
         audio: { deviceId: sl_microphones.value },
@@ -265,8 +269,9 @@ function onPublishClick(e) {
     var withcamera = sl_mode.value == 2;
 
     if (_preview) {
-        return _preview.publish().then(function () {
-            _preview = undefined;
+        var preview = _preview;
+        return preview.publish().then(function () {
+            if (_preview === preview) { _preview = undefined; }
         }).catch(function (err) {
             console.warn(`${err}`);
         });
@@ -357,7 +362,8 @@ function onUnpublishClick(e) {
 }
 
 function onPlayClick(e) {
-    play(in_data.value);
+    if (!_joinedChannel) { _status('Join a room before playing.'); return; }
+    play(in_data.value.trim());
 }
 
 function play(name) {
@@ -385,7 +391,8 @@ function play(name) {
 }
 
 function onStopClick(e) {
-    rtc.stop(in_data.value);
+    var name = in_data.value.trim();
+    if (name && rtc.subscribing[name]) { rtc.stop(name); }
 }
 
 function onStatus(e) {
@@ -405,49 +412,69 @@ function _imError(err) {
     rtc.logger.warn(`IM request failed: ${err}`);
 }
 
-function _joinChannel(channel) {
-    var generation = ++_channelGeneration, previous = _requestedChannel || _joinedChannel;
-    _requestedChannel = channel;
-    _joinedChannel = undefined;
-    if (previous && previous !== channel) { im.unsubscribe({ type: 'room', id: previous }).catch(_imError); }
-    im.subscribe({ type: 'room', id: channel }, {
-        actions: IM.Protocol.Action.MESSAGE_SUBSCRIBE | IM.Protocol.Action.MESSAGE_PUBLISH,
-    }).then(function () {
-        if (generation !== _channelGeneration || !_imReady) { return; }
-        _joinedChannel = channel;
-        _setValue('in_nick', im.userId());
-        // Broadcast subscription has no member snapshot; do not display a fabricated count.
-        _setValue('in_online', '—');
-        _request('/channels/' + encodeURIComponent(channel) + '/streams').then(function (result) {
-            rtc.logger.log('Channel media resources (enabled does not mean online):', result.items);
-        }).catch(_imError);
-    }).catch(_imError);
+function _status(text) {
+    _el('status').textContent = text;
+}
+
+async function onSend(e) {
+    e.preventDefault();
+    var input = _el('in_message'), text = input.value.trim(), client = im;
+    if (!text || !_joinedChannel || _el('send').disabled) { return; }
+    _el('send').disabled = true;
+    try {
+        await client.send({ type: 'room', id: _joinedChannel }, text);
+        if (client === im && input.value.trim() === text) { input.value = ''; }
+    } catch (err) {
+        if (client === im) { _status('Message not sent. Check your room permissions.'); }
+    } finally {
+        if (client === im) { _el('send').disabled = false; }
+    }
 }
 
 function onMessage(e) {
-    // Chat content is not an authority for media discovery or automatic playback.
+    var data = e.data;
+    if (e.srcElement !== im || !_joinedChannel || !data.target || data.target.type !== 'room' ||
+        data.target.id !== _joinedChannel || !data.sender || typeof data.content !== 'string') { return; }
+    var list = _el('messages'), row = document.createElement('li');
+    row.textContent = data.sender.id + '  ' + data.content;
+    if (list.children.length >= 100) { list.removeChild(list.firstElementChild); }
+    list.appendChild(row);
+    list.scrollTop = list.scrollHeight;
 }
 
 function onNotify(e) {
-    if (e.data.event === IM.Protocol.Event.STREAM_PUBLISH_START || e.data.event === IM.Protocol.Event.STREAM_PUBLISH_STOP) {
-        rtc.logger.log('Channel media event:', e.data.payload);
-    }
-    if (e.data.event === IM.Protocol.Event.IM_SUBSCRIBE_STOP && e.data.payload.target.id === _joinedChannel) {
-        _joinedChannel = undefined;
-        _setValue('in_online', '—');
+    if (e.srcElement !== im || !_joinedChannel) { return; }
+    var payload = e.data.payload;
+    if (e.data.event === IM.Protocol.Event.IM_SUBSCRIBE_STOP && payload && payload.target &&
+        payload.target.type === 'room' && payload.target.id === _joinedChannel) {
+        onLeaveClick();
+        _status('Room subscription ended. Check access before joining again.');
     }
 }
 
 function onClose(e) {
-    if (e.srcElement === im) {
-        clearTimeout(_renewal);
-        _channelGeneration++;
-        _imReady = false;
-        _requestedChannel = _joinedChannel = undefined;
-        _setValue('in_online', '—');
-        im = undefined;
+    if (im && e.srcElement === im) { onLeaveClick(); }
+}
+
+function onPlaybackChange() {
+    var video = _el('replay'), file = _el('in_file').files[0];
+    if (_playbackURL) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        URL.revokeObjectURL(_playbackURL);
+        _playbackURL = undefined;
     }
-    rtc.logger.log(`onClose: reason=${e.data.reason}`);
+    video.hidden = !file;
+    if (file) {
+        if (!/\.(webm|mp4|m4a|ogg|wav)$/i.test(file.name)) {
+            video.hidden = true;
+            _status('Choose a saved WebM, MP4, M4A, Ogg or WAV file.');
+            return;
+        }
+        _playbackURL = URL.createObjectURL(file);
+        video.src = _playbackURL;
+    }
 }
 
 async function onRecordClick(e) {
@@ -456,11 +483,18 @@ async function onRecordClick(e) {
         for (var i in rtc.publishing) {
             var ns = rtc.publishing[i];
             // File completion is local; it never gates stream release or hangs up the call.
-            _writer = await ns.record('vod.webm');
+            var generation = _channelGeneration;
+            var writer = await ns.record('vod.webm');
+            if (generation !== _channelGeneration) { writer.close(); return; }
+            _writer = writer;
+            _status('Recording this publisher locally. Stop to finish the download.');
             _writer.addEventListener(SaverEvent.WRITEREND, onWriterEnd);
-            break;
+            return;
         }
-    } catch (err) { rtc.logger.error('Local recording: ' + err.name + ': ' + err.message); }
+        _status('Publish before starting a local recording.');
+    } catch (err) {
+        if (generation === _channelGeneration) { _status('Local recording unavailable. Check browser support and disk space.'); }
+    }
 }
 
 function onStopRecordClick(e) {
@@ -469,7 +503,7 @@ function onStopRecordClick(e) {
 
 function onWriterEnd(e) {
     e.srcElement.removeEventListener(SaverEvent.WRITEREND, onWriterEnd);
-    rtc.logger.log('Local recording ended: ' + e.data.outcome);
+    if (_writer === e.srcElement && _joinedChannel) { _status('Local recording ended. Result: ' + e.data.outcome); }
     if (_writer === e.srcElement) { _writer = undefined; }
 }
 
@@ -556,7 +590,9 @@ function _detachVideo(video) {
 //     });
 // }, 1000);
 
-async function _request(path, method, body) {
+async function _request(path, method, body, signal) {
+    // The RTC credential callback already has a deadline and a cancellation signal.
+    if (signal) { return _account.request(path, method, body, signal); }
     var controller = new AbortController(),
         timer = setTimeout(function () { controller.abort(); }, rtc.config.timeout);
     try {
@@ -567,13 +603,17 @@ async function _request(path, method, body) {
 }
 
 async function _credentials(context) {
-    var channel = _value('in_channel', ''),
-        generation = _channelGeneration;
+    var channel = _joinedChannel, generation = _channelGeneration;
     if (!channel) {
         throw new Error('Sign in and select a channel before publishing or playing.');
     }
-    var account = await _request('/session');
-    if (!account.im || !account.im.media) {
+    function checkRoom() {
+        if (generation !== _channelGeneration || channel !== _joinedChannel || (context.signal && context.signal.aborted)) {
+            throw new DOMException('Room session ended', 'AbortError');
+        }
+    }
+    checkRoom();
+    if (!_session.im.media) {
         throw new Error('Media signing is not enabled in the account authority configuration.');
     }
     var stream = context.streamId;
@@ -583,42 +623,40 @@ async function _credentials(context) {
             purpose: context.purpose,
             audio: context.audio,
             video: context.video,
-        });
+        }, context.signal);
+        checkRoom();
         stream = resource.id;
     }
-    if (generation !== _channelGeneration || channel !== _value('in_channel', '')) {
-        throw new DOMException('Channel selection changed', 'AbortError');
-    }
     var result = await _request('/streams/' + encodeURIComponent(stream) + '/credentials', 'POST', {
+        channelId: channel,
         protocol: context.protocol,
         direction: context.direction,
         connectionId: context.connectionId,
         generation: context.generation,
-    });
-    if (generation !== _channelGeneration || channel !== _value('in_channel', '')) {
-        throw new DOMException('Channel selection changed', 'AbortError');
-    }
+    }, context.signal);
+    checkRoom();
     return result;
 }
 
 function _scheduleRenewal() {
     clearTimeout(_renewal);
-    if (!_imReady || !_session || !_session.im) {
+    if (!im || !_joinedChannel) {
         return;
     }
     var client = im;
     _renewal = setTimeout(async function () {
-        if (!_imReady || im !== client) {
+        if (im !== client) {
             return;
         }
         try {
             var token = await _request('/session/reauth-token', 'POST', { audience: _session.im.audience });
-            if (!_imReady || im !== client) {
+            if (im !== client) {
                 return;
             }
             await client.reauth(token.token);
-            _scheduleRenewal();
+            if (im === client) { _scheduleRenewal(); }
         } catch (err) {
+            if (im !== client) { return; }
             _imError(err);
             client.close();
         }

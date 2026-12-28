@@ -102,3 +102,50 @@
 #view video:nth-child(even) {
 	float: none;
 }
+
+#status {
+    min-height: 1.5em;
+    margin: 12px 0;
+}
+
+.room-tools {
+    clear: both;
+    padding: 16px 0;
+}
+
+.room-tools h2 {
+    margin: 18px 0 8px;
+    font-size: 18px;
+}
+
+.room-tools form {
+    display: flex;
+    gap: 8px;
+}
+
+#messages {
+    list-style: none;
+    max-height: 12rem;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+#messages li {
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+#in_message {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+}
+
+#send {
+    padding: 8px 16px;
+}
+
+#in_file, #replay {
+    margin-top: 8px;
+    max-width: 100%;
+}
