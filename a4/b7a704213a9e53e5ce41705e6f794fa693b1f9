@@ -1,0 +1,21 @@
+example/rtc/room.md
+  s_af0e97fac08488::t_d4937bbbaefe29 27,46
+example/rtc/voice/audio-leg.js
+  s_af0e97fac08488::t_46e5d946511703 37-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "a4b7a704213a9e53e5ce41705e6f794fa693b1f9",
+  "prompts": {},
+  "sessions": {
+    "s_af0e97fac08488": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b660-da2a-7563-91fd-f15937f209ed",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Spencer <670292548@qq.com>"
+    }
+  }
+}
