@@ -8,6 +8,12 @@ Build a live stream, a video call, a chat room or a cloud game with four modular
 
 [官网](https://oddengine.com) · [快速播放与一键换肤](#快速播放与一键换肤) · [构建与按需加载](#构建与按需加载) · [源码示例](examples/) · [开发者中心](https://oddengine.com/zh/paas/developers/)
 
+> **[odd.d Enterprise](https://oddengine.com/en/paas/products/private.html) · [企业私有化部署](https://oddengine.com/zh/paas/products/private.html)**
+>
+> Run interactive video and messaging on your own servers. Keep your sign-in flow, route sessions across nodes with Capricorn and store recordings on your network. [Discuss deployment](https://oddengine.com/en/paas/support/contact.html?deployment=enterprise)
+>
+> 企业培训可用 Player 观看、RTC 连麦、IM 提问。服务端用 odd.d 企业版转发和录制，接入摩羯调度多台节点。客户后台继续管理账号与权限。 [咨询企业部署](https://oddengine.com/zh/paas/support/contact.html?deployment=enterprise) · [比较部署方式](https://oddengine.com/zh/paas/developers/odd-d.html)
+
 | 模块 | 适用场景 | 接入入口 |
 | --- | --- | --- |
 | [Common](src/utils/) | 事件、网络、资源传输、皮肤与质量统计 | [构建清单](compile.sh) |
