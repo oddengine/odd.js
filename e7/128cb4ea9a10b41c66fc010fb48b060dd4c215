@@ -1,0 +1,55 @@
+README.md
+  s_61418106360051::t_7848e22648c339 3,5,7,9,11,13-19,21,23,25-27,29-35,37-39,41,43,45-47,49,51,53,55,57,60,64,68-69,77,85-98,100,102,104,106-128,130
+examples/common/account.js
+  s_61418106360051::t_a75d13a80297fa 1-3,33-34
+examples/common/global.css
+  s_61418106360051::t_54d6456d080350 1
+examples/famicom/css/style.css
+  s_61418106360051::t_6c57a644369d80 1-6
+examples/famicom/index.html
+  s_61418106360051::t_7ce220e644b9f6 19,43-62,64-66,77
+examples/im/css/style.css
+  s_61418106360051::t_c35973ff52aa30 1
+examples/im/index.html
+  s_61418106360051::t_855a7324f6ed51 11,41-54,68-71,84-85,103-106
+examples/im/js/channel.js
+  s_61418106360051::t_74d25988ba45f5 1-13,15-35,37-44,46-57,59-74,76-83,85-93,95-110
+examples/im/js/main.js
+  s_61418106360051::t_a53a8ac3955e00 365-366,371-375,386-387,500-501
+examples/im/js/reliable.js
+  s_61418106360051::t_a941ae658cbf6d 1-69
+examples/player/css/style.css
+  s_61418106360051::t_25f61f5b66dce7 1-6
+examples/player/index.html
+  s_61418106360051::t_6657e63e481b8c 20,44-63,69-80,93-94,101-102,106-109,119-122,136,140-141,146-147
+examples/player/js/main.js
+  s_61418106360051::t_68292ce7b81bb4 74-83,85,90,145,149-151,156-160,163-166
+examples/player/js/vod.js
+  s_61418106360051::t_d912fc5d3a7a6a 1-59
+examples/rtc/css/style.css
+  s_61418106360051::t_c2f24d6a5f2be7 1
+examples/rtc/index.html
+  s_61418106360051::t_46cdb8923ec516 19,43-62,68-79
+examples/rtc/js/main.js
+  s_61418106360051::t_5488e7cea6c361 63-64,117-119,491-492,593-595,614-615
+examples/rtc/speakers.js
+  s_61418106360051::t_9b489e3f07dc58 4-13,17-18
+examples/rtc/voice/support.js
+  s_61418106360051::t_9f7c5923a94186 7-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "e7128cb4ea9a10b41c66fc010fb48b060dd4c215",
+  "prompts": {},
+  "sessions": {
+    "s_61418106360051": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfb5-19df-7911-98e0-99a93112ca2f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Spencer <670292548@qq.com>"
+    }
+  }
+}
