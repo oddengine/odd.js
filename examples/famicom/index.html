@@ -1,0 +1,100 @@
+﻿<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>odd.js - Famicom Cloud Game Example</title>
+
+    <meta charset="utf-8" />
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta name="format-detection" content="telephone=no,email=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="App-Config" content="fullscreen=yes, useHistoryState=yes, transition=yes" />
+
+    <link type='text/css' rel='stylesheet' href='css/style.css' />
+    <link type='text/css' rel='stylesheet' href='../../css/odd.famicom.classic.css' />
+
+    <!-- odd.common (source order in compile.sh) -->
+    <script type='text/javascript' src='../../src/odd.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.amf.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.bitstream.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.browser.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.crypt.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.css.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.endian.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.filesaver.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.golomb.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.logger.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.url.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.xml2json.js'></script>
+    <script type='text/javascript' src='../../src/utils/mpd/mpd.js'></script>
+    <script type='text/javascript' src='../../src/utils/mpd/mpd.matchers.js'></script>
+    <script type='text/javascript' src='../../src/utils/mpd/mpd.matchers.datetime.js'></script>
+    <script type='text/javascript' src='../../src/utils/mpd/mpd.matchers.duration.js'></script>
+    <script type='text/javascript' src='../../src/utils/mpd/mpd.matchers.numeric.js'></script>
+    <script type='text/javascript' src='../../src/utils/mpd/mpd.matchers.string.js'></script>
+    <script type='text/javascript' src='../../src/events/events.js'></script>
+    <script type='text/javascript' src='../../src/events/events.eventdispatcher.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.streamsaver.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.timer.js'></script>
+    <script type='text/javascript' src='../../src/io/io.js'></script>
+    <script type='text/javascript' src='../../src/io/io.fetch.js'></script>
+    <script type='text/javascript' src='../../src/io/io.mozstream.js'></script>
+    <script type='text/javascript' src='../../src/io/io.msstream.js'></script>
+    <script type='text/javascript' src='../../src/io/io.websocket.js'></script>
+    <script type='text/javascript' src='../../src/io/io.xhr.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.skin.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.settings.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.settingspanel.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.mediarequest.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.routing.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.controlmenu.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.mediacontrols.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.vod.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.playbacksession.js'></script>
+    <script type='text/javascript' src='../../src/utils/mpd/mpd.manifest.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.quality.js'></script>
+    <script type='text/javascript' src='../../src/utils/utils.icerecovery.js'></script>
+
+    <!-- odd.famicom (source order in compile.sh) -->
+    <script type='text/javascript' src='../../src/famicom/famicom.js'></script>
+    <script type='text/javascript' src='../../src/famicom/famicom.input.js'></script>
+
+    <!-- odd.famicom.ui (source order in compile.sh) -->
+    <script type='text/javascript' src='../../src/famicom/ui/ui.js'></script>
+    <script type='text/javascript' src='../../src/famicom/ui/components/components.js'></script>
+    <script type='text/javascript' src='../../src/famicom/ui/components/components.button.js'></script>
+    <script type='text/javascript' src='../../src/famicom/ui/components/components.joystick.js'></script>
+    <script type='text/javascript' src='../../src/famicom/ui/components/components.toggle.js'></script>
+    <script type='text/javascript' src='../../src/famicom/ui/components/components.label.js'></script>
+    <script type='text/javascript' src='../../src/famicom/ui/components/components.panel.js'></script>
+    <script type='text/javascript' src='../../src/famicom/ui/components/components.settings.js'></script>
+    <script type='text/javascript' src='../../src/famicom/ui/ui.display.js'></script>
+    <script type='text/javascript' src='../../src/famicom/ui/ui.controlbar.js'></script>
+    <script type='text/javascript' src='../../src/famicom/ui/ui.dashboard.js'></script>
+</head>
+
+<body ontouchstart=''>
+    <div class='page'>
+        <div id='game' class='game'></div>
+        <div class='panel'>
+            <input id='server' type='text' value='https://localhost/famicom' autocapitalize='off'>
+            <input id='token' type='text' value='demo-token' placeholder='Application token cookie' autocapitalize='off' onchange='onTokenChange();'>
+            <input id='instance' type='text' placeholder='instance' autocapitalize='off'>
+            <input id='player' type='text' placeholder='player' autocapitalize='off'>
+            <input id='gameName' type='text' value='1943' autocapitalize='off'>
+            <a class='btn green-fill' onclick='onInitClick();'>Create &amp; Play</a>
+            <a class='btn green-fill' onclick='onJoinClick();'>Join</a>
+            <a class='btn green-fill' onclick='onReconnectClick();'>Reconnect</a>
+            <a class='btn green-fill' onclick='onLeaveClick();'>Leave</a>
+            <a class='btn green-fill' onclick='onDestroyClick();'>Destroy</a>
+        </div>
+    </div>
+
+    <script type='text/javascript' src='js/main.js'></script>
+</body>
+
+</html>
