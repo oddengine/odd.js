@@ -1,0 +1,19 @@
+css/odd.brand-tokens.css
+  s_61418106360051::t_ef63959f0d4b1c 98-107,110-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "a85ddda3f77fc42b293588ac1c0e2c49e5d67221",
+  "prompts": {},
+  "sessions": {
+    "s_61418106360051": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfb5-19df-7911-98e0-99a93112ca2f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Spencer <670292548@qq.com>"
+    }
+  }
+}
