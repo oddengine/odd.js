@@ -1,123 +1,142 @@
 # odd.js
 
-odd.js provides independent Player, RTC, IM and Famicom SDKs for the browser. Each instance manages its own lifecycle and can run with or without a UI.
+**Common + Player · RTC · IM · Famicom**
 
-odd.js 是面向媒体播放、实时通信、即时消息与云游戏的模块化 Web SDK 系列。它以共享浏览器基础库为底座，提供独立的 Player、RTC、IM、Famicom SDK，并将协议及运行时逻辑与可选 UI 插件分离，支持多个实例独立运行。服务端可参考 [odd.d](https://github.com/oddengine/odd.d)。
+Build a live stream, a video call, a chat room or a cloud game with four modular Web SDKs on one shared browser library.
 
-[Website](https://oddengine.com) · [Examples](examples/) · [SDK 文档](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/catalog.md)
+用 **Player** 播放一场直播，用 **IM** 让观众边看边聊，再接入 **RTC** 让观众上麦。做云游戏时，**Famicom** 负责接收游戏画面、回传手柄输入。四个模块共用 **Common**，可以按需加载、独立创建实例，使用内置 UI 或接入自己的界面。
 
-## Examples / 示例
+[官网](https://oddengine.com) · [快速播放与一键换肤](#快速播放与一键换肤) · [构建与按需加载](#构建与按需加载) · [源码示例](examples/) · [开发者中心](https://oddengine.com/zh/paas/developers/)
 
-从仓库根目录提供 HTTPS 静态服务，保留 `src/`、`css/` 和 `examples/` 的相对位置。示例页直接加载源码。IM、RTC 和 Player 共用 [AccountClient](examples/common/account.js)，将三个页面的 `odd-api` 设置为相同的同源账号接口前缀，默认值为 `/api/account`。签名密钥留在服务端。
+| 模块 | 适用场景 | 接入入口 |
+| --- | --- | --- |
+| [Common](src/utils/) | 事件、网络、资源传输、皮肤与质量统计 | [构建清单](compile.sh) |
+| [Player](src/player/) | 多协议直播、点播、互动观看 | [播放器示例](examples/player/index.html) |
+| [RTC](src/rtc/) | 音视频通话、直播连麦、屏幕共享 | [互动房间](examples/rtc/index.html) |
+| [IM](src/im/) | 私聊、群聊、直播间消息与频道事件 | [账号与频道](examples/im/index.html) |
+| [Famicom](src/famicom/) | 在浏览器里联机玩 FC 云游戏 | [云游戏示例](examples/famicom/index.html) |
 
-| 页面 | 如何使用 |
-|---|---|
-| [IM 账号与频道](examples/im/index.html) | 登录两个有权限的账号，创建或加入同一频道。查看[登录、频道订阅和通话配置](examples/im/js/main.js)。 |
-| [RTC 互动房间](examples/rtc/index.html) | 在两个浏览器配置中分别登录，填入相同的频道 UUID，点击 Join。一方 Publish，另一方把发布端显示的流 UUID 填入 Stream ID，再点击 Play。 |
-| [语音助手](examples/rtc/voice/index.html) | 用合成音试验中断、超时、撤回同意和转人工，无需麦克风或外部模型。真实客服接入见[受信宿主示例](examples/rtc/voice/support.js)。 |
-| [Player](examples/player/index.html) | 用 `?stream=<流 UUID>` 播放 HTTP-FLV，追加 `&format=cmaf` 或 `&format=hls` 切换格式。追加 `&room=<频道 UUID>` 可同时连接聊天。 |
-| [Famicom 云游戏](examples/famicom/index.html) | 设置游戏服务地址和应用令牌。用 Create & Play 启动，或输入现有实例标识后 Join。 |
+## Common · 共享基础库
 
-### IM 与频道
+Common 提供[事件分发](src/events/)、[HTTP 和 WebSocket 加载器](src/io/)、[连接选路](src/utils/utils.routing.js)、日志、设备设置和主题切换。每个 SDK 实例独立管理自己的连接与状态，同一页面可以同时播放多路视频、收发消息或加入通话。
 
-[可靠消息](examples/im/js/reliable.js)和[频道事件](examples/im/js/channel.js)是按需导入的 ES 模块。传入登录完成的 Core IM 实例，按[账号示例](examples/im/js/main.js)配置 `credentials` 和 `storageFactory`。每个订阅只由一处管理。使用内置 Conversation 插件时，它会随会话切换处理订阅。
+- **点播传输**　`odd.VOD` 支持分片校验、暂停、续传和本地保存。见[文件传输示例](examples/player/js/vod.js)。
+- **质量统计**　`odd.quality` 默认关闭。按需启用后可收集播放缓冲、音视频通话、消息和游戏会话的质量数据。见[采集配置](src/utils/utils.quality.js)。
 
-```js
-// 在 examples/im/ 下的宿主模块中使用，im 和 peerId 由宿主提供。
-import { openConversation } from './js/reliable.js';
+## Player · 直播与点播
 
-const chat = await openConversation(im, { type: 'user', id: peerId });
-try {
-    await chat.send('Hello');
-} finally {
-    await chat.close();
-}
+**H.264 / H.265 多编码播放、直播自动追赶、插件组合与一键换肤。** 直播间可以用 HTTP-FLV 覆盖普通观众，用 WebRTC 让嘉宾连麦，回放时复用同一套播放控件。
+
+### 按播放源选择协议
+
+| 播放源 | `type` | 播放方式 |
+| --- | --- | --- |
+| HTTP-FLV、WebSocket-FLV | `FLV` | 解析 FLV，重封装后通过浏览器 Media Source Extensions（MSE）播放 |
+| HTTP-CMAF、WebSocket 分片 MP4 | `FMP4` | 接收并追加 fMP4 媒体分片 |
+| HLS、MP4、WebM、MP3 等 | `SRC` | 使用浏览器原生媒体能力，HLS 需要原生支持 |
+| MPEG-DASH | `DASH` | 根据流 ID 获取 MPD，解析音视频轨道并通过 MSE 加载分片 |
+| WebRTC / WHEP | `RTC` | 通过 RTC 模块订阅实时流，适合低延迟互动 |
+
+- **多编码**　支持 H.264（AVC）、H.265（HEVC）视频与 AAC、Opus 音频。FLV 和 fMP4 中的 H.265 优先使用浏览器原生解码，遇到不支持或解码失败时，按需加载 [FFmpeg WebAssembly 解码器](wasm/hevc/README.md)，在 Worker 中解码。实际可用的音视频组合取决于封装、协议和浏览器。
+- **防止直播延迟累积**　网络抖动后，[FLV](src/player/module/module.flv.js) 和 [fMP4](src/player/module/module.fmp4.js) 的 MSE 播放会自动追赶。默认缓冲积压超过 3 秒时以 1.2 倍速播放，超过 5 秒时先向前跳转，追上后恢复正常速度。[H.265 软解](src/player/av/av.hevc.js)则从靠近直播最新画面的关键帧恢复。实际延迟仍受采集、网络和设备影响。
+- **多线路与清晰度**　为同一节目配置多个 `sources`，用 `ui.definition(index)` 切换清晰度。接入频道状态后，[Program](src/player/player.program.js) 可以按终端能力选择可用线路，在播放失败时尝试其他线路。
+
+### 插件与互动观看
+
+| 需求 | 如何组合 |
+| --- | --- |
+| 连麦 | [Chat](src/player/ui/ui.chat.js) 借助 RTC 发布本地音视频、订阅远端嘉宾，在主画面浮窗或网格中展示。应用负责上麦申请和席位授权。 |
+| 一起看 | 用 Player 和 IM 组合实现同步观影。应用通过 IM 传递房主的选片、播放状态和时间戳，校验控制权限后调用 `ui.play()`、`ui.pause()` 和 `ui.seek(seconds)` 校准各端进度。 |
+| 弹幕 | [Comments](src/player/ui/ui.comments.js) 将 `ui.comment(text)` 送入画面。可以接入 IM 消息或自己的弹幕服务。 |
+| 播放界面 | 按需组合海报、Logo、播放列表、控制栏和统计面板。支持截图、剧场模式、全屏及兼容播放源的本地录制。见 [UI 插件](src/player/ui/)。 |
+
+### 快速播放与一键换肤
+
+[构建](#构建与按需加载)后，将下面的页面放在仓库根目录，把 `/live/demo.flv` 换成可直接访问的直播流。通过 HTTPS 打开页面，点击播放键。示例用品牌色标记控制栏，点击按钮调用 `ui.skin()` 切换主题，无需重新拉流。
+
+```html
+<link rel="stylesheet" href="./css/odd.player.classic.css">
+<link rel="stylesheet" href="./css/odd.products.css">
+<style>
+  #player .pe-controlbar { box-shadow: inset 0 3px var(--odd-accent); }
+</style>
+<div id="player" style="width:100%; max-width:960px; aspect-ratio:16/9"></div>
+<button id="theme" type="button">切换深浅主题</button>
+
+<script src="./release/odd.min.js"></script>
+<script type="module">
+  const ui = odd.player.ui.create();
+  await ui.setup(document.querySelector('#player'), {
+    playlist: [{
+      type: 'FLV',
+      vod: false,
+      sources: [{ url: new URL('/live/demo.flv', location.origin).href }]
+    }],
+    plugins: [
+      { kind: 'Poster', visibility: false },
+      { kind: 'Logo', visibility: false },
+      { kind: 'Chat', visibility: false },
+      {
+        kind: 'Controlbar',
+        autohide: false,
+        layout: '[Toggle:playing=off off=播放;on=暂停]||[Toggle:fullscreen=off off=全屏;on=退出全屏]'
+      }
+    ]
+  });
+
+  let theme = 'light';
+  ui.skin({ brand: 'live', theme });
+  document.querySelector('#theme').onclick = () => {
+    theme = theme === 'light' ? 'dark' : 'light';
+    ui.skin({ brand: 'live', theme });
+  };
+</script>
 ```
 
-- 可靠收发需要稳定的设备身份和可写的 IndexedDB。消息落盘后才能确认。发送结果未知时保留原请求 ID，按原操作恢复。
-- 本地翻页、云端历史、私人已读和公开阅读是独立操作。公开阅读须经本人同意，只提交实际显示的消息。详见[存储与阅读契约](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/im-api.md)。
-- 礼物、席位和发布状态走可靠事件。礼物结果未知时查原交易，历史展示不触发扣款或动画。通话还要同时满足账号服务和 IM 握手公布的能力，媒体使用本次通话已分配的流。
+[完整播放器示例](examples/player/js/main.js)支持 `?stream=<流 UUID>`，默认使用 HTTP-FLV。追加 `&format=cmaf` 或 `&format=hls` 切换格式，追加 `&room=<频道 UUID>` 接入聊天。受保护的直播源需提供 `streamId`，由宿主通过 `credentials` 回调获取短期凭据。
 
-### RTC 与语音
+## RTC · 实时音视频
 
-账号服务须支持频道成员、媒体授权和房间发布预留，媒体节点须提供 WHIP、WHEP 及对应频道事件。每次授权都带上频道 ID。聊天只显示本次连接最近的 100 条广播。断开会关闭本地会话并清空视图，保留频道成员身份。
+同一个 `odd.rtc.create()` 实例可以预览摄像头、发布麦克风和屏幕画面，同时订阅多路远端流。通过 WHIP 发布、WHEP 订阅，应用按流管理开始和停止。
 
-- [发布参数](examples/rtc/js/main.js)支持 `?simulcast=1`、`?av1=1`、`?svc=1` 和 `?svc=1&simulcast=1`，以浏览器实际协商结果为准。[说话者示例](examples/rtc/speakers.js)将资源 ID、发布代次和真实 NetStream 关联到 RTC UI。
-- 录制前取得参与者同意。只发布一路本地媒体，选择 Record locally，停止后在 Local replay 选择下载的文件。平台录制另有独立任务和资产状态。
-- 真实客服使用独立的音频房间与两个专用账号。将[授权与回收](examples/rtc/voice/broker.js)留在受信环境，撤回同意、切换音源或断线时取消操作。只有人工实际接入后才报告交接完成。
+- **采集与处理**　支持设备切换、屏幕共享、人像美颜、音视频混合、音量检测和本地录制。见 [NetStream](src/rtc/rtc.netstream.js) 和[发言人展示](examples/rtc/speakers.js)。
+- **多层编码**　[互动房间](examples/rtc/js/main.js)可用 `?simulcast=1` 请求多路编码，`?av1=1` 请求 AV1，`?svc=1` 请求 AV1 分层编码。实际结果以浏览器和服务端协商为准。
 
-### Player 与点播
+在两个浏览器会话中分别登录，加入同一频道。一端点击 **Publish**，另一端把发布端的流 UUID 填入 **Stream ID**，点击 **Play**。
 
-[原生 HLS](examples/player/js/main.js)需要浏览器支持、有效的直播流和服务端允许的页面来源。示例默认请求 `/live/hls/<流 UUID>/v2/index.m3u8`，可在页面的播放地址输入框中指定部署使用的清单地址。路径中的版本用于选择分片格式，凭据版本由后台返回。
+## IM · 即时消息
 
-[点播传输](examples/player/js/vod.js)展示分片校验、暂停续传和本地保存。使用前加载包含 `odd.VOD` 的 common 包，或在 `src/odd.js` 后加载 [utils.vod.js](src/utils/utils.vod.js)。由宿主提供资产身份、短期凭据和完成接口。在用户点击时选择保存位置，续传保留原文件句柄及已写入的检查点。保存录制清单只会下载清单本身。
+用 `odd.im.create()` 接入自己的界面，或用 `odd.im.ui.create()` 组合联系人、会话列表、消息窗口和通话面板。
 
-## SDK notes / 接入说明
+- **私聊与群聊**　[可靠消息示例](examples/im/js/reliable.js)展示订阅、发送、历史翻页和已读处理。使用稳定的设备身份和可写的 IndexedDB，接收消息落盘后再确认。
+- **频道与互动**　[频道事件示例](examples/im/js/channel.js)展示如何处理礼物、席位和发布状态。直播间可以把聊天送入 Player 弹幕层，把发布事件交给 RTC 订阅。
+- **音视频通话**　IM 管理邀请、接听和挂断，RTC 负责音视频。见[账号、频道和通话配置](examples/im/js/main.js)。
 
-### Signed admission and native HLS
+## Famicom · FC 云游戏
 
-IM accepts short signed tickets as well as legacy opaque tickets. The IM example
-uses /session im.admissionVersion to avoid periodic v1 channel renewal in v2. The
-business session still has an expiry. Live-channel creation and explicit timed /
-permanent restrictions replace the old ambiguous banned/muted member writes.
-An active subscription may request a fresh ordinary grant after a low-frequency
-restriction event. Closed subscriptions and media publishers are not resurrected.
+游戏运行在云端，浏览器通过 WebRTC 接收音视频，通过 DataChannel 回传控制器输入。玩家可以创建游戏、加入已有实例，或用原玩家标识重新连接。
 
-For credentials.version=2, native HLS loads the signed manifest URL directly and
-refreshes its proof at 75% of playbackUntil, without playback POST/PATCH/DELETE.
-Refreshing replaces the native media URL and can affect continuity. v1 behavior below remains available. External DASH clients
-can use the same signed GET URL.
+[控制器](src/famicom/famicom.input.js)支持键盘、实体手柄和多点触控虚拟摇杆。默认用方向键或 WASD 移动，J / K 对应 B / A，G / H 对应 Select / Start。可用 `input.keyboard(mapping)` 自定义键位。
 
-### Protected native HLS (v1 compatibility)
+在[云游戏示例](examples/famicom/js/main.js)中设置游戏服务地址和应用令牌，点击 **Create & Play** 启动游戏，或输入已有实例标识后点击 **Join**。
 
-SRC supports protected HLS on browsers with native HLS playback. Supply an
-explicit `streamId`, a configured manifest URL, `mode: 'live'`, and an async
-`credentials(context)` callback. The context includes protocol `HLS`, format
-`cmaf` or `mpegts`, connectionId, decimal-string generation, `renew`, and signal.
-Forward only the media API fields. Keep connectionId/generation unchanged when
-renew is true. Return the backend credential response including playbackUntil.
+## 构建与按需加载
 
-SRC opens a bounded playback session, uses per-session HttpOnly cookies and
-`crossOrigin = 'use-credentials'`, renews before expiry, and stops the permission
-on stop, error, ended or destroy. Changing sources cancels pending work. A lost
-DELETE is bounded by the node's playback lifetime. Renewal does not reload the
-video or allocate each fragment. Configure exact media-server CORS and a
-same-site HTTPS deployment. Cookie restrictions still apply. No DASH decode
-module or HLS software decoder is included.
+安装 Node.js 和 Terser。在仓库根目录执行 `bash compile.sh`，Windows 使用 `compile.bat`。构建脚本从 PATH 调用 `terser`，产物写入 `release/`。
 
-### IM and RTC
+| 加载方式 | 脚本顺序 |
+| --- | --- |
+| 全部模块与 UI | 只加载 `odd.min.js`，其中已包含 Common |
+| 按需加载 | 先加载 `odd.common.min.js`，再加载所需的 `odd.player.min.js`、`odd.rtc.min.js`、`odd.im.min.js` 或 `odd.famicom.min.js` |
+| 可选 UI | 在核心模块之后加载对应的 `odd.<模块名>.ui.min.js` 和[样式](css/)。Player UI 的设备设置和连麦依赖 RTC，须在 Player UI 之前加载 `odd.rtc.min.js` |
 
-[频道普通消息](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/channel-messages.md)：具名用户使用稳定设备与持久存储；在线广播和可靠消息沿原消息接口，媒体发现仍使用 events。
+保留 `release/wasm/hevc/` 及其相对目录，供 H.265 软件解码按需加载。自定义部署路径时设置 `hevc.url`。本地录制还需部署 `odd.recording.worker.js` 并配置 Service Worker 作用域。
 
-IM `fetch(conversationId, cursor, limit)`一次获取一页，默认50、可请求1–64条；不加查询速度／次数限制。页保存后的自动COMMIT同样免于查询限速，连接背压及原存储预算保留。实际页可因编码预算少于请求条数，继续使用nextCursor翻页。
+[示例](examples/)直接引用源码。用 HTTPS 托管仓库根目录，保留 `src/`、`css/` 和 `examples/` 的相对位置。Player、RTC 和 IM 的账号示例共用 [AccountClient](examples/common/account.js)，默认账号接口前缀为 `/api/account`，可通过页面的 `odd-api` 配置。签名密钥留在服务端。
 
-网站审批后的只读呈现：[IM 只读会话](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/im-api.md)。
+### 接入参考
 
-[RTC 产品参与接口](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/rtc-participation.md)：同一实例多路发布／订阅共享用户凭据与参与生命周期。节点WHIP／WHEP、独立资源管理证明和平台调度回调已有源码接线；调度、分发与运行覆盖按知识库对应专题分别记录。
-
-产品直播的WHIP／WHEP、HTTP-FLV／CMAF已接[新版App凭据与独立媒体证明](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/media-live.md)，复用既有credentials回调；直播不注册RTC参与，按所属live产品计字节。本次仅源码接线，release未重建。
-
-Shared regional discovery / 共享地域入口：[接口说明](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/common-connection-routing.md)。IM、RTC、Player 复用公开地域提示；媒体目标、凭据和原子分配保持各自职责。
-
-[正常密钥轮转](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/common-key-rotation.md)已接入按需重取：HTTP 明确凭据失效最多重试一次；频道 IM 新连接主动取新票据。已建立的连接不因普通换钥断开。
-
-### UI and game controls
-
-聚合 App SDK 已移除。产品应用直接组合独立 Player、RTC、IM、Famicom 实例和可选 UI；巨蟹直播、天秤会议、双子通信的业务流程由网站产品层实现。`odd.min.js` 仅是独立 SDK 的合并分发文件，不提供 `odd.App`／`odd.app`。
-
-独立视图、共享订阅、AppID 握手绑定与模块设置见 [组合接口](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/ui-composition.md)。
-
-2.5.25：独立 Player／RTC／IM 的产品皮肤与网站已确认配色同步，字号、尺寸、圆角和安全留白保持。加载 `css/odd.products.css` 会自动加载 `odd.brand-tokens.css`，再用 `ui.skin({brand,theme})` 选择品牌／深浅。颜色由相邻 www 的 `scripts/sync-sdk-brand-tokens.mjs` 生成并随本仓提交；独立使用或编译 SDK 不需要 www，也不加载网站背景。详见 [皮肤同步](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/ui-composition.md#设置与外观)。
-
-Famicom keyboard / 游戏键位：`odd.Famicom.Input.Keyboard` 提供默认的 `KeyboardEvent.code → Famicom.Key` 映射；`input.keyboard()` 返回副本，`input.keyboard(mapping)` 校验并替换映射，成功返回 `true`，非法映射返回 `false` 且保持原值。替换会清除旧按键状态，须重新按下才生效；宿主负责设置界面与保存偏好。`Input.isKeyboard(mapping)` 可用于加载前校验。默认 Select=G、Start=H、B=J、A=K，方向键与 WASD 均可移动。
-
-`Input.Keyboard` exposes the default code-to-button map. `input.keyboard()` returns a copy. `input.keyboard(map)` validates and replaces it, clears held inputs, and returns a boolean. `Input.isKeyboard(map)` validates persisted mappings. Preferences and the settings UI belong to the host. Browser regression: serve this repository and open `test/famicom.input.html` after `bash compile.sh`.
-
-Player 新增 [H.265 原生优先与 WASM 回退](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/player-hevc.md)，FFmpeg 7.0.1 C 源码、scalar/SIMD 产物与可复现脚本随仓库提供。
-
-### Quality
-
-质量采集默认关闭；粒度分为 `basic`（基础）、`standard`（标准）、`detailed`（详细），开关由 `enabled` 独立控制。在创建 SDK 会话前调用 `odd.quality.setup({ enabled: true, level: 'standard', endpoint: '/api/paas/quality/batches', samplePercent: 100 })` 启用 Player直播／点播、游戏、RTC、IM采集。Player复用媒体事件统计播放缓冲，剔除暂停／seek／后台时间；没有呈现帧回调时不伪造首帧。`odd.quality.status()` 返回队列与丢弃计数，`flush()` 尽力推送当前批次，`close()` 停采并丢弃尾量。默认 HTTP 出口不带 Cookie；接收端的 `202` 仅表示内存受理。可用 `setup(config, async (events, signal) => { ... })` 替换批量出口；适配器必须遵守取消信号。源码清单已接入，release 尚未重建。
+[流媒体架构](https://oddengine.com/zh/paas/blogs/webrtc-architecture.html) · [IM 频道架构](https://oddengine.com/zh/paas/blogs/im-architecture.html) · [服务端版本与配置](https://oddengine.com/zh/paas/developers/odd-d.html) · [SDK 接口文档](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/catalog.md)
 
 ## Community
 
@@ -127,4 +146,4 @@ Player 新增 [H.265 原生优先与 WASM 回退](https://github.com/oddengine/o
 
 ## License
 
-[BSD 3-Clause License](LICENSE) · [NOTICE](NOTICE)
+[BSD 3-Clause License](LICENSE) · [NOTICE](NOTICE) · [HEVC 组件及第三方许可](wasm/hevc/licenses/)
