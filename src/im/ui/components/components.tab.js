@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
-        components = odd.IM.UI.components,
+        components = JambuKit.IM.UI.components,
 
         CLASS_TAB = 'im-tab',
         CLASS_TAB_HEAD = 'im-tab-head',
@@ -147,5 +147,5 @@
     Tab.prototype.kind = 'Tab';
 
     components.Tab = Tab;
-})(odd);
+})(JambuKit);
 

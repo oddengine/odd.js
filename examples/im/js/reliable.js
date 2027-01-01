@@ -2,7 +2,7 @@
 // Use a separate client from the IM page's Conversation plugin. It already
 // manages its subscriptions and does not share ownership with this module.
 
-// Configure a raw odd.im.create() with the same credentials and storageFactory
+// Configure a raw JambuKit.im.create() with the same credentials and storageFactory
 // shown in main.js. Register IMEvent.MESSAGE before subscribing. On teardown,
 // close the conversation, then destroy the client if your host owns it.
 // Pass { type: 'user', id } or { type: 'group', id }. Keep the resolved
@@ -10,7 +10,7 @@
 export async function openConversation(im, contact) {
     const { conversationId } = await im.resolve(contact);
     const target = { type: 'conversation', id: conversationId };
-    const action = odd.IM.Protocol.Action;
+    const action = JambuKit.IM.Protocol.Action;
     await im.subscribe(target, {
         messaging: true,
         actions: action.MESSAGE_SUBSCRIBE | action.MESSAGE_COMMIT |

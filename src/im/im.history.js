@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM, Protocol = IM.Protocol, Type = Protocol.Type, Opcode = Protocol.Opcode;
+(function (JambuKit) {
+    var IM = JambuKit.IM, Protocol = IM.Protocol, Type = Protocol.Type, Opcode = Protocol.Opcode;
     function error(name, message) { var value = new Error(message); value.name = name; return value; }
     function field(key, type, value) { return { key: key, type: type, value: value }; }
     function object(fields) { var value = {}; fields.forEach(function (item) { value[item.key] = item.value; }); return value; }
@@ -203,4 +203,4 @@
         _this.close = function () { closed = true; proofs = []; pending = Object.create(null); };
     }
     IM.History = History;
-})(odd);
+})(JambuKit);

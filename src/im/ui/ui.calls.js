@@ -1,10 +1,10 @@
-(function (odd) {
-    var IM = odd.IM, UI = IM.UI, Event = odd.events.Event, IMEvent = odd.events.IMEvent;
+(function (JambuKit) {
+    var IM = JambuKit.IM, UI = IM.UI, Event = JambuKit.events.Event, IMEvent = JambuKit.events.IMEvent;
 
     // A call stays visible independently of the selected conversation/tab.
     function CallPanel(im, config) {
         config = config || {};
-        var labels = odd.utils.extendz({
+        var labels = JambuKit.utils.extendz({
             call: 'Call', video: 'Video call', voice: 'Voice call', waiting: 'Waiting for an answer',
             ringing: 'Ringing', connecting: 'Connecting', connected: 'Connected', recovering: 'Reconnecting',
             closing: 'Closing media resources', ended: 'Ended', callEnded: 'Call ended', incoming: 'Incoming call',
@@ -223,4 +223,4 @@
     }
 
     UI.CallPanel = CallPanel;
-})(odd);
+})(JambuKit);

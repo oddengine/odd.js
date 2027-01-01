@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM,
+(function (JambuKit) {
+    var IM = JambuKit.IM,
 
         Opcode = {
             STATUS: 0x01,
@@ -140,5 +140,5 @@
         PEER_LOST: 8,
     };
     IM.Protocol = Protocol;
-})(odd);
+})(JambuKit);
 

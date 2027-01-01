@@ -6,8 +6,8 @@ const root=new URL('../',import.meta.url);
 const Field={width:0,height:1,depth:2,cw:3,ch:4,planes:5,range:6,space:7,primaries:8,trc:9,key:10,pts:11,duration:12,format:13};
 const report={scope:'Real FFmpeg 7.0.1 WASM decoding; synthetic HEVC Main/Main10 with B frames, CRA/RASL. No Player integration or device performance claim.',results:[]};
 for(const variant of ['scalar','simd']) {
- const {default:factory}=await import(new URL(`dist/odd.hevc.${variant}.mjs`,root));
- const mod=await factory({wasmBinary:await readFile(new URL(`dist/odd.hevc.${variant}.wasm`,root)),printErr:()=>{}});
+ const {default:factory}=await import(new URL(`dist/jambukit.hevc.${variant}.mjs`,root));
+ const mod=await factory({wasmBinary:await readFile(new URL(`dist/jambukit.hevc.${variant}.wasm`,root)),printErr:()=>{}});
  const formatError=code=>{const p=mod._malloc(256);mod._odd_hevc_error_string(code,p,256);const text=new TextDecoder().decode(mod.HEAPU8.subarray(p,p+256)).split('\0')[0];mod._free(p);return text;};
  function create(config) {const p=mod._malloc(config.length);mod.HEAPU8.set(config,p);const d=mod._odd_hevc_create(p,config.length,16777216,16777216);mod._free(p);assert(d,formatError(mod._odd_hevc_error(0)));return d;}
  for(const name of ['main','main10']) {

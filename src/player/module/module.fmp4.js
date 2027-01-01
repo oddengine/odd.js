@@ -1,20 +1,20 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         WriterState = utils.StreamWriter.WriterState,
         StreamSaver = utils.StreamSaver,
-        OS = odd.OS,
-        Browser = odd.Browser,
-        events = odd.events,
+        OS = JambuKit.OS,
+        Browser = JambuKit.Browser,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         IOEvent = events.IOEvent,
         MediaEvent = events.MediaEvent,
         SaverEvent = events.SaverEvent,
         TimerEvent = events.TimerEvent,
-        IO = odd.IO,
-        AV = odd.AV,
+        IO = JambuKit.IO,
+        AV = JambuKit.AV,
         Format = AV.Format,
-        Module = odd.Module;
+        Module = JambuKit.Module;
 
     function FMP4(config, logger) {
         EventDispatcher.call(this, 'FMP4', { logger: logger }, Event, IOEvent);
@@ -647,7 +647,7 @@
                 Loader = IO[option.name];
             }
             if (Loader == null || !Loader.prototype.isSupported(url, _this.config.mode)) {
-                Loader = odd.io(url, _this.config.mode);
+                Loader = JambuKit.io(url, _this.config.mode);
             }
             if (Loader == null) {
                 throw { name: 'NotSupportedError', message: 'No supported io found.' };
@@ -1049,5 +1049,5 @@
     };
 
     Module.register(FMP4);
-})(odd);
+})(JambuKit);
 

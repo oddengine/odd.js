@@ -1,11 +1,11 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         Golomb = utils.Golomb,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MediaEvent = events.MediaEvent,
-        AV = odd.AV,
+        AV = JambuKit.AV,
         Packet = AV.Packet,
         Codec = AV.Codec,
 
@@ -307,5 +307,5 @@
     AAC.SilentFramesOfLC = SilentFramesOfLC;
     AAC.SilentFramesOfSBR = SilentFramesOfSBR;
     Codec.register(AAC);
-})(odd);
+})(JambuKit);
 

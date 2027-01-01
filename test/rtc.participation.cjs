@@ -13,7 +13,7 @@ function fixture(timeout = 3500) {
         controlUrl: `${base}/rtc/participants/${id}`, whipUrl: `${base}/whip`, whepUrl: `${base}/whep` };
     const state = { reserves: [], releases: [], routes: [], checks: 0, endAfter: 2, invalidRelease: false };
     const context = vm.createContext({ URL, AbortController, ReadableStream, TextDecoder, Uint8Array, Map, Set,
-        performance, setTimeout, clearTimeout, btoa, crypto: webcrypto, document: { baseURI: base }, odd: { RTC: {}, utils: {} },
+        performance, setTimeout, clearTimeout, btoa, crypto: webcrypto, document: { baseURI: base }, JambuKit: { RTC: {}, utils: {} },
         fetch: async (url, request) => {
             const response = new Response(request.method === 'DELETE' ? null : JSON.stringify(participant),
                 { status: request.method === 'DELETE' ? 204 : 200, headers: { 'Content-Type': 'application/json' } });
@@ -24,7 +24,7 @@ function fixture(timeout = 3500) {
     for (const name of ['src/utils/utils.mediarequest.js', 'src/rtc/rtc.participation.js']) {
         vm.runInContext(fs.readFileSync(path.resolve(__dirname, '..', name), 'utf8'), context, { filename: name });
     }
-    const controller = new context.odd.RTC.Participation({
+    const controller = new context.JambuKit.RTC.Participation({
         credentials: async () => ({ url: `${base}/rtc/participants`, token: 'test-token', connectBefore: Math.floor(Date.now() / 1000) + 60 }),
         route: async request => {
             state.routes.push(request);

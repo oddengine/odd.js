@@ -1,12 +1,12 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         IOEvent = events.IOEvent,
         MediaEvent = events.MediaEvent,
         SaverEvent = events.SaverEvent,
-        Player = odd.Player,
+        Player = JambuKit.Player,
         _qualityEvents = [Event.LOADEDMETADATA, Event.LOADEDDATA, Event.PLAYING, Event.WAITING,
             Event.PAUSE, Event.SEEKING, Event.SEEKED, Event.TIMEUPDATE, Event.ERROR, Event.ENDED];
 
@@ -186,8 +186,8 @@
         };
 
         function _beginQuality(program) {
-            if (_quality || !odd.quality || !odd.quality.enabled('error')) { return; }
-            _quality = odd.quality.session(program && program.vod ? 'vod' : 'live');
+            if (_quality || !JambuKit.quality || !JambuKit.quality.enabled('error')) { return; }
+            _quality = JambuKit.quality.session(program && program.vod ? 'vod' : 'live');
             document.addEventListener('visibilitychange', _onQualityVisibility);
         }
 
@@ -351,5 +351,5 @@
     Controller.prototype.constructor = Controller;
 
     Player.Controller = Controller;
-})(odd);
+})(JambuKit);
 

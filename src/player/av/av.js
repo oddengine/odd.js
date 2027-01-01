@@ -1,4 +1,4 @@
-(function (odd) {
+(function (JambuKit) {
     var AV = {};
 
     function Rational(num, den) {
@@ -83,6 +83,6 @@
     AV.Rational = Rational;
     AV.Information = Information;
     AV.Packet = Packet;
-    odd.AV = AV;
-})(odd);
+    JambuKit.AV = AV;
+})(JambuKit);
 

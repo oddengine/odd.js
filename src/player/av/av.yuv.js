@@ -1,4 +1,4 @@
-(function(odd) {
+(function(JambuKit) {
     function YUV(canvas) {
         var gl = canvas.getContext('webgl2', {
             alpha: false,
@@ -107,5 +107,5 @@
             gl.getExtension('WEBGL_lose_context')?.loseContext();
         };
     }
-    odd.AV.YUV = YUV;
-})(odd);
+    JambuKit.AV.YUV = YUV;
+})(JambuKit);

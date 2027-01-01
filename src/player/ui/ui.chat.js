@@ -1,17 +1,17 @@
-(function (odd) {
-    var utils = odd.utils,
-        Kernel = odd.Kernel,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        Kernel = JambuKit.Kernel,
         css = utils.css,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         NetStatusEvent = events.NetStatusEvent,
         MouseEvent = events.MouseEvent,
         Level = events.Level,
         Code = events.Code,
-        RTC = odd.RTC,
+        RTC = JambuKit.RTC,
         Constraints = RTC.Constraints,
-        Player = odd.Player,
+        Player = JambuKit.Player,
         UI = Player.UI,
 
         CLASS_CHAT = 'pe-chat',
@@ -42,7 +42,7 @@
             _this.constraints = _getConstraints(_this.config);
             _this.components = {};
 
-            _this.rtc = odd.rtc.create(_logger);
+            _this.rtc = JambuKit.rtc.create(_logger);
             _this.rtc.addEventListener(NetStatusEvent.NETSTATUS, _onStatus);
             _this.rtc.addEventListener(Event.CLOSE, _onClose);
             _this.rtc.setup(_this.config.rtc);
@@ -275,5 +275,5 @@
     Chat.prototype.CONF = _default;
 
     UI.register(Chat);
-})(odd);
+})(JambuKit);
 

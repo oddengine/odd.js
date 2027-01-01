@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils;
+(function (JambuKit) {
+    var utils = JambuKit.utils;
 
     utils.LITTLE_ENDIAN = (function () {
         var buffer,
@@ -36,5 +36,5 @@
             uint8[byteOffset + 3] >>> 24
         );
     };
-})(odd);
+})(JambuKit);
 

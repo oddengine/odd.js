@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         MouseEvent = events.MouseEvent,
-        RTC = odd.RTC,
+        RTC = JambuKit.RTC,
         UI = RTC.UI,
         components = UI.components,
 
@@ -134,5 +134,5 @@
     Controlbar.prototype.CONF = _default;
 
     UI.register(Controlbar);
-})(odd);
+})(JambuKit);
 

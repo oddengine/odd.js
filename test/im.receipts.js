@@ -2,16 +2,16 @@
 (async function () {
     let checks=0; const assert=(v,s)=>{if(!v)throw new Error(s);checks++}, sleep=ms=>new Promise(r=>setTimeout(r,ms));
     const calls=[], mutations=[], host=document.querySelector('#host'), rows=document.querySelector('#rows');
-    const directory = odd.IM.UI.createView(null,{kind:'Contacts',container:host,skin:{brand:'im',theme:'dark'}});
+    const directory = JambuKit.IM.UI.createView(null,{kind:'Contacts',container:host,skin:{brand:'im',theme:'dark'}});
     directory.add('friend','user','联系人','',{target:{type:'user',id:'friend'}});assert(!!host.querySelector('.im-contact'),'directory works without realtime connection');directory.destroy();
     const data=Array.from({length:4},(_,i)=>({id:String(i),sequence:{high:0,low:i+1},reliable:true,incoming:false,mine:true,text:'消息 '+(i+1),state:'saved'}));
     let active=true, fail=false;
-    const messages=new odd.IM.UI.components.Messages('fixture'); rows.appendChild(messages.element());
+    const messages=new JambuKit.IM.UI.components.Messages('fixture'); rows.appendChild(messages.element());
     const im={historyCapabilities:()=>({publicRead:true}),receipt:async(...args)=>mutations.push(args),
         receipts:async(id,mode,args)=>{calls.push({mode,args});if(fail)throw new Error('offline');if(mode==='policy')return {enabled:false,publicReceipts:true,historyDays:30};
           if(mode==='summary')return {records:data.slice(0,3).map((x,i)=>({sequence:x.sequence,read:i===2?0:17,unknown:i===0?14:0,released:0,state:'retained'}))};
           const offset=args.cursor?32:0;return {records:Array.from({length:32},(_,i)=>({userId:'person-'+(offset+i)})),snapshotRevision:{high:0,low:1},nextCursor:offset?null:new Uint8Array([1]),hasMore:offset===0};}};
-    const reading=new odd.IM.UI.Reading(im,{active:()=>active,host:()=>host,visible:()=>data,counts:(id,v)=>messages.receipt(id,v),names:async ids=>ids.map(id=>({id,name:'成员 '+id.split('-')[1]}))});
+    const reading=new JambuKit.IM.UI.Reading(im,{active:()=>active,host:()=>host,visible:()=>data,counts:(id,v)=>messages.receipt(id,v),names:async ids=>ids.map(id=>({id,name:'成员 '+id.split('-')[1]}))});
     await reading.attach({id:'test',broadcast:false,readOnly:false});
     data.forEach(row=>row.receipts=anchor=>reading.inspect(row,anchor));messages.update(data);await reading.refresh();
     const badges=[...rows.querySelectorAll('.im-message-receipts')];
@@ -27,7 +27,7 @@
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));assert(reading.element().hidden&&document.activeElement===badges[0],'escape closes and restores focus');
     assert(mutations.length===0,'reading details never enables public receipts');
     reading.destroy();messages.destroy();
-    const device='receipt-test-'+Date.now(),db=new odd.IM.IndexedDB('app','user',device);await db.open();
+    const device='receipt-test-'+Date.now(),db=new JambuKit.IM.IndexedDB('app','user',device);await db.open();
     const display={target:{type:'user',id:'friend'},name:'联系人',avatar:''};
     await db.destination('conversation',display);assert((await db.directory(null,32)).length===0,'lookup alone does not create chat');
     await db.destination('conversation',display,true);assert((await db.directory(null,32)).length===1,'explicit send action creates conversation entry');

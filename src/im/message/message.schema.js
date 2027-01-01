@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM,
+(function (JambuKit) {
+    var IM = JambuKit.IM,
         Protocol = IM.Protocol,
         Type = Protocol.Type,
         Opcode = Protocol.Opcode,
@@ -199,8 +199,8 @@
         if (messaging && (opcode === Opcode.CALL || (request && request.some(function (field) {
             return field.key === 'kind' && field.value === 'calls';
         })))) {
-            if (!odd.IM.CallProtocol) { _fail('NotSupportedError', 'CALL protocol is not loaded.'); }
-            return odd.IM.CallProtocol.result(opcode, fields, request);
+            if (!JambuKit.IM.CallProtocol) { _fail('NotSupportedError', 'CALL protocol is not loaded.'); }
+            return JambuKit.IM.CallProtocol.result(opcode, fields, request);
         }
         if (messaging && request && request.some(function (field) {
             return ((field.key === 'kind' || field.key === 'topic') && field.value === 'events') ||
@@ -511,5 +511,5 @@
             Protocol.compare64(left.payload.publisherGeneration || zero, right.payload.publisherGeneration || zero) ||
             Protocol.compare64(left.revision, right.revision);
     };
-})(odd);
+})(JambuKit);
 

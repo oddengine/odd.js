@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
 
         Module = {},
 
@@ -15,14 +15,14 @@
     };
 
     Module.get = function (program) {
-        var module = odd.Module[program.type];
+        var module = JambuKit.Module[program.type];
         if (module && module.prototype.isSupported(program)) {
             return module;
         }
         return null;
     };
 
-    odd.module = Module.get;
-    odd.Module = Module;
-})(odd);
+    JambuKit.module = Module.get;
+    JambuKit.Module = Module;
+})(JambuKit);
 

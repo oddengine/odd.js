@@ -1,10 +1,10 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MediaStreamTrackEvent = events.MediaStreamTrackEvent,
-        AV = odd.AV,
+        AV = JambuKit.AV,
         Information = AV.Information,
 
         Format = {},
@@ -167,5 +167,5 @@
     Format.MediaStream = MediaStream;
     AV.format = Format.get;
     AV.Format = Format;
-})(odd);
+})(JambuKit);
 

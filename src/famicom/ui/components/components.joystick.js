@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         TouchEvent = events.TouchEvent,
-        components = odd.Famicom.UI.components,
+        components = JambuKit.Famicom.UI.components,
 
         CLASS_JOYSTICK = 'pe-joystick',
 
@@ -100,5 +100,5 @@
     JoyStick.prototype.CONF = _default;
 
     components.JoyStick = JoyStick;
-})(odd);
+})(JambuKit);
 

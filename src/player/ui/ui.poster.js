@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         css = utils.css,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
-        UI = odd.Player.UI,
+        UI = JambuKit.Player.UI,
 
         CLASS_POSTER = 'pe-poster',
 
@@ -93,5 +93,5 @@
     Poster.prototype.CONF = _default;
 
     UI.register(Poster);
-})(odd);
+})(JambuKit);
 

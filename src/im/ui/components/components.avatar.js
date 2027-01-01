@@ -1,8 +1,8 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
-        components = odd.IM.UI.components,
+        components = JambuKit.IM.UI.components,
 
         CLASS_AVATAR = 'im-avatar';
 
@@ -81,5 +81,5 @@
     Avatar.prototype.kind = 'Avatar';
 
     components.Avatar = Avatar;
-})(odd);
+})(JambuKit);
 

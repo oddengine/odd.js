@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         matchers = utils.MPD.matchers,
 
         attributes = {
@@ -59,5 +59,5 @@
 
         _init();
     };
-})(odd);
+})(JambuKit);
 

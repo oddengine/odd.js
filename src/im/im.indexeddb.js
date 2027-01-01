@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM,
+(function (JambuKit) {
+    var IM = JambuKit.IM,
         Protocol = IM.Protocol;
 
     function _error(name, message) {
@@ -1196,5 +1196,5 @@
     }
 
     IM.IndexedDB = IndexedDB;
-})(odd);
+})(JambuKit);
 

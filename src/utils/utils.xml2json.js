@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
 
         NodeType = {
             ELEMENT_NODE: 1,
@@ -152,5 +152,5 @@
     XML2JSON.prototype.CONF = _default;
 
     utils.XML2JSON = XML2JSON;
-})(odd);
+})(JambuKit);
 

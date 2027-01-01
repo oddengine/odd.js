@@ -1,11 +1,11 @@
-(function (odd) {
-    var utils = odd.utils,
-        OS = odd.OS,
-        Kernel = odd.Kernel,
-        Browser = odd.Browser,
-        events = odd.events;
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        OS = JambuKit.OS,
+        Kernel = JambuKit.Kernel,
+        Browser = JambuKit.Browser,
+        events = JambuKit.events;
 
-    utils.log('Version: odd.js/' + odd().version);
+    utils.log('Version: jambukit.web/' + JambuKit().version);
     utils.log('OS:      ' + OS.name + '/' + OS.version + (OS.model ? '; ' + OS.model : ''));
     utils.log('Kernel:  ' + Kernel.name + '/' + Kernel.version);
     utils.log('Browser: ' + Browser.name + '/' + Browser.version);
@@ -117,7 +117,7 @@
                 type: type,
                 data: data || {},
                 srcElement: _this,
-                version: odd().version,
+                version: JambuKit().version,
             });
         };
 
@@ -130,7 +130,7 @@
                     data: event.data || {},
                     srcElement: event.srcElement || event.target,
                     originalEvent: event,
-                    version: odd().version,
+                    version: JambuKit().version,
                 };
             }
             event.target = _this;
@@ -177,5 +177,5 @@
     }
 
     events.EventDispatcher = EventDispatcher;
-})(odd);
+})(JambuKit);
 

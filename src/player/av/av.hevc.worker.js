@@ -21,7 +21,7 @@ async function configure(message) {
     generation = message.generation;
     if (!module) {
         async function load(kind) {
-            const {default: factory} = await import(new URL('odd.hevc.' + kind + '.mjs', self.location.href));
+            const {default: factory} = await import(new URL('jambukit.hevc.' + kind + '.mjs', self.location.href));
             return factory({
                 printErr: () => {}
             });

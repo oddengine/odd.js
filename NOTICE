@@ -1,23 +1,23 @@
-odd.js
+JambuKit.Web
 
 Copyright (c) 2017, Spencer Lau
 All rights reserved.
 
-This product includes software written by Spencer Lau (spencerlau@qq.com).
+This product includes software written by Spencer Lau (oddengine@qq.com).
 
-The end-user documentation included with a redistribution, if any, 
-must include the following acknowledgement:
-   "This product includes software (odd.js) written by 
-    Spencer Lau (spencerlau@qq.com)."
+The end-user documentation included with a redistribution, if any,
+must include the following acknowledgement.
+
+    "This product includes software (JambuKit.Web) written by
+    Spencer Lau (oddengine@qq.com)."
 
 Alternatively, this acknowledgement may appear in the software itself,
 if and wherever such third-party acknowledgements normally appear.
 
 The logo and context menu must not be removed, hidden or modified, and
-the names "oddengine" and "odd.js" must not be used to endorse or 
-promote products derived from this software without specific prior 
-written permission. For written permission, please contact
-spencerlau@qq.com.
+the names "oddengine" and "JambuKit.Web" must not be used to endorse or
+promote products derived from this software without specific prior
+written permission. For written permission, please contact oddengine@qq.com.
 
 The optional HEVC WebAssembly decoder under wasm/hevc includes FFmpeg 7.0.1
 and an LGPL-2.1-or-later C adapter. Its source archive, build scripts and

@@ -1,12 +1,12 @@
-(function (odd) {
-    var utils = odd.utils,
-        OS = odd.OS,
-        Browser = odd.Browser,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        OS = JambuKit.OS,
+        Browser = JambuKit.Browser,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MouseEvent = events.MouseEvent,
-        Player = odd.Player,
+        Player = JambuKit.Player,
         UI = Player.UI,
         components = UI.components,
 
@@ -158,5 +158,5 @@
     Controlbar.prototype.CONF = _default;
 
     UI.register(Controlbar);
-})(odd);
+})(JambuKit);
 

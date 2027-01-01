@@ -1,12 +1,12 @@
-(function (odd) {
-    var utils = odd.utils,
-        Browser = odd.Browser,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        Browser = JambuKit.Browser,
         css = utils.css,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MouseEvent = events.MouseEvent,
-        components = odd.Player.UI.components,
+        components = JambuKit.Player.UI.components,
 
         CLASS_SLIDER = 'pe-slider',
         CLASS_SLIDER_CONTENT = 'pe-slider-content',
@@ -190,5 +190,5 @@
     Slider.VERTICAL = VERTICAL;
 
     components.Slider = Slider;
-})(odd);
+})(JambuKit);
 

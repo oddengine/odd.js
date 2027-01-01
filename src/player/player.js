@@ -1,6 +1,6 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         IOEvent = events.IOEvent,
@@ -188,8 +188,8 @@
         return Player.get(_id++, logger);
     };
 
-    odd.player = Player.get;
-    odd.player.create = Player.create;
-    odd.Player = Player;
-})(odd);
+    JambuKit.player = Player.get;
+    JambuKit.player.create = Player.create;
+    JambuKit.Player = Player;
+})(JambuKit);
 

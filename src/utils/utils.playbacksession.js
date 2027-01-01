@@ -1,5 +1,5 @@
-(function (odd) {
-    var MediaRequest = odd.utils.MediaRequest,
+(function (JambuKit) {
+    var MediaRequest = JambuKit.utils.MediaRequest,
         UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',
         CREDENTIAL = new RegExp('^' + UUID + '\\.' + UUID + UUID + '$');
 
@@ -155,6 +155,6 @@
         };
     }
 
-    odd.utils.PlaybackSession = PlaybackSession;
-})(odd);
+    JambuKit.utils.PlaybackSession = PlaybackSession;
+})(JambuKit);
 

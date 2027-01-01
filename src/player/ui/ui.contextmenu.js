@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         MouseEvent = events.MouseEvent,
-        Player = odd.Player,
+        Player = JambuKit.Player,
         UI = Player.UI,
 
         CLASS_CONTEXTMENU = 'pe-contextmenu',
@@ -35,7 +35,7 @@
                 name: '',
                 type: 'featured', // '', featured, disabled
                 icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAAC6V+0/AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAA2UExURebm5ubm5ubm5ubm5ubm5ubm5ubm5kxpcebm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5rnvS8UAAAASdFJOU/9GGpAEVa0AOw0vovB5tnDaudiwhIIAAACiSURBVBjTXZHbAsQQDERDkQS97P//7GaibLfzgJxgIoiHVHIWvQPysRZylbpg2mhpSwOmgx46kkPf10KMoflewGqLLsNBugXVIDxuZhRuTGrJZmHIXhBuUEIuMC7pJ3I4R9nGyHzCY2eONmWHesMyoQyI3BXncRgZ1M+16zJCSbMRqyT4LriKt2calP9nWkMM7q+GcEo/OFvnGrDIo/Ov7/gCDPoHpWEsixcAAAAASUVORK5CYII=',
-                text: 'odd.js/' + odd().version,
+                text: 'jambukit.web/' + JambuKit().version,
                 shortcut: '',
                 handler: function () { window.open('https://oddengine.com/', '_blank', 'noopener'); },
             }].concat(utils.typeOf(_this.config.items) === 'array' ? _this.config.items : []);
@@ -219,5 +219,5 @@
     ContextMenu.prototype.CONF = _default;
 
     UI.register(ContextMenu);
-})(odd);
+})(JambuKit);
 

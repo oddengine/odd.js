@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         MouseEvent = events.MouseEvent,
-        components = odd.IM.UI.components,
+        components = JambuKit.IM.UI.components,
 
         CLASS_COMPOSER = 'im-composer',
         _default = {
@@ -382,5 +382,5 @@
     Composer.prototype.kind = 'Composer';
 
     components.Composer = Composer;
-})(odd);
+})(JambuKit);
 

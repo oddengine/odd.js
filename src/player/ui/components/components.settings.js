@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         Event = events.Event,
-        Constraints = odd.RTC.Constraints,
-        components = odd.Player.UI.components,
+        Constraints = JambuKit.RTC.Constraints,
+        components = JambuKit.Player.UI.components,
         Panel = components.Panel,
 
         CLASS_TITLE = 'pe-settings-title',
@@ -114,5 +114,5 @@
     Settings.prototype.kind = 'Settings';
 
     components.Settings = Settings;
-})(odd);
+})(JambuKit);
 

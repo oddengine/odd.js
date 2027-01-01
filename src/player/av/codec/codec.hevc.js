@@ -1,11 +1,11 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         Golomb = utils.Golomb,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MediaEvent = events.MediaEvent,
-        Codec = odd.AV.Codec,
+        Codec = JambuKit.AV.Codec,
 
         DataTypes = {
             SEQUENCE_HEADER: 0,
@@ -263,4 +263,4 @@
     };
     HEVC.DataTypes = DataTypes;
     Codec.register(HEVC);
-})(odd);
+})(JambuKit);

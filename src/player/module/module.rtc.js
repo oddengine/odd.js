@@ -1,8 +1,8 @@
-(function (odd) {
-    var utils = odd.utils,
-        OS = odd.OS,
-        Browser = odd.Browser,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        OS = JambuKit.OS,
+        Browser = JambuKit.Browser,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MediaEvent = events.MediaEvent,
@@ -10,7 +10,7 @@
         TimerEvent = events.TimerEvent,
         Level = events.Level,
         Code = events.Code,
-        Module = odd.Module;
+        Module = JambuKit.Module;
 
     function RTC(config, logger) {
         EventDispatcher.call(this, 'RTC', { logger: logger }, Event);
@@ -81,7 +81,7 @@
             _video.muted = _this.config.muted;
             _video.volume = _this.config.volume;
 
-            _rtc = odd.rtc.create(_logger);
+            _rtc = JambuKit.rtc.create(_logger);
             _rtc.addEventListener(NetStatusEvent.NETSTATUS, _onStatus);
             _rtc.addEventListener(Event.CLOSE, _onClose);
 
@@ -392,5 +392,5 @@
     };
 
     Module.register(RTC);
-})(odd);
+})(JambuKit);
 

@@ -1,8 +1,8 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
-        components = odd.IM.UI.components,
+        components = JambuKit.IM.UI.components,
 
         State = {
             SENDING: 'sending',
@@ -111,7 +111,7 @@
             _time.hidden = !_time.textContent;
             _meta.hidden = _from.hidden && _time.hidden;
             _body.textContent = _data.text || '';
-            var file = odd.IM.UI.History.attachment(_data.attachment);
+            var file = JambuKit.IM.UI.History.attachment(_data.attachment);
             _body.hidden = !!file;
             _file.hidden = !file || file.kind === 'voice';
             _voice.element().hidden = !file || file.kind !== 'voice';
@@ -200,5 +200,5 @@
     Message.State = State;
 
     components.Message = Message;
-})(odd);
+})(JambuKit);
 

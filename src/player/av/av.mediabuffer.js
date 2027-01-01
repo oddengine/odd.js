@@ -1,4 +1,4 @@
-(function(odd) {
+(function(JambuKit) {
     // Own compressed access units only. Decoder output belongs to the worker's
     // bounded presentation pool and never enters this seek history.
     function MediaBuffer(config) {
@@ -131,5 +131,5 @@
             dirty = true;
         };
     }
-    odd.AV.MediaBuffer = MediaBuffer;
-})(odd);
+    JambuKit.AV.MediaBuffer = MediaBuffer;
+})(JambuKit);

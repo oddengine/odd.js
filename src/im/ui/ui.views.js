@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM, UI = IM.UI, utils = odd.utils;
+(function (JambuKit) {
+    var IM = JambuKit.IM, UI = IM.UI, utils = JambuKit.utils;
 
     UI.createView = function (im, config, logger) {
         config = config || {};
@@ -61,4 +61,4 @@
         if (config.target) { view.open(config.target).catch(function () {}); }
         return view;
     };
-})(odd);
+})(JambuKit);

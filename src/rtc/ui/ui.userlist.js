@@ -1,15 +1,15 @@
-(function (odd) {
-    var utils = odd.utils,
-        Kernel = odd.Kernel,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        Kernel = JambuKit.Kernel,
         css = utils.css,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         NetStatusEvent = events.NetStatusEvent,
         MouseEvent = events.MouseEvent,
         Level = events.Level,
         Code = events.Code,
-        RTC = odd.RTC,
+        RTC = JambuKit.RTC,
         Constraints = RTC.Constraints,
         UI = RTC.UI,
 
@@ -207,5 +207,5 @@
     Userlist.prototype.CONF = _default;
 
     UI.register(Userlist);
-})(odd);
+})(JambuKit);
 

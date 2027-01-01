@@ -1,6 +1,6 @@
-(function (odd) {
-    var utils = odd.utils,
-        Player = odd.Player;
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        Player = JambuKit.Player;
 
     function Model(config, logger) {
         var _this = this,
@@ -84,5 +84,5 @@
     }
 
     Player.Model = Model;
-})(odd);
+})(JambuKit);
 

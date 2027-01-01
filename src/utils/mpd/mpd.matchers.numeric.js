@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         matchers = utils.MPD.matchers,
 
         numericRegex = /^[-+]?[0-9]+[.]?[0-9]*([eE][-+]?[0-9]+)?$/;
@@ -21,5 +21,5 @@
 
         _init();
     };
-})(odd);
+})(JambuKit);
 

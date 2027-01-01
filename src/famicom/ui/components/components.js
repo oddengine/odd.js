@@ -1,4 +1,4 @@
-(function (odd) {
-    odd.Famicom.UI.components = {};
-})(odd);
+(function (JambuKit) {
+    JambuKit.Famicom.UI.components = {};
+})(JambuKit);
 

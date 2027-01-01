@@ -1,10 +1,10 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MouseEvent = events.MouseEvent,
-        components = odd.Player.UI.components;
+        components = JambuKit.Player.UI.components;
 
     function Select(name, value, logger) {
         EventDispatcher.call(this, 'Select', { logger: logger }, [Event.CHANGE, MouseEvent.CLICK]);
@@ -62,4 +62,4 @@
     Select.prototype.constructor = Select;
     Select.prototype.kind = 'Select';
     components.Select = Select;
-})(odd);
+})(JambuKit);

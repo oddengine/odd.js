@@ -1,5 +1,5 @@
-(function (odd) {
-    var UI = odd.IM.UI, Event = odd.events.Event, registries = new WeakMap();
+(function (JambuKit) {
+    var UI = JambuKit.IM.UI, Event = JambuKit.events.Event, registries = new WeakMap();
 
     // View ownership, not another server permission lease. Each IM connection
     // retains its existing subscribe/refresh and reliable-storage contracts.
@@ -53,4 +53,4 @@
             };
         },
     };
-})(odd);
+})(JambuKit);

@@ -12,19 +12,19 @@
   "initialMemoryBytes": 67108864,
   "maximumMemoryBytes": 536870912,
   "files": {
-    "odd.hevc.scalar.mjs": {
-      "bytes": 15223,
-      "sha256": "e18064c40fc31c7d82014c7193bb4f236db98d0e3372a50634edd6c14ebc0178"
+    "jambukit.hevc.scalar.mjs": {
+      "bytes": 15243,
+      "sha256": "18632fff0056b211f44723ebd309c9613a53328c188dea9f48089e104b82d07d"
     },
-    "odd.hevc.scalar.wasm": {
+    "jambukit.hevc.scalar.wasm": {
       "bytes": 790596,
       "sha256": "2cbcef203ddeac0f38325d22567df23369db0299740a9cb786cd691c8837f7d9"
     },
-    "odd.hevc.simd.mjs": {
-      "bytes": 15219,
-      "sha256": "590df0e753d3555b5dee00e495f978f5f283fec717716ea726855ec77bf122a4"
+    "jambukit.hevc.simd.mjs": {
+      "bytes": 15239,
+      "sha256": "c17c37c4322b227fb0e0ce8c5dc8e1759d2f92ad1859e7468a27c7c04cdd946d"
     },
-    "odd.hevc.simd.wasm": {
+    "jambukit.hevc.simd.wasm": {
       "bytes": 1103659,
       "sha256": "3f0337c25ef3209d68971bfd4251aa42f25e71afbf9e2faccf8059594aebb589"
     }

@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
 
         IO = {},
         Mode = {
@@ -71,7 +71,7 @@
     IO.ResponseType = ResponseType;
     IO.ReadyState = ReadyState;
 
-    odd.io = IO.get;
-    odd.IO = IO;
-})(odd);
+    JambuKit.io = IO.get;
+    JambuKit.IO = IO;
+})(JambuKit);
 

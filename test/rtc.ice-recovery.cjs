@@ -1,4 +1,4 @@
-// Run against an isolated licensed odd.d node with loopback WHIP, WHEP and /health.
+// Run against an isolated licensed Jambu node with loopback WHIP, WHEP and /health.
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 const path = require("node:path");
@@ -52,7 +52,7 @@ if (origin.protocol !== "http:" || origin.hostname !== "127.0.0.1") {
         });
         await page.goto(new URL("/health", origin).href);
         await page.addScriptTag({
-            path: path.resolve(__dirname, "../src/odd.js")
+            path: path.resolve(__dirname, "../src/jambukit.js")
         });
         await page.addScriptTag({
             path: path.resolve(__dirname, "../src/utils/utils.js")
@@ -122,7 +122,7 @@ if (origin.protocol !== "http:" || origin.hostname !== "127.0.0.1") {
                     },
                     body
                 });
-                const recovery = new odd.utils.IceRecovery(pc, {
+                const recovery = new JambuKit.utils.IceRecovery(pc, {
                     available: () => true,
                     begin() {},
                     async patch(body) {

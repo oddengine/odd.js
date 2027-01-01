@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM, Protocol = IM.Protocol, Type = Protocol.Type, Opcode = Protocol.Opcode;
+(function (JambuKit) {
+    var IM = JambuKit.IM, Protocol = IM.Protocol, Type = Protocol.Type, Opcode = Protocol.Opcode;
 
     function fail(message) {
         var error = new Error(message);
@@ -110,5 +110,5 @@
     }
 
     IM.CallProtocol = { validate: validate, result: result, page: page };
-})(odd);
+})(JambuKit);
 

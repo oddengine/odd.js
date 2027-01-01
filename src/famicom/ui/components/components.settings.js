@@ -1,10 +1,10 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         Event = events.Event,
         MouseEvent = events.MouseEvent,
-        Key = odd.Famicom.Key,
-        components = odd.Famicom.UI.components,
+        Key = JambuKit.Famicom.Key,
+        components = JambuKit.Famicom.UI.components,
         Panel = components.Panel,
         CLASS_TITLE = 'pe-settings-title',
         CLASS_CONTENT = 'pe-settings-content';
@@ -260,5 +260,5 @@
     Settings.prototype.constructor = Settings;
     Settings.prototype.kind = 'Settings';
     components.Settings = Settings;
-})(odd);
+})(JambuKit);
 

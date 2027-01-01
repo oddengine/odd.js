@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM,
+(function (JambuKit) {
+    var IM = JambuKit.IM,
         Protocol = IM.Protocol,
         Opcode = Protocol.Opcode,
         Status = Protocol.Status;
@@ -147,5 +147,5 @@
 
     RequestTable.prototype.kind = 'RequestTable';
     IM.RequestTable = RequestTable;
-})(odd);
+})(JambuKit);
 

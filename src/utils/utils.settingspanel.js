@@ -1,5 +1,5 @@
-(function (odd) {
-    var Event = odd.events.Event;
+(function (JambuKit) {
+    var Event = JambuKit.events.Event;
 
     function SettingsPanel(settings, config) {
         config = config || {};
@@ -41,7 +41,7 @@
             InvalidStateError: 'Settings are busy. Wait for the current operation and retry.',
         }, config.labels || {});
         if (!settings || typeof settings.read !== 'function') { throw { name: 'DataError', message: 'Module settings are required.' }; }
-        var _this = this, state = settings.read(), draft = odd.utils.extendz({}, state.effective),
+        var _this = this, state = settings.read(), draft = JambuKit.utils.extendz({}, state.effective),
             root = document.createElement('section'), form = document.createElement('form'),
             notice = document.createElement('p'), video = document.createElement('video'),
             inputs = {}, buttons = [], devices = [], dirty = false, closed = false,
@@ -108,7 +108,7 @@
         }
         var deviceGroup = section(labels.devices, 'odd-settings-devices');
         select('profile', labels.profile, state.capabilities.profiles.map(function (name) {
-            var value = odd.RTC.Constraints[name].video;
+            var value = JambuKit.RTC.Constraints[name].video;
             return [name, value.width + ' × ' + value.height + ' · ' + value.frameRate + ' ' + labels.fps];
         }), deviceGroup);
         inputs.profile.parentElement.className = 'odd-settings-quality';
@@ -213,7 +213,7 @@
 
         function updateEncodings() {
             try {
-                draft.video = odd.RTC.Encodings.preset(draft.profile, inputs.simulcast.checked, inputs.svc.checked,
+                draft.video = JambuKit.RTC.Encodings.preset(draft.profile, inputs.simulcast.checked, inputs.svc.checked,
                     inputs.scalabilityMode.value || 'L3T3_KEY');
                 encodingPreset = true; dirty = true;
             } catch (error) { notice.textContent = labels[error.name] || labels.failed; }
@@ -233,7 +233,7 @@
             inputs.scalabilityMode.value = modes.length && modes.every(function (mode) { return mode === modes[0]; }) ? modes[0] : '';
             var av1 = selected.some(function (codec) { return codec.toLowerCase() === 'video/av1'; });
             var originalCompatible = true;
-            try { odd.RTC.Encodings.validate(video, state.effective.codecpreferences); }
+            try { JambuKit.RTC.Encodings.validate(video, state.effective.codecpreferences); }
             catch (error) { originalCompatible = false; }
             Array.prototype.forEach.call(inputs.codecpreferences.options, function (option) {
                 var unavailable = option.value && capability.codecs.indexOf(option.value) < 0;
@@ -321,7 +321,7 @@
         var save = button(labels.save, 'M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2ZM7 3v6h9V3M7 21v-8h10v8', async function () {
             var result = await settings.save(draft, { expectedVersion: state.version, scope: 'next-session' });
             if (closed) { return; }
-            state = settings.read(); dirty = false; encodingPreset = false; draft = odd.utils.extendz({}, state.effective);
+            state = settings.read(); dirty = false; encodingPreset = false; draft = JambuKit.utils.extendz({}, state.effective);
             video.srcObject = null; renderPreview('idle'); render();
             notice.textContent = labels.saved + (result.warnings.length ? ' ' + labels.temporary : '');
         });
@@ -329,7 +329,7 @@
         button(labels.reload, 'M3 4v6h6M3 10a9 9 0 1 1 2.6 8.4', async function () {
             await settings.load();
             if (closed) { return; }
-            state = settings.read(); draft = odd.utils.extendz({}, state.effective); dirty = false; encodingPreset = false;
+            state = settings.read(); draft = JambuKit.utils.extendz({}, state.effective); dirty = false; encodingPreset = false;
             settings.cancel(); video.srcObject = null; renderPreview('idle'); render(); notice.textContent = labels.loaded;
         });
         form.onsubmit = function (event) { event.preventDefault(); save.click(); };
@@ -344,7 +344,7 @@
             var next = event.data.value;
             if (next.version === state.version) { return; }
             if (dirty || busy) { notice.textContent = labels.changed; return; }
-            state = next; draft = odd.utils.extendz({}, state.effective); encodingPreset = false; render(); notice.textContent = labels.loaded;
+            state = next; draft = JambuKit.utils.extendz({}, state.effective); encodingPreset = false; render(); notice.textContent = labels.loaded;
         }
         function refreshDefaults() {
             if (closed || busy || state.capabilities.persistence !== 'host') { return; }
@@ -368,5 +368,5 @@
             form.onsubmit = null;
         };
     }
-    odd.utils.SettingsPanel = SettingsPanel;
-})(odd);
+    JambuKit.utils.SettingsPanel = SettingsPanel;
+})(JambuKit);

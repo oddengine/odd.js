@@ -1,16 +1,16 @@
 @echo off
 if not exist .\release\wasm\hevc mkdir .\release\wasm\hevc
-copy /y .\wasm\hevc\dist\*.mjs .\release\wasm\hevc\ >nul
+copy /y .\wasm\hevc\dist\jambukit.hevc.*.mjs .\release\wasm\hevc\ >nul
 if errorlevel 1 exit /b 1
-copy /y .\wasm\hevc\dist\*.wasm .\release\wasm\hevc\ >nul
+copy /y .\wasm\hevc\dist\jambukit.hevc.*.wasm .\release\wasm\hevc\ >nul
 if errorlevel 1 exit /b 1
-copy /y .\src\player\av\av.hevc.worker.js .\release\wasm\hevc\odd.hevc.worker.js >nul
-if errorlevel 1 exit /b 1
-
-copy /Y .\src\utils\utils.streamsaver.worker.js .\release\odd.recording.worker.js >nul
+copy /y .\src\player\av\av.hevc.worker.js .\release\wasm\hevc\jambukit.hevc.worker.js >nul
 if errorlevel 1 exit /b 1
 
-set scripts[0]=".\src\odd.js"
+copy /Y .\src\utils\utils.streamsaver.worker.js .\release\jambukit.recording.worker.js >nul
+if errorlevel 1 exit /b 1
+
+set scripts[0]=".\src\jambukit.js"
 set scripts[1]=".\src\utils\utils.js"
 set scripts[2]=".\src\utils\utils.amf.js"
 set scripts[3]=".\src\utils\utils.bitstream.js"
@@ -53,7 +53,7 @@ set scripts[39]=".\src\utils\utils.quality.js"
 set scripts[40]=".\src\utils\utils.icerecovery.js"
 set length=41
 
-cd.>.\release\odd.common.js
+cd.>.\release\jambukit.common.js
 
 set index=0
 :loop0
@@ -61,7 +61,7 @@ if %index% equ %length% goto end0
 
 for /f "usebackq delims== tokens=1-7" %%i in (`set scripts[%index%]`) do (
     echo %%j
-    type %%j >> .\release\odd.common.js
+    type %%j >> .\release\jambukit.common.js
 )
 set /a index=%index% + 1
 
@@ -84,7 +84,7 @@ set scripts[12]=".\src\im\im.calls.js"
 set scripts[13]=".\src\im\im.history.js"
 set length=14
 
-cd.>.\release\odd.im.js
+cd.>.\release\jambukit.im.js
 
 set index=0
 :loop3
@@ -92,7 +92,7 @@ if %index% equ %length% goto end3
 
 for /f "usebackq delims== tokens=1-7" %%i in (`set scripts[%index%]`) do (
     echo %%j
-    type %%j >> .\release\odd.im.js
+    type %%j >> .\release\jambukit.im.js
 )
 set /a index=%index% + 1
 
@@ -121,7 +121,7 @@ set scripts[18]=".\src\im\ui\ui.views.js"
 set scripts[19]=".\src\im\ui\ui.reading.js"
 set length=20
 
-cd.>.\release\odd.im.ui.js
+cd.>.\release\jambukit.im.ui.js
 
 set index=0
 :loop4
@@ -129,7 +129,7 @@ if %index% equ %length% goto end4
 
 for /f "usebackq delims== tokens=1-7" %%i in (`set scripts[%index%]`) do (
     echo %%j
-    type %%j >> .\release\odd.im.ui.js
+    type %%j >> .\release\jambukit.im.ui.js
 )
 set /a index=%index% + 1
 
@@ -150,7 +150,7 @@ set scripts[10]=".\src\rtc\rtc.participation.js"
 set scripts[11]=".\src\rtc\rtc.netstream.js"
 set length=12
 
-cd.>.\release\odd.rtc.js
+cd.>.\release\jambukit.rtc.js
 
 set index=0
 :loop5
@@ -158,7 +158,7 @@ if %index% equ %length% goto end5
 
 for /f "usebackq delims== tokens=1-7" %%i in (`set scripts[%index%]`) do (
     echo %%j
-    type %%j >> .\release\odd.rtc.js
+    type %%j >> .\release\jambukit.rtc.js
 )
 set /a index=%index% + 1
 
@@ -178,7 +178,7 @@ set scripts[9]=".\src\rtc\ui\ui.dashboard.js"
 set scripts[10]=".\src\rtc\ui\ui.poster.js"
 set length=11
 
-cd.>.\release\odd.rtc.ui.js
+cd.>.\release\jambukit.rtc.ui.js
 
 set index=0
 :loop13
@@ -186,7 +186,7 @@ if %index% equ %length% goto end13
 
 for /f "usebackq delims== tokens=1-7" %%i in (`set scripts[%index%]`) do (
     echo %%j
-    type %%j >> .\release\odd.rtc.ui.js
+    type %%j >> .\release\jambukit.rtc.ui.js
 )
 set /a index=%index% + 1
 
@@ -196,7 +196,7 @@ goto loop13
 set scripts[0]=".\src\famicom\famicom.js"
 set length=1
 
-cd.>.\release\odd.famicom.js
+cd.>.\release\jambukit.famicom.js
 
 set index=0
 :loop9
@@ -204,7 +204,7 @@ if %index% equ %length% goto end9
 
 for /f "usebackq delims== tokens=1-7" %%i in (`set scripts[%index%]`) do (
     echo %%j
-    type %%j >> .\release\odd.famicom.js
+    type %%j >> .\release\jambukit.famicom.js
 )
 set /a index=%index% + 1
 
@@ -224,7 +224,7 @@ set scripts[9]=".\src\famicom\ui\ui.controlbar.js"
 set scripts[10]=".\src\famicom\ui\ui.dashboard.js"
 set length=11
 
-cd.>.\release\odd.famicom.ui.js
+cd.>.\release\jambukit.famicom.ui.js
 
 set index=0
 :loop10
@@ -232,7 +232,7 @@ if %index% equ %length% goto end10
 
 for /f "usebackq delims== tokens=1-7" %%i in (`set scripts[%index%]`) do (
     echo %%j
-    type %%j >> .\release\odd.famicom.ui.js
+    type %%j >> .\release\jambukit.famicom.ui.js
 )
 set /a index=%index% + 1
 
@@ -268,7 +268,7 @@ set scripts[25]=".\src\player\module\module.dash.js"
 
 set length=26
 
-cd.>.\release\odd.player.js
+cd.>.\release\jambukit.player.js
 
 set index=0
 :loop6
@@ -276,7 +276,7 @@ if %index% equ %length% goto end6
 
 for /f "usebackq delims== tokens=1-7" %%i in (`set scripts[%index%]`) do (
     echo %%j
-    type %%j >> .\release\odd.player.js
+    type %%j >> .\release\jambukit.player.js
 )
 set /a index=%index% + 1
 
@@ -304,7 +304,7 @@ set scripts[17]=".\src\player\ui\ui.playlist.js"
 set scripts[18]=".\src\player\ui\ui.dashboard.js"
 set length=19
 
-cd.>.\release\odd.player.ui.js
+cd.>.\release\jambukit.player.ui.js
 
 set index=0
 :loop7
@@ -312,25 +312,25 @@ if %index% equ %length% goto end7
 
 for /f "usebackq delims== tokens=1-7" %%i in (`set scripts[%index%]`) do (
     echo %%j
-    type %%j >> .\release\odd.player.ui.js
+    type %%j >> .\release\jambukit.player.ui.js
 )
 set /a index=%index% + 1
 
 goto loop7
 :end7
 
-set scripts[0]=".\release\odd.common.js"
-set scripts[1]=".\release\odd.im.js"
-set scripts[2]=".\release\odd.im.ui.js"
-set scripts[3]=".\release\odd.rtc.js"
-set scripts[4]=".\release\odd.rtc.ui.js"
-set scripts[5]=".\release\odd.famicom.js"
-set scripts[6]=".\release\odd.famicom.ui.js"
-set scripts[7]=".\release\odd.player.js"
-set scripts[8]=".\release\odd.player.ui.js"
+set scripts[0]=".\release\jambukit.common.js"
+set scripts[1]=".\release\jambukit.im.js"
+set scripts[2]=".\release\jambukit.im.ui.js"
+set scripts[3]=".\release\jambukit.rtc.js"
+set scripts[4]=".\release\jambukit.rtc.ui.js"
+set scripts[5]=".\release\jambukit.famicom.js"
+set scripts[6]=".\release\jambukit.famicom.ui.js"
+set scripts[7]=".\release\jambukit.player.js"
+set scripts[8]=".\release\jambukit.player.ui.js"
 set length=9
 
-cd.>.\release\odd.js
+cd.>.\release\jambukit.js
 
 set index=0
 :loop8
@@ -338,31 +338,30 @@ if %index% equ %length% goto end8
 
 for /f "usebackq delims== tokens=1-7" %%i in (`set scripts[%index%]`) do (
     echo %%j
-    type %%j >> .\release\odd.js
+    type %%j >> .\release\jambukit.js
 )
 set /a index=%index% + 1
 
 goto loop8
 :end8
 
-terser .\\release\\odd.common.js -c -m --warn -o .\\release\\odd.common.min.js || exit /b 1
-terser .\\release\\odd.im.js -c -m --warn -o .\\release\\odd.im.min.js || exit /b 1
-terser .\\release\\odd.im.ui.js -c -m --warn -o .\\release\\odd.im.ui.min.js || exit /b 1
-terser .\\release\\odd.rtc.js -c -m --warn -o .\\release\\odd.rtc.min.js || exit /b 1
-terser .\\release\\odd.rtc.ui.js -c -m --warn -o .\\release\\odd.rtc.ui.min.js || exit /b 1
-terser .\\release\\odd.famicom.js -c -m --warn -o .\\release\\odd.famicom.min.js || exit /b 1
-terser .\\release\\odd.famicom.ui.js -c -m --warn -o .\\release\\odd.famicom.ui.min.js || exit /b 1
-terser .\\release\\odd.player.js -c -m --warn -o .\\release\\odd.player.min.js || exit /b 1
-terser .\\release\\odd.player.ui.js -c -m --warn -o .\\release\\odd.player.ui.min.js || exit /b 1
-terser .\\release\\odd.js -c -m --warn -o .\\release\\odd.min.js || exit /b 1
+terser .\\release\\jambukit.common.js -c -m --warn -o .\\release\\jambukit.common.min.js || exit /b 1
+terser .\\release\\jambukit.im.js -c -m --warn -o .\\release\\jambukit.im.min.js || exit /b 1
+terser .\\release\\jambukit.im.ui.js -c -m --warn -o .\\release\\jambukit.im.ui.min.js || exit /b 1
+terser .\\release\\jambukit.rtc.js -c -m --warn -o .\\release\\jambukit.rtc.min.js || exit /b 1
+terser .\\release\\jambukit.rtc.ui.js -c -m --warn -o .\\release\\jambukit.rtc.ui.min.js || exit /b 1
+terser .\\release\\jambukit.famicom.js -c -m --warn -o .\\release\\jambukit.famicom.min.js || exit /b 1
+terser .\\release\\jambukit.famicom.ui.js -c -m --warn -o .\\release\\jambukit.famicom.ui.min.js || exit /b 1
+terser .\\release\\jambukit.player.js -c -m --warn -o .\\release\\jambukit.player.min.js || exit /b 1
+terser .\\release\\jambukit.player.ui.js -c -m --warn -o .\\release\\jambukit.player.ui.min.js || exit /b 1
+terser .\\release\\jambukit.js -c -m --warn -o .\\release\\jambukit.min.js || exit /b 1
 
-del /q .\\release\\odd.common.js
-del /q .\\release\\odd.im.js
-del /q .\\release\\odd.im.ui.js
-del /q .\\release\\odd.rtc.js
-del /q .\\release\\odd.rtc.ui.js
-del /q .\\release\\odd.famicom.js
-del /q .\\release\\odd.famicom.ui.js
-del /q .\\release\\odd.player.js
-del /q .\\release\\odd.player.ui.js
-del /q .\\release\\odd.js
+del /q .\\release\\jambukit.common.js
+del /q .\\release\\jambukit.im.js
+del /q .\\release\\jambukit.im.ui.js
+del /q .\\release\\jambukit.rtc.js
+del /q .\\release\\jambukit.rtc.ui.js
+del /q .\\release\\jambukit.famicom.js
+del /q .\\release\\jambukit.famicom.ui.js
+del /q .\\release\\jambukit.player.js
+del /q .\\release\\jambukit.player.ui.js

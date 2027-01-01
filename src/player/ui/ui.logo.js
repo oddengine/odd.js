@@ -1,8 +1,8 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
-        Player = odd.Player,
+        Player = JambuKit.Player,
         UI = Player.UI,
 
         CLASS_LOGO = 'pe-logo',
@@ -104,5 +104,5 @@
     Logo.prototype.CONF = _default;
 
     UI.register(Logo);
-})(odd);
+})(JambuKit);
 

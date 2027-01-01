@@ -55,7 +55,7 @@ for variant in scalar simd; do
     # FFmpeg dependency files contain source paths; each build has its own source copy.
     rm -rf -- "$build"
     mkdir -p "$build"
-    flags="-O3 -fno-ident -ffile-prefix-map=$stage=ffmpeg -ffile-prefix-map=$project=odd.js"
+    flags="-O3 -fno-ident -ffile-prefix-map=$stage=ffmpeg -ffile-prefix-map=$project=jambukit.web"
     [[ "$variant" != simd ]] || flags+=' -msimd128'
     (
         cd "$build"
@@ -75,19 +75,19 @@ for variant in scalar simd; do
         read -r -a compiler_flags <<< "$flags"
         emcc "${compiler_flags[@]}" "$root/decoder.c" -I"$stage" -I"$build" \
             libavcodec/libavcodec.a libavutil/libavutil.a \
-            -s MODULARIZE=1 -s EXPORT_ES6=1 -s EXPORT_NAME=createOddHevc \
+            -s MODULARIZE=1 -s EXPORT_ES6=1 -s EXPORT_NAME=createJambuKitHevc \
             -s ENVIRONMENT=web,worker,node -s FILESYSTEM=0 \
             -s ALLOW_MEMORY_GROWTH=1 -s INITIAL_MEMORY=67108864 -s MAXIMUM_MEMORY=536870912 \
             -s STACK_SIZE=2097152 -s ABORTING_MALLOC=0 -s MALLOC=emmalloc \
-            -s "EXPORTED_FUNCTIONS=$exports" -o "$root/dist/odd.hevc.$variant.mjs"
+            -s "EXPORTED_FUNCTIONS=$exports" -o "$root/dist/jambukit.hevc.$variant.mjs"
     )
 done
-chmod 644 "$root"/dist/odd.hevc.*
+chmod 644 "$root"/dist/jambukit.hevc.*
 
 python3 - "$root" "$version" "$source_hash" "$image" <<'PY'
 import hashlib, json, pathlib, sys
 root=pathlib.Path(sys.argv[1])
-files={p.name: {'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted((root/'dist').glob('odd.hevc.*'))}
+files={p.name: {'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted((root/'dist').glob('jambukit.hevc.*'))}
 manifest={'ffmpeg':'7.0.1','emscripten':sys.argv[2],'image':sys.argv[4],
  'sourceArchive':'../vendor/ffmpeg-n7.0.1.tar.gz','sourceSHA256':sys.argv[3],
  'license':'LGPL-2.1-or-later','decoders':['hevc'],'threads':1,

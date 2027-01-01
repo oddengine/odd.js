@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
 
         re = /^(([a-z\d]+\:)?(?:(?:\/\/)?(?:([a-z\d]+)\:([a-z\d]*)@)?(([-_a-z\d\.]+)(?:\:(\d+))?))?)((?:\/)?[-_=/a-z\d\.\*]*)(?:(\?[^#\s]*))?(?:(#[^\s]*))?$/i;
 
@@ -58,5 +58,5 @@
     }
 
     utils.URL = URL;
-})(odd);
+})(JambuKit);
 

@@ -1,21 +1,21 @@
-var utils = odd.utils,
-    Kernel = odd.Kernel,
-    events = odd.events,
+var utils = JambuKit.utils,
+    Kernel = JambuKit.Kernel,
+    events = JambuKit.events,
     Event = events.Event,
     IMEvent = events.IMEvent,
     NetStatusEvent = events.NetStatusEvent,
     SaverEvent = events.SaverEvent,
     Level = events.Level,
     Code = events.Code,
-    IM = odd.IM,
-    RTC = odd.RTC,
+    IM = JambuKit.IM,
+    RTC = JambuKit.RTC,
     Constraints = RTC.Constraints,
 
     _api = document.querySelector('meta[name="odd-api"]').content.replace(/\/$/, ''),
     _account = new AccountClient(_api),
     _session,
     _renewal,
-    _hasIM = !!(IM && odd.im && IM.Protocol),
+    _hasIM = !!(IM && JambuKit.im && IM.Protocol),
     _joinedChannel,
     _channelGeneration = 0,
     _playbackURL,
@@ -44,7 +44,7 @@ async function onJoinClick() {
         await _request('/channels/' + encodeURIComponent(channel) + '/members/me', 'PUT');
         if (generation !== _channelGeneration) { return; }
         _session = session;
-        var client = im = odd.im.create();
+        var client = im = JambuKit.im.create();
         client.addEventListener(IMEvent.MESSAGE, onMessage);
         client.addEventListener(IMEvent.NOTIFY, onNotify);
         client.addEventListener(Event.CLOSE, onClose);
@@ -106,7 +106,7 @@ var _simulcast = _rtcOptions.get('simulcast') === '1';
 var _svc = _rtcOptions.get('svc') === '1';
 var _av1 = _svc || _rtcOptions.get('av1') === '1';
 
-var rtc = odd.rtc.create();
+var rtc = JambuKit.rtc.create();
 rtc.addEventListener(NetStatusEvent.NETSTATUS, onStatus);
 rtc.addEventListener(Event.CLOSE, onClose);
 rtc.setup({
@@ -482,7 +482,7 @@ function onPlaybackChange() {
 }
 
 async function onRecordClick(e) {
-    if (_writer && _writer.readyState !== odd.utils.StreamWriter.WriterState.END) { return; }
+    if (_writer && _writer.readyState !== JambuKit.utils.StreamWriter.WriterState.END) { return; }
     try {
         for (var i in rtc.publishing) {
             var ns = rtc.publishing[i];

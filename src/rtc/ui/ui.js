@@ -1,15 +1,15 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         css = utils.css,
-        OS = odd.OS,
-        events = odd.events,
+        OS = JambuKit.OS,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         NetStatusEvent = events.NetStatusEvent,
         UIEvent = events.UIEvent,
         MouseEvent = events.MouseEvent,
         TimerEvent = events.TimerEvent,
-        RTC = odd.RTC,
+        RTC = JambuKit.RTC,
         State = RTC.State,
         Constraints = RTC.Constraints,
 
@@ -1732,8 +1732,8 @@
         return UI.get(rtc.id(), logger);
     };
 
-    odd.rtc.ui = UI.get;
-    odd.rtc.ui.create = UI.create;
+    JambuKit.rtc.ui = UI.get;
+    JambuKit.rtc.ui.create = UI.create;
     RTC.UI = UI;
-})(odd);
+})(JambuKit);
 

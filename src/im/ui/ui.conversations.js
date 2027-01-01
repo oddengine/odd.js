@@ -1,7 +1,7 @@
-(function (odd) {
-    var utils = odd.utils, events = odd.events, EventDispatcher = events.EventDispatcher,
+(function (JambuKit) {
+    var utils = JambuKit.utils, events = JambuKit.events, EventDispatcher = events.EventDispatcher,
         Event = events.Event, MouseEvent = events.MouseEvent, IMEvent = events.IMEvent,
-        IM = odd.IM, UI = IM.UI, Protocol = IM.Protocol, Avatar = UI.components.Avatar,
+        IM = JambuKit.IM, UI = IM.UI, Protocol = IM.Protocol, Avatar = UI.components.Avatar,
         _default = { kind: 'Conversations', tab: 'messages', active: '', visibility: true,
             labels: { refresh: 'Refresh', more: 'More saved conversations', unknown: 'Conversation' } };
 
@@ -227,4 +227,4 @@
     Conversations.prototype.kind = 'Conversations';
     Conversations.prototype.CONF = _default;
     UI.register(Conversations);
-})(odd);
+})(JambuKit);

@@ -1,5 +1,5 @@
-(function (odd) {
-    var UI = odd.IM.UI, Protocol = odd.IM.Protocol;
+(function (JambuKit) {
+    var UI = JambuKit.IM.UI, Protocol = JambuKit.IM.Protocol;
     function Reading(im, options) {
         var _this = this, root = document.createElement('section'), header = document.createElement('header'),
             heading = document.createElement('h3'), status = document.createElement('p'),
@@ -8,7 +8,7 @@
             selected = null, snapshot = null, detailCursor = null, detailMore = false,
             inspected = false, origin = null, historyPending = null, published = new Set(), publishing = false,
             summaries = new Map(), querying = false, timer = null, members = [], names = new Map(), detailBusy = false, detailGeneration = 0;
-        root.className = 'im-reading'; root.id = 'im-reading-' + odd.utils.guid();
+        root.className = 'im-reading'; root.id = 'im-reading-' + JambuKit.utils.guid();
         root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', '已读成员');
         heading.textContent = '已读成员'; status.className = 'im-reading-status'; status.setAttribute('role', 'status');
         results.className = 'im-reading-members'; results.tabIndex = 0; results.setAttribute('aria-label', '已读成员列表');
@@ -200,4 +200,4 @@
         update();
     }
     UI.Reading = Reading;
-})(odd);
+})(JambuKit);

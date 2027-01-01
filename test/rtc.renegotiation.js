@@ -29,7 +29,7 @@ window.runTrackRegression = async function () {
             },
             abort() {}, release() { released++; },
         };
-        const ns = new odd.RTC.NetStream({ beauty, participation: {}, configuration: { iceServers: [] }, timeout: 3000 }, logger, {
+        const ns = new JambuKit.RTC.NetStream({ beauty, participation: {}, configuration: { iceServers: [] }, timeout: 3000 }, logger, {
             acquire: () => ({ promise: Promise.resolve(participant), cancel() {} }),
         });
         const originalRoute = participant.route;
@@ -55,7 +55,7 @@ window.runTrackRegression = async function () {
             async close() { await ns.close('regression-finished'); server.close(); await sleep(10); } };
     }
     try {
-        const policy = new odd.RTC.CameraAdaptation();
+        const policy = new JambuKit.RTC.CameraAdaptation();
         const observe = (t, capacity, reason = 'bandwidth') =>
             policy.observe({ timestamp:t * 1000, framesPerSecond:25, qualityLimitationReason:reason },
                 { availableOutgoingBitrate:capacity }, 2500000);
@@ -68,12 +68,12 @@ window.runTrackRegression = async function () {
         results.push('PASS HD camera tolerates short dips and needs uninterrupted recovery');
         let f = await fixture();
         try {
-            await f.ns.updateInputs({ audio: true, video: odd.RTC.Constraints['720P_2'].video }); f.check();
+            await f.ns.updateInputs({ audio: true, video: JambuKit.RTC.Constraints['720P_2'].video }); f.check();
             const videoSender = f.ns.getSenders().find(s => s.track.kind === 'video');
             const cap = () => videoSender.getParameters().encodings[0].maxBitrate;
             assert(cap() === 2500000, 'late 720p camera missed the profile cap');
             await f.ns.setProfile('360P_1');
-            assert(cap() === odd.RTC.Constraints['360P_1'].video.maxBitrate * 1000, 'active encoder kept previous cap');
+            assert(cap() === JambuKit.RTC.Constraints['360P_1'].video.maxBitrate * 1000, 'active encoder kept previous cap');
             await f.ns.setBitrate(850);
             assert(cap() === 850000, 'explicit bitrate did not reach encoder');
             await f.ns.setProfile('720P_2');

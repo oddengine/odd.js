@@ -1,6 +1,6 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         SaverEvent = events.SaverEvent,
@@ -414,4 +414,4 @@
     StreamWriter.WriterState = WriterState;
     utils.StreamWriter = StreamWriter;
     utils.StreamSaver = StreamSaver;
-})(odd);
+})(JambuKit);

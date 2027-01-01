@@ -1,10 +1,10 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MediaEvent = events.MediaEvent,
-        AV = odd.AV,
+        AV = JambuKit.AV,
         Codec = AV.Codec,
 
         DataTypes = {
@@ -236,5 +236,5 @@
     AVC.DataTypes = DataTypes;
     AVC.NAL = NAL;
     Codec.register(AVC);
-})(odd);
+})(JambuKit);
 

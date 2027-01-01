@@ -1,6 +1,6 @@
 // Test-only module worker; not the Player's scheduling/rendering backend.
-import scalar from '../dist/odd.hevc.scalar.mjs';
-import simd from '../dist/odd.hevc.simd.mjs';
+import scalar from '../dist/jambukit.hevc.scalar.mjs';
+import simd from '../dist/jambukit.hevc.simd.mjs';
 
 self.onmessage = async ({data: {variant, fixture}}) => {
     try {

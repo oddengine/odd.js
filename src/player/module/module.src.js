@@ -1,12 +1,12 @@
-(function (odd) {
-    var utils = odd.utils,
-        OS = odd.OS,
-        Browser = odd.Browser,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        OS = JambuKit.OS,
+        Browser = JambuKit.Browser,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         IOEvent = events.IOEvent,
-        Module = odd.Module;
+        Module = JambuKit.Module;
 
     function SRC(config, logger) {
         EventDispatcher.call(this, 'SRC', { logger: logger }, Event, IOEvent);
@@ -577,5 +577,5 @@
     };
 
     Module.register(SRC);
-})(odd);
+})(JambuKit);
 

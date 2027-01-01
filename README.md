@@ -1,4 +1,6 @@
-# odd.js
+# JambuKit.Web
+
+浏览器入口为 [src/jambukit.js](src/jambukit.js)。在页面加载完整脚本后，通过全局对象 `JambuKit` 访问 Player、RTC、IM 和 Famicom。
 
 **Common + Player · RTC · IM · Famicom**
 
@@ -8,11 +10,11 @@ Build a live stream, a video call, a chat room or a cloud game with four modular
 
 [官网](https://oddengine.com) · [快速播放与一键换肤](#快速播放与一键换肤) · [构建与按需加载](#构建与按需加载) · [源码示例](examples/) · [开发者中心](https://oddengine.com/zh/paas/developers/)
 
-> **[odd.d Enterprise](https://oddengine.com/en/paas/products/private.html) · [企业私有化部署](https://oddengine.com/zh/paas/products/private.html)**
+> **[Jambu EE](https://oddengine.com/en/paas/products/private.html) · [企业私有化部署](https://oddengine.com/zh/paas/products/private.html)**
 >
 > Run interactive video and messaging on your own servers. Keep your sign-in flow, route sessions across nodes with Capricorn and store recordings on your network. [Discuss deployment](https://oddengine.com/en/paas/support/contact.html?deployment=enterprise)
 >
-> 企业培训可用 Player 观看、RTC 连麦、IM 提问。服务端用 odd.d 企业版转发和录制，接入摩羯调度多台节点。客户后台继续管理账号与权限。 [咨询企业部署](https://oddengine.com/zh/paas/support/contact.html?deployment=enterprise) · [比较部署方式](https://oddengine.com/zh/paas/developers/odd-d.html)
+> 企业培训可用 Player 观看、RTC 连麦、IM 提问。服务端用 Jambu 企业版转发和录制，接入摩羯调度多台节点。客户后台继续管理账号与权限。 [咨询企业部署](https://oddengine.com/zh/paas/support/contact.html?deployment=enterprise) · [比较部署方式](https://oddengine.com/zh/paas/developers/jambu.html)
 
 | 模块 | 适用场景 | 接入入口 |
 | --- | --- | --- |
@@ -26,8 +28,8 @@ Build a live stream, a video call, a chat room or a cloud game with four modular
 
 Common 提供[事件分发](src/events/)、[HTTP 和 WebSocket 加载器](src/io/)、[连接选路](src/utils/utils.routing.js)、日志、设备设置和主题切换。每个 SDK 实例独立管理自己的连接与状态，同一页面可以同时播放多路视频、收发消息或加入通话。
 
-- **点播传输**　`odd.VOD` 支持分片校验、暂停、续传和本地保存。见[文件传输示例](examples/player/js/vod.js)。
-- **质量统计**　`odd.quality` 默认关闭。按需启用后可收集播放缓冲、音视频通话、消息和游戏会话的质量数据。见[采集配置](src/utils/utils.quality.js)。
+- **点播传输**　`JambuKit.VOD` 支持分片校验、暂停、续传和本地保存。见[文件传输示例](examples/player/js/vod.js)。
+- **质量统计**　`JambuKit.quality` 默认关闭。按需启用后可收集播放缓冲、音视频通话、消息和游戏会话的质量数据。见[采集配置](src/utils/utils.quality.js)。
 
 ## Player · 直播与点播
 
@@ -61,17 +63,17 @@ Common 提供[事件分发](src/events/)、[HTTP 和 WebSocket 加载器](src/io
 [构建](#构建与按需加载)后，将下面的页面放在仓库根目录，把 `/live/demo.flv` 换成可直接访问的直播流。通过 HTTPS 打开页面，点击播放键。示例用品牌色标记控制栏，点击按钮调用 `ui.skin()` 切换主题，无需重新拉流。
 
 ```html
-<link rel="stylesheet" href="./css/odd.player.classic.css">
-<link rel="stylesheet" href="./css/odd.products.css">
+<link rel="stylesheet" href="./css/jambukit.player.classic.css">
+<link rel="stylesheet" href="./css/jambukit.products.css">
 <style>
   #player .pe-controlbar { box-shadow: inset 0 3px var(--odd-accent); }
 </style>
 <div id="player" style="width:100%; max-width:960px; aspect-ratio:16/9"></div>
 <button id="theme" type="button">切换深浅主题</button>
 
-<script src="./release/odd.min.js"></script>
+<script src="./release/jambukit.min.js"></script>
 <script type="module">
-  const ui = odd.player.ui.create();
+  const ui = JambuKit.player.ui.create();
   await ui.setup(document.querySelector('#player'), {
     playlist: [{
       type: 'FLV',
@@ -103,7 +105,7 @@ Common 提供[事件分发](src/events/)、[HTTP 和 WebSocket 加载器](src/io
 
 ## RTC · 实时音视频
 
-同一个 `odd.rtc.create()` 实例可以预览摄像头、发布麦克风和屏幕画面，同时订阅多路远端流。通过 WHIP 发布、WHEP 订阅，应用按流管理开始和停止。
+同一个 `JambuKit.rtc.create()` 实例可以预览摄像头、发布麦克风和屏幕画面，同时订阅多路远端流。通过 WHIP 发布、WHEP 订阅，应用按流管理开始和停止。
 
 - **采集与处理**　支持设备切换、屏幕共享、人像美颜、音视频混合、音量检测和本地录制。见 [NetStream](src/rtc/rtc.netstream.js) 和[发言人展示](examples/rtc/speakers.js)。
 - **多层编码**　[互动房间](examples/rtc/js/main.js)可用 `?simulcast=1` 请求多路编码，`?av1=1` 请求 AV1，`?svc=1` 请求 AV1 分层编码。实际结果以浏览器和服务端协商为准。
@@ -112,7 +114,7 @@ Common 提供[事件分发](src/events/)、[HTTP 和 WebSocket 加载器](src/io
 
 ## IM · 即时消息
 
-用 `odd.im.create()` 接入自己的界面，或用 `odd.im.ui.create()` 组合联系人、会话列表、消息窗口和通话面板。
+用 `JambuKit.im.create()` 接入自己的界面，或用 `JambuKit.im.ui.create()` 组合联系人、会话列表、消息窗口和通话面板。
 
 - **私聊与群聊**　[可靠消息示例](examples/im/js/reliable.js)展示订阅、发送、历史翻页和已读处理。使用稳定的设备身份和可写的 IndexedDB，接收消息落盘后再确认。
 - **频道与互动**　[频道事件示例](examples/im/js/channel.js)展示如何处理礼物、席位和发布状态。直播间可以把聊天送入 Player 弹幕层，把发布事件交给 RTC 订阅。
@@ -132,17 +134,17 @@ Common 提供[事件分发](src/events/)、[HTTP 和 WebSocket 加载器](src/io
 
 | 加载方式 | 脚本顺序 |
 | --- | --- |
-| 全部模块与 UI | 只加载 `odd.min.js`，其中已包含 Common |
-| 按需加载 | 先加载 `odd.common.min.js`，再加载所需的 `odd.player.min.js`、`odd.rtc.min.js`、`odd.im.min.js` 或 `odd.famicom.min.js` |
-| 可选 UI | 在核心模块之后加载对应的 `odd.<模块名>.ui.min.js` 和[样式](css/)。Player UI 的设备设置和连麦依赖 RTC，须在 Player UI 之前加载 `odd.rtc.min.js` |
+| 全部模块与 UI | 加载 `jambukit.js` 或压缩版 `jambukit.min.js`，均已包含 Common |
+| 按需加载 | 先加载 `jambukit.common.min.js`，再加载所需的 `jambukit.player.min.js`、`jambukit.rtc.min.js`、`jambukit.im.min.js` 或 `jambukit.famicom.min.js` |
+| 可选 UI | 在核心模块之后加载对应的 `jambukit.<模块名>.ui.min.js` 和[样式](css/)。Player UI 的设备设置和连麦依赖 RTC，须在 Player UI 之前加载 `jambukit.rtc.min.js` |
 
-保留 `release/wasm/hevc/` 及其相对目录，供 H.265 软件解码按需加载。自定义部署路径时设置 `hevc.url`。本地录制还需部署 `odd.recording.worker.js` 并配置 Service Worker 作用域。
+保留 `release/wasm/hevc/` 及其相对目录，供 H.265 软件解码按需加载。自定义部署路径时设置 `hevc.url`。本地录制还需部署 `jambukit.recording.worker.js` 并配置 Service Worker 作用域。
 
 [示例](examples/)直接引用源码。用 HTTPS 托管仓库根目录，保留 `src/`、`css/` 和 `examples/` 的相对位置。Player、RTC 和 IM 的账号示例共用 [AccountClient](examples/common/account.js)，默认账号接口前缀为 `/api/account`，可通过页面的 `odd-api` 配置。签名密钥留在服务端。
 
 ### 接入参考
 
-[流媒体架构](https://oddengine.com/zh/paas/blogs/webrtc-architecture.html) · [IM 频道架构](https://oddengine.com/zh/paas/blogs/im-architecture.html) · [服务端版本与配置](https://oddengine.com/zh/paas/developers/odd-d.html) · [SDK 接口文档](https://github.com/oddengine/odd.skills/blob/main/knowledge/references/odd.js/catalog.md)
+[流媒体架构](https://oddengine.com/zh/paas/blogs/webrtc-architecture.html) · [IM 频道架构](https://oddengine.com/zh/paas/blogs/im-architecture.html) · [服务端版本与配置](https://oddengine.com/zh/paas/developers/jambu.html) · [SDK 接口文档](https://github.com/oddengine/jambu.skills/blob/main/knowledge/references/jambukit.web/catalog.md)
 
 ## Community
 

@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         MouseEvent = events.MouseEvent,
-        IM = odd.IM,
+        IM = JambuKit.IM,
         UI = IM.UI,
         Avatar = UI.components.Avatar,
 
@@ -127,6 +127,6 @@
     Contacts.prototype.CONF = _default;
 
     UI.register(Contacts);
-})(odd);
+})(JambuKit);
 
 

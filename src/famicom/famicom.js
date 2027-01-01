@@ -1,7 +1,7 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         Logger = utils.Logger,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MediaEvent = events.MediaEvent,
@@ -195,7 +195,7 @@
             var previous = _resource;
             _disconnect();
 
-            _quality = odd.quality ? odd.quality.session('game') : null;
+            _quality = JambuKit.quality ? JambuKit.quality.session('game') : null;
             var operation = _operation;
             _resource = { instance: instance, player: player, ports: [], location: '', etag: '' };
             _busy = true;
@@ -1049,8 +1049,8 @@
         return Famicom.get(_id++, logger);
     };
 
-    odd.famicom = Famicom.get;
-    odd.famicom.create = Famicom.create;
-    odd.Famicom = Famicom;
-})(odd);
+    JambuKit.famicom = Famicom.get;
+    JambuKit.famicom.create = Famicom.create;
+    JambuKit.Famicom = Famicom;
+})(JambuKit);
 

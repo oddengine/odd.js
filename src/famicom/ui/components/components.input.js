@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
-        components = odd.Famicom.UI.components,
+        components = JambuKit.Famicom.UI.components,
 
         CLASS_INPUT = 'pe-input';
 
@@ -46,5 +46,5 @@
     Input.prototype.kind = 'Input';
 
     components.Input = Input;
-})(odd);
+})(JambuKit);
 

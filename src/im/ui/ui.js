@@ -1,13 +1,13 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         NetStatusEvent = events.NetStatusEvent,
         UIEvent = events.UIEvent,
         MouseEvent = events.MouseEvent,
         IMEvent = events.IMEvent,
-        IM = odd.IM,
+        IM = JambuKit.IM,
         State = IM.State,
 
         CLASS_WRAPPER = 'im-wrapper',
@@ -554,8 +554,8 @@
         return UI.get(_id++, logger);
     };
 
-    odd.im.ui = UI.get;
-    odd.im.ui.create = UI.create;
+    JambuKit.im.ui = UI.get;
+    JambuKit.im.ui.create = UI.create;
     IM.UI = UI;
-})(odd);
+})(JambuKit);
 

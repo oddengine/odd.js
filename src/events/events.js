@@ -1,4 +1,4 @@
-(function (odd) {
+(function (JambuKit) {
     var events = {},
 
         Event = {
@@ -203,6 +203,6 @@
     events.TimerEvent = TimerEvent;
     events.Level = Level;
     events.Code = Code;
-    odd.events = events;
-})(odd);
+    JambuKit.events = events;
+})(JambuKit);
 

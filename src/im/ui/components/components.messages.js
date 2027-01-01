@@ -1,8 +1,8 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
-        components = odd.IM.UI.components,
+        components = JambuKit.IM.UI.components,
 
         CLASS_MESSAGES = 'im-conversation-messages';
 
@@ -120,5 +120,5 @@
     Messages.prototype.kind = 'Messages';
 
     components.Messages = Messages;
-})(odd);
+})(JambuKit);
 

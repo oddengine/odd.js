@@ -1,10 +1,10 @@
-var events = odd.events,
+var events = JambuKit.events,
     Event = events.Event,
-    Famicom = odd.Famicom,
+    Famicom = JambuKit.Famicom,
     UI = Famicom.UI,
-    ui = odd.famicom.ui.create({ level: 'debug' });
+    ui = JambuKit.famicom.ui.create({ level: 'debug' });
 
-var applicationToken = odd.utils.getCookie('token');
+var applicationToken = JambuKit.utils.getCookie('token');
 if (applicationToken) {
     token.value = applicationToken;
 } else {

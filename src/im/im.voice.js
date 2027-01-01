@@ -1,4 +1,4 @@
-(function (odd) {
+(function (JambuKit) {
     var RATE = 16000, SECONDS = 60, MAX_BYTES = 44 + RATE * SECONDS * 4;
 
     // Runs on the audio rendering thread. Never sends individual render quanta
@@ -158,7 +158,7 @@
         _this.state = function () { return _state; };
     }
     VoiceRecorder.prototype.kind = 'VoiceRecorder';
-    odd.IM.VoiceRecorder = VoiceRecorder;
-    odd.IM.Voice = { encode: wav, inspect: inspect, maxBytes: MAX_BYTES };
-})(odd);
+    JambuKit.IM.VoiceRecorder = VoiceRecorder;
+    JambuKit.IM.Voice = { encode: wav, inspect: inspect, maxBytes: MAX_BYTES };
+})(JambuKit);
 

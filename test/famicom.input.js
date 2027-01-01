@@ -1,5 +1,5 @@
 (function () {
-    var checks = [], input, mask = 0, Key = odd.Famicom.Key;
+    var checks = [], input, mask = 0, Key = JambuKit.Famicom.Key;
     function assert(value, name) {
         if (!value) throw new Error(name);
         checks.push(name);
@@ -8,7 +8,7 @@
         window.dispatchEvent(new KeyboardEvent(type, { code: code, repeat: !!repeat, cancelable: true }));
     }
     try {
-        input = new odd.Famicom.Input({
+        input = new JambuKit.Famicom.Input({
             ports: function () { return [0]; },
             keyDown: function (_, value) { mask |= value; },
             keyUp: function (_, value) { mask &= ~value; },
@@ -44,7 +44,7 @@
         input.enabled(true);
         key('keydown', 'KeyL', true);
         assert(mask === 0, 'closing settings requires a fresh press');
-        input.keyboard(odd.Famicom.Input.Keyboard);
+        input.keyboard(JambuKit.Famicom.Input.Keyboard);
         key('keydown', 'KeyL');
         assert(mask === 0, 'restore removes custom bindings');
         key('keydown', 'KeyG');

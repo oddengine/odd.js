@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         Event = events.Event,
         MediaEvent = events.MediaEvent,
-        AV = odd.AV,
+        AV = JambuKit.AV,
         Format = AV.Format,
         MediaStreamTrack = Format.MediaStreamTrack,
         MediaStream = Format.MediaStream,
@@ -544,7 +544,7 @@
             ]);
             var hevc = track.source.kind === 'HEVC';
             var config = _this.box(hevc ? types.hvcC : types.avcC, hevc ? track.source.HVCC : track.source.AVCC);
-            return _this.box(hevc ? types[source.SampleEntry || 'hvc1'] : types.avc1, data, config);
+            return _this.box(hevc ? types[track.source.SampleEntry || 'hvc1'] : types.avc1, data, config);
         };
 
         // Track Extends Box
@@ -845,5 +845,5 @@
     };
 
     Format.FMP4 = FMP4;
-})(odd);
+})(JambuKit);
 

@@ -1,7 +1,7 @@
-(function (odd) {
-    var utils = odd.utils, events = odd.events, EventDispatcher = events.EventDispatcher,
+(function (JambuKit) {
+    var utils = JambuKit.utils, events = JambuKit.events, EventDispatcher = events.EventDispatcher,
         Event = events.Event, MouseEvent = events.MouseEvent, IMEvent = events.IMEvent,
-        IM = odd.IM, UI = IM.UI, Protocol = IM.Protocol, Action = Protocol.Action,
+        IM = JambuKit.IM, UI = IM.UI, Protocol = IM.Protocol, Action = Protocol.Action,
         State = { INITIALIZED: 'initialized', READY: 'ready', CLOSING: 'closing', CLOSED: 'closed' },
         _default = { kind: 'Conversation', tab: 'messages', layout: '[Messages:messages=][Composer:composer=]',
             active: '', contacts: [], conversations: {}, manageSubscriptions: true,
@@ -604,5 +604,5 @@
     Conversation.prototype.CONF = _default;
     Conversation.State = State;
     UI.register(Conversation);
-})(odd);
+})(JambuKit);
 

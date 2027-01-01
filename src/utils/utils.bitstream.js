@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
 
         MIN_UINT32 = 0,
         MAX_UINT32 = -1 >>> 0,
@@ -85,5 +85,5 @@
     utils.MIN_INT32 = MIN_INT32;
     utils.MIN_CACHE_BITS = MIN_CACHE_BITS;
     utils.BitStream = BitStream;
-})(odd);
+})(JambuKit);
 

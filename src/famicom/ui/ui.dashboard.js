@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
-        Famicom = odd.Famicom,
+        Famicom = JambuKit.Famicom,
         UI = Famicom.UI,
         components = UI.components,
 
@@ -106,5 +106,5 @@
     Dashboard.prototype.CONF = _default;
 
     UI.register(Dashboard);
-})(odd);
+})(JambuKit);
 

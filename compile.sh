@@ -3,13 +3,13 @@
 set -euo pipefail
 
 mkdir -p ./release/wasm/hevc
-cp ./wasm/hevc/dist/*.mjs ./wasm/hevc/dist/*.wasm ./release/wasm/hevc/
-cp ./src/player/av/av.hevc.worker.js ./release/wasm/hevc/odd.hevc.worker.js
+cp ./wasm/hevc/dist/jambukit.hevc.*.mjs ./wasm/hevc/dist/jambukit.hevc.*.wasm ./release/wasm/hevc/
+cp ./src/player/av/av.hevc.worker.js ./release/wasm/hevc/jambukit.hevc.worker.js
 
-cp ./src/utils/utils.streamsaver.worker.js ./release/odd.recording.worker.js
+cp ./src/utils/utils.streamsaver.worker.js ./release/jambukit.recording.worker.js
 
 scripts=()
-scripts[0]="./src/odd.js"
+scripts[0]="./src/jambukit.js"
 scripts[1]="./src/utils/utils.js"
 scripts[2]="./src/utils/utils.amf.js"
 scripts[3]="./src/utils/utils.bitstream.js"
@@ -51,12 +51,12 @@ scripts[38]="./src/utils/mpd/mpd.manifest.js"
 scripts[39]="./src/utils/utils.quality.js"
 scripts[40]="./src/utils/utils.icerecovery.js"
 
-:>./release/odd.common.js
+:>./release/jambukit.common.js
 
 for item in ${scripts[@]};
 do
     echo ${item}
-    cat ${item} >> ./release/odd.common.js
+    cat ${item} >> ./release/jambukit.common.js
 done
 
 scripts=()
@@ -76,12 +76,12 @@ scripts[12]="./src/im/im.calls.js"
 scripts[13]="./src/im/im.history.js"
 scripts[14]="./src/im/im.voice.js"
 
-:>./release/odd.im.js
+:>./release/jambukit.im.js
 
 for item in ${scripts[@]};
 do
     echo ${item}
-    cat ${item} >> ./release/odd.im.js
+    cat ${item} >> ./release/jambukit.im.js
 done
 
 scripts=()
@@ -107,12 +107,12 @@ scripts[18]="./src/im/ui/ui.views.js"
 scripts[19]="./src/im/ui/ui.reading.js"
 scripts[20]="./src/im/ui/components/components.voice.js"
 
-:>./release/odd.im.ui.js
+:>./release/jambukit.im.ui.js
 
 for item in ${scripts[@]};
 do
     echo ${item}
-    cat ${item} >> ./release/odd.im.ui.js
+    cat ${item} >> ./release/jambukit.im.ui.js
 done
 
 scripts=()
@@ -129,12 +129,12 @@ scripts[9]="./src/rtc/rtc.videomixer.js"
 scripts[10]="./src/rtc/rtc.participation.js"
 scripts[11]="./src/rtc/rtc.netstream.js"
 
-:>./release/odd.rtc.js
+:>./release/jambukit.rtc.js
 
 for item in ${scripts[@]};
 do
     echo ${item}
-    cat ${item} >> ./release/odd.rtc.js
+    cat ${item} >> ./release/jambukit.rtc.js
 done
 
 scripts=()
@@ -150,24 +150,24 @@ scripts[8]="./src/rtc/ui/ui.display.js"
 scripts[9]="./src/rtc/ui/ui.dashboard.js"
 scripts[10]="./src/rtc/ui/ui.poster.js"
 
-:>./release/odd.rtc.ui.js
+:>./release/jambukit.rtc.ui.js
 
 for item in ${scripts[@]};
 do
     echo ${item}
-    cat ${item} >> ./release/odd.rtc.ui.js
+    cat ${item} >> ./release/jambukit.rtc.ui.js
 done
 
 scripts=()
 scripts[0]="./src/famicom/famicom.js"
 scripts[1]="./src/famicom/famicom.input.js"
 
-:>./release/odd.famicom.js
+:>./release/jambukit.famicom.js
 
 for item in ${scripts[@]};
 do
     echo ${item}
-    cat ${item} >> ./release/odd.famicom.js
+    cat ${item} >> ./release/jambukit.famicom.js
 done
 
 scripts=()
@@ -183,12 +183,12 @@ scripts[8]="./src/famicom/ui/ui.display.js"
 scripts[9]="./src/famicom/ui/ui.controlbar.js"
 scripts[10]="./src/famicom/ui/ui.dashboard.js"
 
-:>./release/odd.famicom.ui.js
+:>./release/jambukit.famicom.ui.js
 
 for item in ${scripts[@]};
 do
     echo ${item}
-    cat ${item} >> ./release/odd.famicom.ui.js
+    cat ${item} >> ./release/jambukit.famicom.ui.js
 done
 
 scripts=()
@@ -219,12 +219,12 @@ scripts[23]="./src/player/player.controller.js"
 scripts[24]="./src/player/player.program.js"
 scripts[25]="./src/player/module/module.dash.js"
 
-:>./release/odd.player.js
+:>./release/jambukit.player.js
 
 for item in ${scripts[@]};
 do
     echo ${item}
-    cat ${item} >> ./release/odd.player.js
+    cat ${item} >> ./release/jambukit.player.js
 done
 
 scripts=()
@@ -248,51 +248,50 @@ scripts[16]="./src/player/ui/ui.contextmenu.js"
 scripts[17]="./src/player/ui/ui.playlist.js"
 scripts[18]="./src/player/ui/ui.dashboard.js"
 
-:>./release/odd.player.ui.js
+:>./release/jambukit.player.ui.js
 
 for item in ${scripts[@]};
 do
     echo ${item}
-    cat ${item} >> ./release/odd.player.ui.js
+    cat ${item} >> ./release/jambukit.player.ui.js
 done
 
 scripts=()
-scripts[0]="./release/odd.common.js"
-scripts[1]="./release/odd.im.js"
-scripts[2]="./release/odd.im.ui.js"
-scripts[3]="./release/odd.rtc.js"
-scripts[4]="./release/odd.rtc.ui.js"
-scripts[5]="./release/odd.famicom.js"
-scripts[6]="./release/odd.famicom.ui.js"
-scripts[7]="./release/odd.player.js"
-scripts[8]="./release/odd.player.ui.js"
+scripts[0]="./release/jambukit.common.js"
+scripts[1]="./release/jambukit.im.js"
+scripts[2]="./release/jambukit.im.ui.js"
+scripts[3]="./release/jambukit.rtc.js"
+scripts[4]="./release/jambukit.rtc.ui.js"
+scripts[5]="./release/jambukit.famicom.js"
+scripts[6]="./release/jambukit.famicom.ui.js"
+scripts[7]="./release/jambukit.player.js"
+scripts[8]="./release/jambukit.player.ui.js"
 
-:>./release/odd.js
+:>./release/jambukit.js
 
 for item in ${scripts[@]};
 do
     echo ${item}
-    cat ${item} >> ./release/odd.js
+    cat ${item} >> ./release/jambukit.js
 done
 
-terser ./release/odd.common.js -c -m --warn -o ./release/odd.common.min.js
-terser ./release/odd.im.js -c -m --warn -o ./release/odd.im.min.js
-terser ./release/odd.im.ui.js -c -m --warn -o ./release/odd.im.ui.min.js
-terser ./release/odd.rtc.js -c -m --warn -o ./release/odd.rtc.min.js
-terser ./release/odd.rtc.ui.js -c -m --warn -o ./release/odd.rtc.ui.min.js
-terser ./release/odd.famicom.js -c -m --warn -o ./release/odd.famicom.min.js
-terser ./release/odd.famicom.ui.js -c -m --warn -o ./release/odd.famicom.ui.min.js
-terser ./release/odd.player.js -c -m --warn -o ./release/odd.player.min.js
-terser ./release/odd.player.ui.js -c -m --warn -o ./release/odd.player.ui.min.js
-terser ./release/odd.js -c -m --warn -o ./release/odd.min.js
+terser ./release/jambukit.common.js -c -m --warn -o ./release/jambukit.common.min.js
+terser ./release/jambukit.im.js -c -m --warn -o ./release/jambukit.im.min.js
+terser ./release/jambukit.im.ui.js -c -m --warn -o ./release/jambukit.im.ui.min.js
+terser ./release/jambukit.rtc.js -c -m --warn -o ./release/jambukit.rtc.min.js
+terser ./release/jambukit.rtc.ui.js -c -m --warn -o ./release/jambukit.rtc.ui.min.js
+terser ./release/jambukit.famicom.js -c -m --warn -o ./release/jambukit.famicom.min.js
+terser ./release/jambukit.famicom.ui.js -c -m --warn -o ./release/jambukit.famicom.ui.min.js
+terser ./release/jambukit.player.js -c -m --warn -o ./release/jambukit.player.min.js
+terser ./release/jambukit.player.ui.js -c -m --warn -o ./release/jambukit.player.ui.min.js
+terser ./release/jambukit.js -c -m --warn -o ./release/jambukit.min.js
 
-rm ./release/odd.common.js \
-   ./release/odd.im.js \
-   ./release/odd.im.ui.js \
-   ./release/odd.rtc.js \
-   ./release/odd.rtc.ui.js \
-   ./release/odd.famicom.js \
-   ./release/odd.famicom.ui.js \
-   ./release/odd.player.js \
-   ./release/odd.player.ui.js \
-   ./release/odd.js
+rm ./release/jambukit.common.js \
+   ./release/jambukit.im.js \
+   ./release/jambukit.im.ui.js \
+   ./release/jambukit.rtc.js \
+   ./release/jambukit.rtc.ui.js \
+   ./release/jambukit.famicom.js \
+   ./release/jambukit.famicom.ui.js \
+   ./release/jambukit.player.js \
+   ./release/jambukit.player.ui.js

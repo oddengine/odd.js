@@ -1,4 +1,4 @@
-(function (odd) {
+(function (JambuKit) {
     var _levels = { off: 0, error: 1, warn: 2, info: 3, debug: 4, trace: 5 },
         _tiers = { basic: 1, standard: 2, detailed: 3 },
         _default = { enabled: false, level: 'standard', endpoint: '', samplePercent: 100, maxEvents: 512,
@@ -340,7 +340,7 @@
 
     Quality.prototype.kind = 'Quality';
     Quality.prototype.CONF = _default;
-    odd.utils.Quality = Quality;
-    odd.quality = new Quality();
-})(odd);
+    JambuKit.utils.Quality = Quality;
+    JambuKit.quality = new Quality();
+})(JambuKit);
 

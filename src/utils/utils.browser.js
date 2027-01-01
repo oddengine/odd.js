@@ -1,4 +1,4 @@
-(function (odd) {
+(function (JambuKit) {
     function UserAgent() {
         var _this = this,
             _agent;
@@ -331,8 +331,8 @@
     }
 
     var userAgent = new UserAgent();
-    odd.OS = userAgent.OS;
-    odd.Kernel = userAgent.Kernel;
-    odd.Browser = userAgent.Browser;
-})(odd);
+    JambuKit.OS = userAgent.OS;
+    JambuKit.Kernel = userAgent.Kernel;
+    JambuKit.Browser = userAgent.Browser;
+})(JambuKit);
 

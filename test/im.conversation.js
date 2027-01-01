@@ -16,14 +16,14 @@
         subscribe:async()=>{},unsubscribe:async()=>{},read:async(id,mid,seq)=>reads.push(seq.low),
         historyCapabilities:()=>({history:true,publicRead:true}),
         history:async(id,cursor)=>{queries.push(cursor);await sleep(25);if(fail)throw new Error('offline');
-            if(preparing>0){preparing--;const error=new Error('preparing');error.code=odd.IM.Protocol.Status.NOT_READY;throw error;}
+            if(preparing>0){preparing--;const error=new Error('preparing');error.code=JambuKit.IM.Protocol.Status.NOT_READY;throw error;}
             return {records:Array.from({length:32},(_,i)=>({kind:'message',packet:row(i+1+(cursor?0:32))})),nextCursor:'older',hasMore:!cursor}},
         receipts:async()=>({enabled,publicReceipts:true,historyDays:30}),
         receipt:async(id,mode,options)=>{if(mode==='enable')enabled=true;if(mode==='disable')enabled=false;if(mode==='read')receipts.push(options.messageIds.map(id=>id[0]))},
     };
-    odd.IM.UI.History.message = record => ({...(record.packet||record)});
-    odd.IM.UI.History.compare = (a,b)=>a.timestamp-b.timestamp;
-    const chat=odd.IM.UI.createView(im,{kind:'Conversation',container:document.querySelector('#chat'),isVisible:()=>active,skin:{brand:'im',theme:'dark'}});
+    JambuKit.IM.UI.History.message = record => ({...(record.packet||record)});
+    JambuKit.IM.UI.History.compare = (a,b)=>a.timestamp-b.timestamp;
+    const chat=JambuKit.IM.UI.createView(im,{kind:'Conversation',container:document.querySelector('#chat'),isVisible:()=>active,skin:{brand:'im',theme:'dark'}});
     await chat.open({type:'user',id:'friend',name:'Friend'});
     const list=chat.components.messages.element();
     await sleep(650);
@@ -62,7 +62,7 @@
     const saved={...row(65),from:participant,senderId:participant};
     store.history=async()=>[saved];
     im.history=async()=>({records:[],hasMore:false});
-    const meeting=odd.IM.UI.createView(im,{kind:'Conversation',container:document.querySelector('#chat'),
+    const meeting=JambuKit.IM.UI.createView(im,{kind:'Conversation',container:document.querySelector('#chat'),
         messageSenderName:id=>profiles.get(id)||'参会者'});
     await meeting.open({type:'channel',id:'meeting',name:'会议聊天'});
     const messages=meeting.components.messages.element();

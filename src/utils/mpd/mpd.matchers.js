@@ -1,6 +1,6 @@
-(function (odd) {
-    var utils = odd.utils;
+(function (JambuKit) {
+    var utils = JambuKit.utils;
 
     utils.MPD.matchers = {};
-})(odd);
+})(JambuKit);
 

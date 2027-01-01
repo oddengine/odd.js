@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils, _id = 0;
+(function (JambuKit) {
+    var utils = JambuKit.utils, _id = 0;
 
     // Owns presentation of existing controls, never their media actions. The
     // original nodes and event dispatchers survive every overflow transition.
@@ -279,4 +279,4 @@
         _init();
     }
     utils.MediaControls = MediaControls;
-})(odd);
+})(JambuKit);

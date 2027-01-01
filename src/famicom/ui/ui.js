@@ -1,8 +1,8 @@
-(function (odd) {
-    var utils = odd.utils,
-        OS = odd.OS,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        OS = JambuKit.OS,
         css = utils.css,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MediaEvent = events.MediaEvent,
@@ -10,7 +10,7 @@
         MouseEvent = events.MouseEvent,
         TouchEvent = events.TouchEvent,
         TimerEvent = events.TimerEvent,
-        Famicom = odd.Famicom,
+        Famicom = JambuKit.Famicom,
         Key = Famicom.Key,
 
         State = {
@@ -1152,8 +1152,8 @@
         return UI.get(_id++, logger);
     };
 
-    odd.famicom.ui = UI.get;
-    odd.famicom.ui.create = UI.create;
+    JambuKit.famicom.ui = UI.get;
+    JambuKit.famicom.ui.create = UI.create;
     Famicom.UI = UI;
-})(odd);
+})(JambuKit);
 

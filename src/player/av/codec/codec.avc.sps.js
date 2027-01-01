@@ -1,7 +1,7 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         Golomb = utils.Golomb,
-        AV = odd.AV,
+        AV = JambuKit.AV,
         Rational = AV.Rational,
         Codec = AV.Codec,
         AVC = Codec.AVC,
@@ -498,5 +498,5 @@
     }
 
     AVC.SPS = SPS;
-})(odd);
+})(JambuKit);
 

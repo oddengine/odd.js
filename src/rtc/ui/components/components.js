@@ -1,4 +1,4 @@
-(function (odd) {
-    odd.RTC.UI.components = {};
-})(odd);
+(function (JambuKit) {
+    JambuKit.RTC.UI.components = {};
+})(JambuKit);
 

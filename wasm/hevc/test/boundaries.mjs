@@ -8,7 +8,7 @@ const root=fileURLToPath(new URL('../../../',import.meta.url));
 const server=createServer(async(req,res)=>{
  try{
  let name=new URL(req.url,'http://localhost').pathname,slow=name.startsWith('/slow/');
- if(name==='/'){res.setHeader('content-type','text/html');res.end('<!doctype html><script src="/release/odd.common.min.js"></script><script src="/release/odd.player.min.js"></script>');return;}
+ if(name==='/'){res.setHeader('content-type','text/html');res.end('<!doctype html><script src="/release/jambukit.common.min.js"></script><script src="/release/jambukit.player.min.js"></script>');return;}
  if(slow)name='/release/wasm/hevc/'+name.slice(6);
  const path=resolve(root,'.'+name);if(!path.startsWith(root))throw Error('Bad path');
  let data=await readFile(path);
@@ -22,7 +22,7 @@ const report={parsing:null,cases:[]};
 try{
  const page=await browser.newPage();page.on('pageerror',e=>console.error('PAGE',e.message));await page.goto(`http://127.0.0.1:${server.address().port}`);
  report.parsing=await page.evaluate(async()=>{
-  const AV=odd.AV, F=AV.Format.FMP4, errors=[], quiet={log(){},debug(){},warn(){},error(){}};
+  const AV=JambuKit.AV, F=AV.Format.FMP4, errors=[], quiet={log(){},debug(){},warn(){},error(){}};
   const raw=new Uint8Array(await (await fetch('/wasm/hevc/test/fixtures/playback/av.mp4')).arrayBuffer());
   const counts=[];
   for(const quantum of [1,7,257,65536]){
@@ -70,10 +70,10 @@ try{
    const options={bufferLength:.5,maxBufferLength:4,maxPlaybackLength:2,mode:'vod',hevc:{url:'/release/wasm/hevc/',mode:'wasm',...settings}};
    if(settings.mode)options.mode=settings.mode;if(settings.maxBufferLength)options.maxBufferLength=settings.maxBufferLength;if(settings.maxPlaybackLength)options.maxPlaybackLength=settings.maxPlaybackLength;
    delete options.hevc.mode;const events=[],stats=[];let count=0;
-   const player=new odd.AV.HEVCPlayback(container,native,options,{log(){},debug(){},warn(){},error(){}});
+   const player=new JambuKit.AV.HEVCPlayback(container,native,options,{log(){},debug(){},warn(){},error(){}});
    player.addGlobalListener(e=>{if(e.type==='statschange')stats.push(e.data.stats);else events.push({type:e.type,data:e.data});});
    player.configure({config:decode(fixture.config)},false);player.activate(0,true);
-   for(const packet of fixture.packets){const data=decode(packet.data);player.append({track:{kind:'video'},data,dts:packet.dts/1000,pts:packet.pts/1000,duration:packet.duration/1000,...odd.AV.Codec.HEVC.inspect(data,4)});}
+   for(const packet of fixture.packets){const data=decode(packet.data);player.append({track:{kind:'video'},data,dts:packet.dts/1000,pts:packet.pts/1000,duration:packet.duration/1000,...JambuKit.AV.Codec.HEVC.inspect(data,4)});}
    player.end();await new Promise(r=>setTimeout(r,settings.name==='slow'?8500:3800));
    const result={name:settings.name,stats,events:events.filter(e=>e.type!=='timeupdate'),time:player.position().time,frame:!!player.frame()};player.destroy();result.cleaned=container.children.length===0;container.remove();return result;
   },config);

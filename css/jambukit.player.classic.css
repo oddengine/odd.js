@@ -1,5 +1,5 @@
-@import url("odd.common.classic.css");
-@import url("odd.media.css");
+@import url("jambukit.common.classic.css");
+@import url("jambukit.media.css");
 
 .pe-ui-classic[kind="player"] .pe-content,
 .pe-ui-classic[kind="player"][controls="always"] .pe-content {

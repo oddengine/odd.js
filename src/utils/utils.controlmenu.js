@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils, _id = 0, _owners = new WeakMap();
+(function (JambuKit) {
+    var utils = JambuKit.utils, _id = 0, _owners = new WeakMap();
 
     // A local choice panel shared by layout and source selectors. Its owner
     // keeps the selected value; this object only owns focus and visibility.
@@ -81,4 +81,4 @@
         };
     }
     utils.ControlMenu = ControlMenu;
-})(odd);
+})(JambuKit);

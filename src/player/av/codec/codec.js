@@ -1,6 +1,6 @@
-(function (odd) {
-    var utils = odd.utils,
-        AV = odd.AV,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        AV = JambuKit.AV,
 
         Codec = {},
         _codecs = [];
@@ -115,5 +115,5 @@
 
     AV.codec = Codec.get;
     AV.Codec = Codec;
-})(odd);
+})(JambuKit);
 

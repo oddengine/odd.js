@@ -1,5 +1,5 @@
-(function (odd) {
-    var AV = odd.AV, utils = odd.utils, Event = odd.events.Event, MediaEvent = odd.events.MediaEvent, Dispatcher = odd.events.EventDispatcher;
+(function (JambuKit) {
+    var AV = JambuKit.AV, utils = JambuKit.utils, Event = JambuKit.events.Event, MediaEvent = JambuKit.events.MediaEvent, Dispatcher = JambuKit.events.EventDispatcher;
     var defaults = {
         url: new URL('wasm/hevc/', document.currentScript?.src || document.baseURI).href,
         mode: 'auto',
@@ -267,7 +267,7 @@
 
         // Worker owns FFmpeg and its DPB; the main thread owns only display credits.
         function _openWorker() {
-            worker = new Worker(new URL('odd.hevc.worker.js', new URL(options.url, document.baseURI)), {
+            worker = new Worker(new URL('jambukit.hevc.worker.js', new URL(options.url, document.baseURI)), {
                 type: 'module'
             });
             worker.onmessage = _onWorker;
@@ -1001,4 +1001,4 @@
     HEVCPlayback.prototype.constructor = HEVCPlayback;
     HEVCPlayback.defaults = defaults;
     AV.HEVCPlayback = HEVCPlayback;
-})(odd);
+})(JambuKit);

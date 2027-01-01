@@ -1,5 +1,5 @@
 (async function () {
-    const checks = [], collector = new odd.utils.Quality();
+    const checks = [], collector = new JambuKit.utils.Quality();
     function assert(value, label) {
         if (!value) throw new Error(label);
         checks.push(label);

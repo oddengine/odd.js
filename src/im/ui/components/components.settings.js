@@ -1,8 +1,8 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         Event = events.Event,
-        components = odd.IM.UI.components,
+        components = JambuKit.IM.UI.components,
         Panel = components.Panel,
 
         CLASS_TITLE = 'im-settings-title',
@@ -48,7 +48,7 @@
             _profile.name = 'profile';
             _profile.onchange = _onChange;
             label.appendChild(_profile);
-            utils.forEach(odd.RTC ? odd.RTC.Constraints : { '180P_1': {} }, function (name) {
+            utils.forEach(JambuKit.RTC ? JambuKit.RTC.Constraints : { '180P_1': {} }, function (name) {
                 var option = utils.createElement('option');
                 option.value = name;
                 option.textContent = name;
@@ -113,5 +113,5 @@
     Settings.prototype.kind = 'Settings';
 
     components.Settings = Settings;
-})(odd);
+})(JambuKit);
 

@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         MouseEvent = events.MouseEvent,
-        components = odd.RTC.UI.components,
+        components = JambuKit.RTC.UI.components,
 
         CLASS_TOOLTIP = 'pe-tooltip',
         CLASS_TOGGLE = 'pe-toggle',
@@ -113,5 +113,5 @@
     Toggle.prototype.kind = 'Toggle';
 
     components.Toggle = Toggle;
-})(odd);
+})(JambuKit);
 

@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM,
+(function (JambuKit) {
+    var IM = JambuKit.IM,
         Protocol = IM.Protocol,
         Type = Protocol.Type,
         Opcode = Protocol.Opcode;
@@ -840,5 +840,5 @@
             return Promise.resolve().then(function () { visit(channelId, owner); delete visits[channelId]; });
         };
     };
-})(odd);
+})(JambuKit);
 

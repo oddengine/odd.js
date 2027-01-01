@@ -1,10 +1,10 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         TimerEvent = events.TimerEvent,
-        RTC = odd.RTC,
+        RTC = JambuKit.RTC,
         Mixer = RTC.Mixer,
         State = Mixer.State,
 
@@ -177,5 +177,5 @@
     VideoMixer.prototype.kind = 'video';
 
     Mixer.VideoMixer = VideoMixer;
-})(odd);
+})(JambuKit);
 

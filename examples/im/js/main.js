@@ -1,7 +1,7 @@
 (function () {
-    var Event = odd.events.Event,
-        IMEvent = odd.events.IMEvent,
-        Protocol = odd.IM.Protocol,
+    var Event = JambuKit.events.Event,
+        IMEvent = JambuKit.events.IMEvent,
+        Protocol = JambuKit.IM.Protocol,
         base = document.querySelector('meta[name="odd-api"]').content.replace(/\/$/, ''),
         account = new AccountClient(base),
         status = document.getElementById('status'),
@@ -306,7 +306,7 @@
         document.getElementById('signed-out').hidden = true;
         document.getElementById('identity').textContent = session.user.name + ' · ' + session.user.id;
 
-        var client = odd.im.ui.create({ level: 'warn', mode: 'console' });
+        var client = JambuKit.im.ui.create({ level: 'warn', mode: 'console' });
         ui = client;
         client.addEventListener(Event.CLOSE, function () {
             if (current !== generation || ui !== client) {
@@ -365,7 +365,7 @@
                 // Use a stable device ID per writer. A failed IndexedDB transaction
                 // must leave the message unacknowledged so it can be recovered.
                 storageFactory: function (identity) {
-                    return new odd.IM.IndexedDB(identity.appId, identity.userId, identity.deviceId);
+                    return new JambuKit.IM.IndexedDB(identity.appId, identity.userId, identity.deviceId);
                 },
                 calls: {
                     // The IM connection must also negotiate CALL support. An accepted

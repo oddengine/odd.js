@@ -1,6 +1,6 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         NetStatusEvent = events.NetStatusEvent,
@@ -262,7 +262,7 @@
                 deadline: Date.now() + _this.config.connectTimeout,
                 signal: attempt.controller ? attempt.controller.signal : undefined,
             });
-            attempt.quality = odd.quality ? odd.quality.session('im') : null;
+            attempt.quality = JambuKit.quality ? JambuKit.quality.session('im') : null;
             _attempt = attempt;
             _readyState = State.CONNECTING;
             attempt.deadline = setTimeout(function () {
@@ -1666,8 +1666,8 @@
         return IM.get(_id++, logger);
     };
 
-    odd.im = IM.get;
-    odd.im.create = IM.create;
-    odd.IM = IM;
-})(odd);
+    JambuKit.im = IM.get;
+    JambuKit.im.create = IM.create;
+    JambuKit.IM = IM;
+})(JambuKit);
 

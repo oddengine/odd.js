@@ -1,5 +1,5 @@
-(function (odd) {
-    var UI = odd.IM.UI, Protocol = odd.IM.Protocol, Type = Protocol.Type;
+(function (JambuKit) {
+    var UI = JambuKit.IM.UI, Protocol = JambuKit.IM.Protocol, Type = Protocol.Type;
 
     function object(fields) {
         var value = Object.create(null);
@@ -32,7 +32,7 @@
     }
     function received(data, user) {
         var mine = data.sender && data.sender.id === user, meta = data.meta || {}, id = data.clientMessageId;
-        return { id: mine && id ? hex(id) : meta.messageId ? hex(meta.messageId) : odd.utils.guid(),
+        return { id: mine && id ? hex(id) : meta.messageId ? hex(meta.messageId) : JambuKit.utils.guid(),
             from: data.sender ? data.sender.id : '', senderId: data.sender ? data.sender.id : '', text: typeof data.content === 'string' ? data.content : '[Binary]',
             attachment: attachment(data.ext && data.ext.attachment),
             align: mine ? 'right' : 'left', state: data.messaging ? 'saved' : 'sent',
@@ -105,4 +105,4 @@
     }
     UI.History = { object: object, hex: hex, received: received, message: message, outgoing: outgoing, fact: fact, event: event, compare: compare,
         pendingPage: pendingPage, attachment: attachment };
-})(odd);
+})(JambuKit);

@@ -1,6 +1,6 @@
-(function (odd) {
-    var utils = odd.utils,
-        RTC = odd.RTC;
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        RTC = JambuKit.RTC;
 
     // Shared configuration rules; successful negotiation remains NetStream's
     // responsibility. Capability enumeration never opens a peer connection.
@@ -99,4 +99,4 @@
             return result;
         },
     };
-})(odd);
+})(JambuKit);

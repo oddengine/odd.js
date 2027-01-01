@@ -1,10 +1,10 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         css = utils.css,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         UIEvent = events.UIEvent,
-        Player = odd.Player,
+        Player = JambuKit.Player,
         UI = Player.UI,
 
         CLASS_COMMENTS = 'pe-comments',
@@ -94,5 +94,5 @@
     Comments.prototype.CONF = _default;
 
     UI.register(Comments);
-})(odd);
+})(JambuKit);
 

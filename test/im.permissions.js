@@ -1,7 +1,7 @@
 // Exercise the real SDK, codec, request table and IndexedDB over a deterministic
 // WebSocket adapter. The node replaces each requested channel permission grant.
 (async function () {
-    const P = odd.IM.Protocol, T = P.Type, A = P.Action, O = P.Opcode;
+    const P = JambuKit.IM.Protocol, T = P.Type, A = P.Action, O = P.Opcode;
     const app = crypto.randomUUID(), device = crypto.randomUUID();
     const target = { type: 'conversation', id: 'c-' + 'a'.repeat(64) };
     const field = (key, type, value) => ({ key, type, value });
@@ -9,7 +9,7 @@
     const dest = [field('type', T.STRING, target.type), field('id', T.STRING, target.id)];
     const expires = u64(Date.now() + 60000), requests = [], checks = [];
     let socket, grant = 0, revision = 1, denied = 0, simultaneous = 0, peak = 0;
-    const im = odd.IM.create();
+    const im = JambuKit.IM.create();
     function assert(value, label) { if (!value) throw new Error(label); checks.push(label); }
     function notify(event, data, messaging = true) {
         socket.onmessage({ data: P.encode({ opcode: O.NOTIFY, sequenceNumber: 0, messaging,
@@ -18,7 +18,7 @@
     try {
         await im.setup({ appId: app, profile: 'channel', deviceId: device, url: 'ws://localhost/im',
             credentials: async () => ({ ticket: 'test' }),
-            storageFactory: identity => new odd.IM.IndexedDB(identity.appId, identity.userId, identity.deviceId),
+            storageFactory: identity => new JambuKit.IM.IndexedDB(identity.appId, identity.userId, identity.deviceId),
             socketFactory: () => {
                 socket = { readyState: 1, bufferedAmount: 0, protocol: 'odd.im.v3', close() { this.readyState = 3; },
                     send(bytes) {

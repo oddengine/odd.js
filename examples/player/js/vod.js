@@ -1,4 +1,4 @@
-// Load odd.common (or src/utils/utils.vod.js after odd.js) before using this
+// Load JambuKit.common (or src/utils/utils.vod.js after JambuKit.Web) before using this
 // module. The host supplies the asset returned by its backend, a short-lived
 // credential provider and a progress callback. Keep identity fields unchanged.
 function transferOptions(asset, getCredential, onprogress) {
@@ -11,7 +11,7 @@ function transferOptions(asset, getCredential, onprogress) {
 }
 
 export function uploader(asset, getCredential, onprogress) {
-    const upload = new odd.VOD.Upload(transferOptions(asset, getCredential, onprogress));
+    const upload = new JambuKit.VOD.Upload(transferOptions(asset, getCredential, onprogress));
     return {
         // Resume by passing the same File again. The SDK verifies the committed
         // parts against its contents. A matching file name alone is insufficient.
@@ -25,7 +25,7 @@ export function uploader(asset, getCredential, onprogress) {
 }
 
 export function downloader(asset, getCredential, onprogress) {
-    const download = new odd.VOD.Download({
+    const download = new JambuKit.VOD.Download({
         ...transferOptions(asset, getCredential, onprogress),
         recordingRoot: asset.recordingRoot,
     });

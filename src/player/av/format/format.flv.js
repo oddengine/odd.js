@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         Event = events.Event,
         MediaEvent = events.MediaEvent,
-        AV = odd.AV,
+        AV = JambuKit.AV,
         Packet = AV.Packet,
         Format = AV.Format,
         MediaStream = Format.MediaStream,
@@ -357,5 +357,5 @@
     FLV.Rates = Rates;
     FLV.Codecs = Codecs;
     Format.FLV = FLV;
-})(odd);
+})(JambuKit);
 

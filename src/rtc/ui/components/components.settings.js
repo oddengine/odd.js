@@ -1,7 +1,7 @@
-(function (odd) {
-    var utils = odd.utils,
-        Event = odd.events.Event,
-        RTC = odd.RTC,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        Event = JambuKit.events.Event,
+        RTC = JambuKit.RTC,
         Constraints = RTC.Constraints,
         components = RTC.UI.components,
         Panel = components.Panel,
@@ -274,5 +274,5 @@
     Settings.prototype.constructor = Settings;
     Settings.prototype.kind = 'Settings';
     components.Settings = Settings;
-})(odd);
+})(JambuKit);
 

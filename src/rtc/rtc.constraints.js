@@ -1,5 +1,5 @@
-(function (odd) {
-    var RTC = odd.RTC,
+(function (JambuKit) {
+    var RTC = JambuKit.RTC,
 
         Constraints = {
             '1080P_1': {
@@ -149,5 +149,5 @@
         };
 
     RTC.Constraints = Constraints;
-})(odd);
+})(JambuKit);
 

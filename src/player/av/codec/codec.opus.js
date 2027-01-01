@@ -1,9 +1,9 @@
-(function (odd) {
-    var events = odd.events,
+(function (JambuKit) {
+    var events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MediaEvent = events.MediaEvent,
-        Codec = odd.AV.Codec,
+        Codec = JambuKit.AV.Codec,
 
         DataTypes = {
             SPECIFIC_CONFIG: 0,
@@ -109,4 +109,4 @@
     Opus.prototype.kind = 'Opus';
     Opus.DataTypes = DataTypes;
     Codec.register(Opus);
-})(odd);
+})(JambuKit);

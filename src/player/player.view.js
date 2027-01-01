@@ -1,12 +1,12 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         IOEvent = events.IOEvent,
         MediaEvent = events.MediaEvent,
-        Player = odd.Player,
-        Module = odd.Module;
+        Player = JambuKit.Player,
+        Module = JambuKit.Module;
 
     function View(container, model, logger) {
         EventDispatcher.call(this, 'View', { logger: logger }, Event, IOEvent);
@@ -83,7 +83,7 @@
 
             var module;
             try {
-                module = odd.module(program);
+                module = JambuKit.module(program);
             } catch (err) {
                 _this.dispatchEvent(Event.ERROR, { name: err.name, message: 'Failed to inspect the selected source.' });
                 return;
@@ -256,5 +256,5 @@
     View.prototype.constructor = View;
 
     Player.View = View;
-})(odd);
+})(JambuKit);
 

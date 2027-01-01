@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils;
+(function (JambuKit) {
+    var utils = JambuKit.utils;
 
     function MPD(url) {
         var _this = this,
@@ -373,5 +373,5 @@
     }
 
     utils.MPD = MPD;
-})(odd);
+})(JambuKit);
 

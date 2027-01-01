@@ -1,6 +1,6 @@
-(function (odd) {
-    var utils = odd.utils, Event = odd.events.Event, IOEvent = odd.events.IOEvent,
-        EventDispatcher = odd.events.EventDispatcher, Module = odd.Module;
+(function (JambuKit) {
+    var utils = JambuKit.utils, Event = JambuKit.events.Event, IOEvent = JambuKit.events.IOEvent,
+        EventDispatcher = JambuKit.events.EventDispatcher, Module = JambuKit.Module;
 
     function DASH(config, logger) {
         EventDispatcher.call(this, 'DASH', { logger: logger }, Event, IOEvent);
@@ -194,5 +194,5 @@
             program.sources && program.sources.length && program.sources.every(function (source) { return source && typeof source.streamId === 'string'; }));
     };
     Module.register(DASH);
-})(odd);
+})(JambuKit);
 

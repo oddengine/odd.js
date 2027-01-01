@@ -1,10 +1,10 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         WriterState = utils.StreamWriter.WriterState,
         StreamSaver = utils.StreamSaver,
-        OS = odd.OS,
-        Browser = odd.Browser,
-        events = odd.events,
+        OS = JambuKit.OS,
+        Browser = JambuKit.Browser,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         IOEvent = events.IOEvent,
@@ -12,16 +12,16 @@
         MediaStreamTrackEvent = events.MediaStreamTrackEvent,
         SaverEvent = events.SaverEvent,
         TimerEvent = events.TimerEvent,
-        IO = odd.IO,
+        IO = JambuKit.IO,
         AMF = utils.AMF,
-        AV = odd.AV,
+        AV = JambuKit.AV,
         Packet = AV.Packet,
         Codec = AV.Codec,
         Format = AV.Format,
         MediaStreamTrack = Format.MediaStreamTrack,
         Formats = Format.FLV.Formats,
         Codecs = Format.FLV.Codecs,
-        Module = odd.Module;
+        Module = JambuKit.Module;
 
     function FLV(config, logger) {
         EventDispatcher.call(this, 'FLV', { logger: logger }, Event, IOEvent);
@@ -653,7 +653,7 @@
                 Loader = IO[option.name];
             }
             if (Loader == null || !Loader.prototype.isSupported(url, _this.config.mode)) {
-                Loader = odd.io(url, _this.config.mode);
+                Loader = JambuKit.io(url, _this.config.mode);
             }
             if (Loader == null) {
                 throw { name: 'NotSupportedError', message: 'No supported io found.' };
@@ -1339,5 +1339,5 @@
     };
 
     Module.register(FLV);
-})(odd);
+})(JambuKit);
 

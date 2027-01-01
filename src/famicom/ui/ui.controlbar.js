@@ -1,12 +1,12 @@
-(function (odd) {
-    var utils = odd.utils,
-        OS = odd.OS,
-        Browser = odd.Browser,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        OS = JambuKit.OS,
+        Browser = JambuKit.Browser,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         MouseEvent = events.MouseEvent,
         TouchEvent = events.TouchEvent,
-        Famicom = odd.Famicom,
+        Famicom = JambuKit.Famicom,
         UI = Famicom.UI,
         components = UI.components,
 
@@ -127,5 +127,5 @@
     Controlbar.prototype.CONF = _default;
 
     UI.register(Controlbar);
-})(odd);
+})(JambuKit);
 

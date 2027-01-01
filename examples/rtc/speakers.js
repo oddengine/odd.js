@@ -12,7 +12,7 @@
 //     presentation: 'presenter', expectedRevision: grant.revision,
 // });
 async function bindChannelSpeakers(im, channel, ui) {
-    var bindings = [], closed = false, events = odd.events;
+    var bindings = [], closed = false, events = JambuKit.events;
 
     // Pass observedAt and validFor through unchanged. A delayed repaint must
     // never extend an observation or make an unknown speaker look silent.
@@ -25,7 +25,7 @@ async function bindChannelSpeakers(im, channel, ui) {
     }
 
     function notify(e) {
-        if (e.data.event === odd.IM.Protocol.Event.IM_SPEAKERS_CHANGE && e.data.payload.channelId === channel) {
+        if (e.data.event === JambuKit.IM.Protocol.Event.IM_SPEAKERS_CHANGE && e.data.payload.channelId === channel) {
             render();
         }
     }

@@ -1,7 +1,7 @@
 player.innerHTML = '';
 
-var utils = odd.utils,
-    events = odd.events,
+var utils = JambuKit.utils,
+    events = JambuKit.events,
     Event = events.Event,
     IMEvent = events.IMEvent,
 
@@ -14,7 +14,7 @@ var utils = odd.utils,
     _renewal,
     index = 0;
 
-var im = odd.im.create();
+var im = JambuKit.im.create();
 im.addEventListener(Event.READY, onReady);
 im.addEventListener(Event.CLOSE, onClose);
 im.addEventListener(IMEvent.NOTIFY, function (e) {
@@ -22,7 +22,7 @@ im.addEventListener(IMEvent.NOTIFY, function (e) {
     im.logger.log('Channel event:', e.data);
 });
 
-var ui = odd.player.ui.create({ mode: 'file' });
+var ui = JambuKit.player.ui.create({ mode: 'file' });
 // ui.addGlobalListener(console.log);
 // ui.addEventListener('ready', onReady);
 ui.addEventListener('click', onClick);

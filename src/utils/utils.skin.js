@@ -1,6 +1,6 @@
-(function (odd) {
+(function (JambuKit) {
     var brands = ['paas', 'live', 'game', 'meeting', 'im', 'account'];
-    odd.utils.Skin = {
+    JambuKit.utils.Skin = {
         apply: function (element, value) {
             if (!element || !value || brands.indexOf(value.brand) < 0 || ['light', 'dark'].indexOf(value.theme) < 0) {
                 throw { name: 'DataError', message: '需要有效的产品皮肤与主题。' };
@@ -14,4 +14,4 @@
             return { brand: value.brand, theme: value.theme };
         },
     };
-})(odd);
+})(JambuKit);

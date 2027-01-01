@@ -1,4 +1,4 @@
-(function (odd) {
+(function (JambuKit) {
     var utils = {};
 
     utils.extendz = function () {
@@ -19,7 +19,7 @@
                 case 'null':
                 case 'number':
                 case 'string':
-                    if (odd.debug) {
+                    if (JambuKit.debug) {
                         utils.warn('Could not extend from type ' + utils.typeOf(arg) + '.');
                     }
                     break;
@@ -290,7 +290,7 @@
     };
 
     utils.debug = function () {
-        if (odd.debug) {
+        if (JambuKit.debug) {
             var args = Array.prototype.slice.call(arguments, 0);
             utils.log.apply(utils, args);
         }
@@ -323,6 +323,6 @@
         }
     };
 
-    odd.utils = utils;
-})(odd);
+    JambuKit.utils = utils;
+})(JambuKit);
 

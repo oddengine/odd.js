@@ -1,4 +1,4 @@
-(function (odd) {
+(function (JambuKit) {
     var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
         DIGEST = /^[0-9a-f]{64}$/,
         fields = ['appId', 'assetId', 'version', 'uploadId', 'group', 'diskId', 'size', 'partSize', 'uploadUntil'];
@@ -386,5 +386,5 @@
         }
     };
 
-    odd.VOD = { Upload: Upload, Download: Download, identity: identity };
-})(odd);
+    JambuKit.VOD = { Upload: Upload, Download: Download, identity: identity };
+})(JambuKit);

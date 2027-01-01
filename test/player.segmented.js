@@ -14,14 +14,14 @@
             '<SegmentURL media="gen/video/1.m4s"/><SegmentURL media="gen/video/2.m4s"/>' +
             '</SegmentList></Representation></AdaptationSet></Period></MPD>';
         var base = 'https://media.test/live/dash/stream/index.mpd?playback=opaque';
-        var mpd = odd.utils.MPD.parse(xml, base, function () { return true; });
+        var mpd = JambuKit.utils.MPD.parse(xml, base, function () { return true; });
         assert(mpd.tracks[0].segments[0].time === 2 && mpd.tracks[0].offset === -10, 'DASH media timestamps align to presentation time');
         assert(mpd.tracks[0].segments[1].time === 4 && mpd.tracks[0].segments[1].duration === 2, 'DASH repeated timeline expands without losing duration');
         assert(mpd.tracks[0].initialization.endsWith('/gen/video/init.mp4?playback=opaque'), 'DASH initialization inherits the local lease');
         assert(mpd.tracks[0].segments[0].url.endsWith('/gen/video/1.m4s?playback=opaque'), 'DASH segment inherits the local lease');
-        await rejects(function () { odd.utils.MPD.parse(xml.replace('r="1"', 'r="1000000"'), base); }, 'DataError', 'DASH expansion is bounded');
-        await rejects(function () { odd.utils.MPD.parse(xml.replace('<S t="1080000" d="180000" r="1"/>', '<S t="1080000" d="180000"/>'), base); }, 'DataError', 'DASH rejects mismatched timeline and object counts');
-        await rejects(function () { odd.utils.MPD.parse(xml, base, function () { return false; }); }, 'NotSupportedError', 'DASH rejects unsupported codecs');
+        await rejects(function () { JambuKit.utils.MPD.parse(xml.replace('r="1"', 'r="1000000"'), base); }, 'DataError', 'DASH expansion is bounded');
+        await rejects(function () { JambuKit.utils.MPD.parse(xml.replace('<S t="1080000" d="180000" r="1"/>', '<S t="1080000" d="180000"/>'), base); }, 'DataError', 'DASH rejects mismatched timeline and object counts');
+        await rejects(function () { JambuKit.utils.MPD.parse(xml, base, function () { return false; }); }, 'NotSupportedError', 'DASH rejects unsupported codecs');
 
         for (var protocol of ['HLS', 'HLS-2nd', 'DASH']) {
             var stream = crypto.randomUUID(), endpoint, credential, requests = [], provided = 0;
@@ -35,7 +35,7 @@
                 }
                 return new Response(new Uint8Array([1, 2, 3]));
             };
-            var session = new odd.utils.PlaybackSession({ timeout: 2000, credentials: async function (context) {
+            var session = new JambuKit.utils.PlaybackSession({ timeout: 2000, credentials: async function (context) {
                 provided++;
                 endpoint = 'https://media.test/live/' + stream + ({ HLS: '/v1/index.m3u8', 'HLS-2nd': '/v2/index.m3u8', DASH: '/index.mpd' })[context.protocol];
                 return { product: 'live', token: 'user-jwt', connectBefore: Math.floor(Date.now() / 1000) + 60,

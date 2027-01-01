@@ -1,4 +1,4 @@
-(function (odd) {
-    odd.IM.UI.components = {};
-})(odd);
+(function (JambuKit) {
+    JambuKit.IM.UI.components = {};
+})(JambuKit);
 

@@ -3,7 +3,7 @@
 export async function watchChannel(im, channelId, render, resume = false) {
     const target = { type: 'room', id: channelId };
     const topic = { topic: 'events', messaging: true };
-    const event = odd.events.IMEvent.MESSAGE;
+    const event = JambuKit.events.IMEvent.MESSAGE;
     function onFact({ data }) {
         if (data.messaging && data.target?.type === target.type && data.target.id === channelId) {
             // Only a live gift.confirmed can animate. Reading saved facts must
@@ -21,7 +21,7 @@ export async function watchChannel(im, channelId, render, resume = false) {
             visit,
             async saved(after = null) {
                 const records = await im.storage().channelEvents(visit.conversationId, visit.epoch, after, 64);
-                return records.map(record => odd.IM.Protocol.decode(record.packet).fields[1].value);
+                return records.map(record => JambuKit.IM.Protocol.decode(record.packet).fields[1].value);
             },
             close() {
                 im.removeEventListener(event, onFact);
@@ -38,7 +38,7 @@ export async function watchChannel(im, channelId, render, resume = false) {
 // its channel ID before sending. Keep the catalog revision as { high, low }.
 export function prepareGift(visit, item, receiverId) {
     return {
-        clientMessageId: odd.IM.Protocol.messageId(visit.partition, visit.partitions),
+        clientMessageId: JambuKit.IM.Protocol.messageId(visit.partition, visit.partitions),
         gift: { giftId: item.id, count: 1, receiverId, catalogRevision: item.revision },
     };
 }
@@ -47,7 +47,7 @@ export async function sendGift(im, channelId, { gift, clientMessageId }) {
     try {
         return await im.gift(channelId, gift, { clientMessageId });
     } catch (error) {
-        if (error.code !== odd.IM.Protocol.Status.UNKNOWN) {
+        if (error.code !== JambuKit.IM.Protocol.Status.UNKNOWN) {
             throw error;
         }
         // A committed debit can still have pending delivery. Keep the same

@@ -40,7 +40,7 @@ window.runIceRegression = async function () {
     window.RTCPeerConnection = Peer;
     window.XMLHttpRequest = Request;
     try {
-        api = odd.Famicom.create();
+        api = JambuKit.Famicom.create();
         await api.setup(document.getElementById('host'), { base: location.origin + '/famicom', trickle: true, credentials: async () => ({ token: 'fixture' }) });
         const playing = api.play('game');
         for (let i = 0; !first && i < 100; i++) await tick();

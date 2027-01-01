@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
 
         sheet;
 
@@ -66,5 +66,5 @@
     }
 
     utils.css = css;
-})(odd);
+})(JambuKit);
 

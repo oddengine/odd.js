@@ -1,6 +1,6 @@
-(function (odd) {
-    var utils = odd.utils,
-        OS = odd.OS,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        OS = JambuKit.OS,
 
         _default = {
             filename: 'sample.mp4',
@@ -54,5 +54,5 @@
     FileSaver.prototype.CONF = _default;
 
     utils.FileSaver = FileSaver;
-})(odd);
+})(JambuKit);
 

@@ -1,8 +1,8 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
-        components = odd.Player.UI.components,
+        components = JambuKit.Player.UI.components,
 
         CLASS_TOOLTIP = 'pe-tooltip',
         CLASS_LABEL = 'pe-label';
@@ -59,5 +59,5 @@
     Label.prototype.kind = 'Label';
 
     components.Label = Label;
-})(odd);
+})(JambuKit);
 

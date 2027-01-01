@@ -1,12 +1,12 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         css = utils.css,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         MouseEvent = events.MouseEvent,
         TimerEvent = events.TimerEvent,
-        Famicom = odd.Famicom,
+        Famicom = JambuKit.Famicom,
         UI = Famicom.UI,
         components = UI.components,
 
@@ -147,5 +147,5 @@
     Display.prototype.CONF = _default;
 
     UI.register(Display);
-})(odd);
+})(JambuKit);
 

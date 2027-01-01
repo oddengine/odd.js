@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         ID = /^[A-Za-z0-9_.-]{1,128}$/,
         UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
         ZERO = '00000000-0000-0000-0000-000000000000',
@@ -469,5 +469,5 @@
     }
 
     utils.Routing = Routing;
-})(odd);
+})(JambuKit);
 

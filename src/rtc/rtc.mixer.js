@@ -1,5 +1,5 @@
-(function (odd) {
-    var RTC = odd.RTC,
+(function (JambuKit) {
+    var RTC = JambuKit.RTC,
 
         Mixer = {},
         State = {
@@ -11,5 +11,5 @@
 
     Mixer.State = State;
     RTC.Mixer = Mixer;
-})(odd);
+})(JambuKit);
 

@@ -1,6 +1,6 @@
-(function (odd) {
-    var Player = odd.Player,
-        Event = odd.events.Event;
+(function (JambuKit) {
+    var Player = JambuKit.Player,
+        Event = JambuKit.events.Event;
 
     // Consumes the borrowed IM's validated current-state snapshot. It owns only
     // playback selection, never the IM, publisher, credentials or business PK.
@@ -24,14 +24,14 @@
         _this.lines = function () {
             return configured.filter(function (protocol, index) {
                 if (!formats[protocol] || configured.indexOf(protocol) !== index) { return false; }
-                return !!odd.Module.get({ type: formats[protocol], vod: false,
+                return !!JambuKit.Module.get({ type: formats[protocol], vod: false,
                     sources: [{ streamId: '00000000-0000-4000-8000-000000000001', protocol: protocol }] });
             });
         };
 
         function _protocol() {
             if (_line !== 'auto') { return _line; }
-            var lines = _this.lines(), mobile = odd.OS.isIOS || odd.OS.isMobile && odd.Browser.isSafari || odd.OS.isMac && navigator.maxTouchPoints > 1,
+            var lines = _this.lines(), mobile = JambuKit.OS.isIOS || JambuKit.OS.isMobile && JambuKit.Browser.isSafari || JambuKit.OS.isMac && navigator.maxTouchPoints > 1,
                 order = mobile ? ['HLS-2nd', 'HLS', 'HTTP-CMAF', 'HTTP-FLV', 'DASH'] : ['HTTP-FLV', 'HTTP-CMAF', 'HLS-2nd', 'HLS', 'DASH'];
             // MPEG-TS omits WHIP's Opus audio. It remains a manual option, but
             // must not silently become the automatic fallback for that source.
@@ -106,7 +106,7 @@
             snapshot.states.forEach(function (item) {
                 if (item.kind !== 'channel.program' || item.payload.appId !== config.appId ||
                     item.payload.channelAppId !== config.channelAppId || item.payload.businessId !== config.businessId) { return; }
-                if (!_latest || odd.IM.Protocol.compareEventState(item, _latest) > 0) { _latest = item; }
+                if (!_latest || JambuKit.IM.Protocol.compareEventState(item, _latest) > 0) { _latest = item; }
             });
             _choose();
         };
@@ -131,4 +131,4 @@
     }
 
     Player.Program = Program;
-})(odd);
+})(JambuKit);

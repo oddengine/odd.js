@@ -1,11 +1,11 @@
-(function (odd) {
-    var utils = odd.utils,
-        Browser = odd.Browser,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        Browser = JambuKit.Browser,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         IOEvent = events.IOEvent,
-        IO = odd.IO,
+        IO = JambuKit.IO,
         Mode = IO.Mode,
         Credentials = IO.Credentials,
         Cache = IO.Cache,
@@ -182,5 +182,5 @@
     };
 
     IO.register(MozStream);
-})(odd);
+})(JambuKit);
 

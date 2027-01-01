@@ -1,5 +1,5 @@
-(function (odd) {
-    var Famicom = odd.Famicom,
+(function (JambuKit) {
+    var Famicom = JambuKit.Famicom,
         Key = Famicom.Key;
 
     // One controller surface combines independent pointers, keyboard and a
@@ -350,4 +350,4 @@
             });
     };
     Famicom.Input = Input;
-})(odd);
+})(JambuKit);

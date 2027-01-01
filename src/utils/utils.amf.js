@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
 
         AMF = {
             DOUBLE: 0x00,
@@ -464,5 +464,5 @@
 
     AMF.Value = Value;
     utils.AMF = AMF;
-})(odd);
+})(JambuKit);
 

@@ -1,8 +1,8 @@
-(function (odd) {
-    var utils = odd.utils,
-        OS = odd.OS,
-        Kernel = odd.Kernel,
-        Browser = odd.Browser,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        OS = JambuKit.OS,
+        Kernel = JambuKit.Kernel,
+        Browser = JambuKit.Browser,
         FileSaver = utils.FileSaver,
 
         Level = {
@@ -62,10 +62,10 @@
             _prefix = '[' + utils.padStart(_this.id, 2, '0') + ']';
             _lines = [];
 
-            odd.debug = _this.config.level === Level.DEBUG;
+            JambuKit.debug = _this.config.level === Level.DEBUG;
             switch (_this.config.mode) {
                 case Mode.FILE:
-                    _saver = new FileSaver({ filename: 'odd.log', type: 'text/plain' });
+                    _saver = new FileSaver({ filename: 'jambukit.log', type: 'text/plain' });
                     break;
                 case Mode.FEEDBACK:
                     _xhr = new XMLHttpRequest();
@@ -75,7 +75,7 @@
                     break;
             }
 
-            _this.append(Level.LOG, ['Version: odd.js/' + odd().version]);
+            _this.append(Level.LOG, ['Version: jambukit.web/' + JambuKit().version]);
             _this.append(Level.LOG, ['OS:      ' + OS.name + '/' + OS.version + (OS.model ? '; ' + OS.model : '')]);
             _this.append(Level.LOG, ['Kernel:  ' + Kernel.name + '/' + Kernel.version]);
             _this.append(Level.LOG, ['Browser: ' + Browser.name + '/' + Browser.version]);
@@ -179,5 +179,5 @@
     Logger.Prefix = Prefix;
     Logger.Mode = Mode;
     utils.Logger = Logger;
-})(odd);
+})(JambuKit);
 

@@ -1,5 +1,5 @@
-(function (odd) {
-    var RTC = odd.RTC,
+(function (JambuKit) {
+    var RTC = JambuKit.RTC,
         UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
         ZERO = '00000000-0000-0000-0000-000000000000';
 
@@ -61,7 +61,7 @@
             throw { name: 'TypeError', message: 'Invalid publisher seat provider.' };
         }
         if (!window.crypto || !window.crypto.getRandomValues || !window.fetch || !window.AbortController ||
-            !window.ReadableStream || !window.TextDecoder || !odd.utils.MediaRequest) {
+            !window.ReadableStream || !window.TextDecoder || !JambuKit.utils.MediaRequest) {
             throw { name: 'NotSupportedError', message: 'RTC participation requires secure Fetch and cancellation.' };
         }
 
@@ -130,7 +130,7 @@
                 if ((response.status < 200 || response.status > 299) &&
                     !(method === 'DELETE' && (response.status === 404 || response.status === 410))) {
                     throw { name: 'NetworkError', message: 'RTC request failed: status=' + response.status + '.', status: response.status,
-                        credentialExpired: method === 'POST' && odd.utils.MediaRequest.expired(response) };
+                        credentialExpired: method === 'POST' && JambuKit.utils.MediaRequest.expired(response) };
                 }
                 var length = response.headers.get('Content-Length');
                 if (length !== null && (!/^\d+$/.test(length) || Number(length) > limit)) {
@@ -490,7 +490,7 @@
                         var controller = new AbortController();
                         member.requests.set(controller, 'RENEW');
                         try {
-                            await odd.utils.MediaRequest.credentials(function () { return _prepare(deadline, true); }, {
+                            await JambuKit.utils.MediaRequest.credentials(function () { return _prepare(deadline, true); }, {
                                 deadline: deadline, signal: controller.signal,
                             });
                         } finally {
@@ -564,7 +564,7 @@
                     var controller = new AbortController();
                     job.requests.set(controller, 'CREDENTIALS');
                     try {
-                        credentials = await odd.utils.MediaRequest.credentials(config.credentials, {
+                        credentials = await JambuKit.utils.MediaRequest.credentials(config.credentials, {
                             reason: attempt || job.forceRefresh ? 'credential_expired' : previous ? 'refresh' : 'join',
                             forceRefresh: attempt > 0 || job.forceRefresh, connectionId: entry.requestId, generation: generation,
                             operationId: entry.requestId, createdAt: entry.createdAt,
@@ -734,5 +734,5 @@
     }
 
     RTC.Participation = Participation;
-})(odd);
+})(JambuKit);
 

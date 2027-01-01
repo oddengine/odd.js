@@ -1,7 +1,7 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         Logger = utils.Logger,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         NetStatusEvent = events.NetStatusEvent,
@@ -449,8 +449,8 @@
         return RTC.get(_id++, logger);
     };
 
-    odd.rtc = RTC.get;
-    odd.rtc.create = RTC.create;
-    odd.RTC = RTC;
-})(odd);
+    JambuKit.rtc = RTC.get;
+    JambuKit.rtc.create = RTC.create;
+    JambuKit.RTC = RTC;
+})(JambuKit);
 

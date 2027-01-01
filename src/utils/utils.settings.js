@@ -1,7 +1,7 @@
-(function (odd) {
-    var utils = odd.utils,
-        Event = odd.events.Event,
-        EventDispatcher = odd.events.EventDispatcher;
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        Event = JambuKit.events.Event,
+        EventDispatcher = JambuKit.events.EventDispatcher;
 
     // Defaults belong to this module. Storage and low-frequency invalidation
     // are injected; saving never reconfigures an active media connection.
@@ -12,12 +12,12 @@
             profile: config.module === 'rtc' ? '720P_2' : '180P_1',
             camera: '', microphone: '', layout: 'right',
         };
-        var encodings = odd.RTC && odd.RTC.Encodings;
+        var encodings = JambuKit.RTC && JambuKit.RTC.Encodings;
         if (config.module === 'rtc') { defaults.joinAudio = false; defaults.joinVideo = false; }
-        if (odd.RTC && odd.RTC.Beauty) { defaults.beauty = { enabled: false, whitening: 0.2, smoothing: 0.3 }; }
+        if (JambuKit.RTC && JambuKit.RTC.Beauty) { defaults.beauty = { enabled: false, whitening: 0.2, smoothing: 0.3 }; }
         if (encodings) {
             defaults.video = { svc: false, encodings: [] };
-            var rtcDefaults = config.module === 'rtc' && odd.RTC.UI ? odd.RTC.UI.prototype.CONF : odd.RTC.prototype.CONF;
+            var rtcDefaults = config.module === 'rtc' && JambuKit.RTC.UI ? JambuKit.RTC.UI.prototype.CONF : JambuKit.RTC.prototype.CONF;
             defaults.codecpreferences = rtcDefaults.codecpreferences.slice(0);
         }
         Object.keys(defaults).forEach(function (name) {
@@ -32,13 +32,13 @@
             previewOutput = null, beauty = null, beautyGeneration = 0;
 
         _this.describe = function () {
-            var profiles = odd.RTC && odd.RTC.Constraints || {};
+            var profiles = JambuKit.RTC && JambuKit.RTC.Constraints || {};
             return { module: config.module || 'im', profiles: Object.keys(profiles),
                 layouts: ['right', 'top', 'bottom', 'left', 'grid'],
                 preview: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
                 devices: !!(navigator.mediaDevices && navigator.mediaDevices.enumerateDevices),
                 autoJoin: config.module === 'rtc',
-                beauty: !!(odd.RTC && odd.RTC.Beauty),
+                beauty: !!(JambuKit.RTC && JambuKit.RTC.Beauty),
                 encodings: encodings ? encodings.describe() : null,
                 persistence: config.storage ? 'host' : 'instance', scope: 'next-session' };
         };
@@ -69,7 +69,7 @@
                 catch (error) { errors.video = error.message; }
             }
             if (description.beauty) {
-                try { odd.RTC.Beauty.parameters(result.beauty); }
+                try { JambuKit.RTC.Beauty.parameters(result.beauty); }
                 catch (error) { errors.beauty = error.message; }
             }
             return { value: result, errors: errors };
@@ -175,7 +175,7 @@
             if (Object.keys(checked.errors).length || !_this.describe().preview) {
                 throw { name: 'NotSupportedError', message: 'Device preview is unavailable. Check browser permissions.' };
             }
-            var value = checked.value, profile = odd.RTC.Constraints[value.profile];
+            var value = checked.value, profile = JambuKit.RTC.Constraints[value.profile];
             var video = value.camera === false ? false : utils.extendz({}, profile.video || {});
             var audio = value.microphone === false ? false : utils.extendz({}, profile.audio || {});
             if (!video && !audio) { throw { name: 'NotSupportedError', message: 'Select a camera or microphone to preview.' }; }
@@ -194,10 +194,10 @@
         _this.previewBeauty = async function (value) {
             if (!preview || !previewOutput || !defaults.beauty) { return; }
             var current = ++beautyGeneration, source = preview, output = previewOutput, camera = source.getVideoTracks()[0];
-            var parameters = odd.RTC.Beauty.parameters(value);
+            var parameters = JambuKit.RTC.Beauty.parameters(value);
             if (!camera) { return; }
             if (value.enabled) {
-                beauty ||= new odd.RTC.Beauty(new utils.Logger('SettingsPreview', { level: 'warn' }));
+                beauty ||= new JambuKit.RTC.Beauty(new utils.Logger('SettingsPreview', { level: 'warn' }));
                 await beauty.enable(source, parameters);
                 if (closed || current !== beautyGeneration || source !== preview) { return; }
                 output.getVideoTracks().forEach(function (track) { output.removeTrack(track); });
@@ -228,4 +228,4 @@
     Settings.prototype = Object.create(EventDispatcher.prototype);
     Settings.prototype.constructor = Settings;
     utils.Settings = Settings;
-})(odd);
+})(JambuKit);

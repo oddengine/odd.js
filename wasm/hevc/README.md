@@ -1,8 +1,17 @@
 # FFmpeg 7.0.1 HEVC 解码器
 
-Player 的 FLV/FMP4 已接入原生优先、WASM 回退、原生音频主时钟和有界 YUV 渲染，接入配置、预算与限制见 [播放说明](https://github.com/oddengine/odd.skills/blob/main/product-knowledge/references/odd.js/player-hevc.md)。本目录同时保持独立 C/WASM 构建和验证能力。
+Player 的 FLV/FMP4 已接入原生优先、WASM 回退、原生音频主时钟和有界 YUV 渲染，接入配置、预算与限制见 [播放说明](https://github.com/oddengine/jambu.skills/blob/main/knowledge/references/jambukit.web/player-hevc.md)。本目录同时保持独立 C/WASM 构建和验证能力。
 
 `decoder.c`/`decoder.h` 封装 FFmpeg send/receive API，只启用 HEVC 解码；不包含 FFmpeg 命令行、网络、文件系统、解封装、转码、音频解码或渲染。`dist` 同时提供 scalar 和 SIMD 两份 ES module/WASM；每个实例单线程、独立内存，无 SharedArrayBuffer 要求。Main/Main10 的像素格式、PTS、时长和色彩元数据由解码器输出。
+
+## 运行文件
+
+| 版本 | ES 模块 | 解码器 |
+|---|---|---|
+| 通用 | `jambukit.hevc.scalar.mjs` | `jambukit.hevc.scalar.wasm` |
+| SIMD | `jambukit.hevc.simd.mjs` | `jambukit.hevc.simd.wasm` |
+
+完整 SDK 构建会把上述文件和 `jambukit.hevc.worker.js` 放到 `release/wasm/hevc/`。部署时保持五个文件同目录。每个模块按相对路径加载对应的 WASM 文件。
 
 ## 重建
 
@@ -70,4 +79,4 @@ FFMPEG=/path/to/ffmpeg bash wasm/hevc/test/make-playback-fixtures.sh
 
 FFmpeg原始n7.0.1源归档随`vendor`提供，SHA-256为`8dab1da0c7ebccb2dce99265901f22ac40f8e0fbbe4a89a368d7645f2e79caa0`，来源：https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n7.0.1.tar.gz 。可直接取源码修改/重编/替换WASM，不依赖平台私有工具。
 
-此C适配层和FFmpeg构建产物按LGPL-2.1-or-later提供，见`licenses`及原始源码中各文件许可；不是将FFmpeg改为odd.js根目录的BSD许可。构建未启用GPL/nonfree组件。Emscripten生成胶水/运行时、musl和compiler-rt按各自原有许可，相关声明一并保存在`licenses`。重新分发时一并提供本目录源码、构建方法与适用许可，保留可重建/替换能力。
+此C适配层和FFmpeg构建产物按LGPL-2.1-or-later提供，见`licenses`及原始源码中各文件许可；不是将FFmpeg改为JambuKit.Web根目录的BSD许可。构建未启用GPL/nonfree组件。Emscripten生成胶水/运行时、musl和compiler-rt按各自原有许可，相关声明一并保存在`licenses`。重新分发时一并提供本目录源码、构建方法与适用许可，保留可重建/替换能力。

@@ -1,5 +1,5 @@
-(function (odd) {
-    var RTC = odd.RTC, suspended = new Set();
+(function (JambuKit) {
+    var RTC = JambuKit.RTC, suspended = new Set();
     function gesture() { suspended.forEach(function (resume) { resume(true); }); }
     function watchGesture(resume, needed) {
         if (needed) { suspended.add(resume); } else { suspended.delete(resume); }
@@ -195,5 +195,5 @@
     }
 
     RTC.AudioMeter = AudioMeter;
-})(odd);
+})(JambuKit);
 

@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
 
         crypt = {};
 
@@ -164,5 +164,5 @@
     };
 
     utils.crypt = crypt;
-})(odd);
+})(JambuKit);
 

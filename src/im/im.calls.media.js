@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM, Event = odd.events.Event, NetStatusEvent = odd.events.NetStatusEvent;
+(function (JambuKit) {
+    var IM = JambuKit.IM, Event = JambuKit.events.Event, NetStatusEvent = JambuKit.events.NetStatusEvent;
 
     // Each selected call owns its RTC instance. No operation can close an
     // application's existing live, conference or game RTC instance.
@@ -21,7 +21,7 @@
             if (typeof routing.resolve !== 'function' || typeof routing.connection !== 'function' || typeof routing.media !== 'function') {
                 throw new TypeError('Private CALL media requires the shared regional Routing instance.');
             }
-            return odd.utils.extendz({}, config, { credentials: null, participation: Object.assign({}, options, {
+            return JambuKit.utils.extendz({}, config, { credentials: null, participation: Object.assign({}, options, {
                 credentials: async function (context) {
                     if (visit.closed || operation && operation !== context.operationId) { throw new Error('CALL participation attempt changed.'); }
                     operation = context.operationId;
@@ -68,18 +68,18 @@
                 visit = null;
             }
             if (!visit) {
-                if (!odd.RTC || (product ? !config.participation || typeof config.participation.credentials !== 'function' ||
+                if (!JambuKit.RTC || (product ? !config.participation || typeof config.participation.credentials !== 'function' ||
                     !config.participation.routing : typeof config.credentials !== 'function' || config.participation)) {
                     failed(call.callId, new Error('Configure RTC media credentials before accepting calls.'));
                     return;
                 }
-                visit = { rtc: odd.RTC.create(logger), generation: member.generation, closed: false, playing: Object.create(null), ready: false };
+                visit = { rtc: JambuKit.RTC.create(logger), generation: member.generation, closed: false, playing: Object.create(null), ready: false };
                 _visits[call.callId] = visit;
-                var settings = odd.utils.extendz({}, config, { credentials: function (context) {
+                var settings = JambuKit.utils.extendz({}, config, { credentials: function (context) {
                     if (visit.closed) {
                         return Promise.reject(new Error('Call media was closed.'));
                     }
-                    var request = odd.utils.extendz({}, context, {
+                    var request = JambuKit.utils.extendz({}, context, {
                         streamId: context.direction === 'publish' ? member.resourceId : context.streamId,
                         callId: call.callId, channelId: call.channelId, grantId: member.grantId,
                     });
@@ -115,16 +115,16 @@
                     if (visit.closed) {
                         return;
                     }
-                    var constraints = odd.utils.extendz({}, odd.RTC.Constraints[settings.profile]);
+                    var constraints = JambuKit.utils.extendz({}, JambuKit.RTC.Constraints[settings.profile]);
                     if (call.mode === 'audio' || settings.camera === false) {
                         constraints.video = false;
                     } else if (typeof settings.camera === 'string' && settings.camera) {
-                        constraints.video = odd.utils.extendz({}, constraints.video, { deviceId: { exact: settings.camera } });
+                        constraints.video = JambuKit.utils.extendz({}, constraints.video, { deviceId: { exact: settings.camera } });
                     }
                     if (settings.microphone === false) {
                         constraints.audio = false;
                     } else if (typeof settings.microphone === 'string' && settings.microphone) {
-                        constraints.audio = odd.utils.extendz({}, constraints.audio, { deviceId: { exact: settings.microphone } });
+                        constraints.audio = JambuKit.utils.extendz({}, constraints.audio, { deviceId: { exact: settings.microphone } });
                     }
                     return visit.rtc.publish(constraints, false, false);
                 }).then(function (stream) {
@@ -183,5 +183,5 @@
     }
 
     IM.CallMedia = CallMedia;
-})(odd);
+})(JambuKit);
 

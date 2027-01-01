@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM;
+(function (JambuKit) {
+    var IM = JambuKit.IM;
 
     function Responder(result, status) {
         var _this = this;
@@ -13,5 +13,5 @@
     }
 
     IM.Responder = Responder;
-})(odd);
+})(JambuKit);
 

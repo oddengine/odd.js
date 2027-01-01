@@ -113,4 +113,4 @@
         };
         this.close = function () { closed = true; clearTimeout(timer); };
     };
-})(odd.utils);
+})(JambuKit.utils);

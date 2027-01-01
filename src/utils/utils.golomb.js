@@ -1,5 +1,5 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         BitStream = utils.BitStream;
 
     function ebsp2rbsp(arr) {
@@ -56,5 +56,5 @@
 
     utils.ebsp2rbsp = ebsp2rbsp;
     utils.Golomb = Golomb;
-})(odd);
+})(JambuKit);
 

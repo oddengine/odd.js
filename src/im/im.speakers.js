@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM, Protocol = IM.Protocol, Type = Protocol.Type;
+(function (JambuKit) {
+    var IM = JambuKit.IM, Protocol = IM.Protocol, Type = Protocol.Type;
 
     function _object(fields) {
         var result = Object.create(null);
@@ -234,5 +234,5 @@
     }
 
     IM.Speakers = Speakers;
-})(odd);
+})(JambuKit);
 

@@ -1,9 +1,9 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
-        RTC = odd.RTC,
+        RTC = JambuKit.RTC,
         Mixer = RTC.Mixer,
         State = Mixer.State,
 
@@ -51,5 +51,5 @@
     AudioMixer.prototype.kind = 'audio';
 
     Mixer.AudioMixer = AudioMixer;
-})(odd);
+})(JambuKit);
 

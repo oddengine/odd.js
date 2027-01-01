@@ -1,5 +1,5 @@
-(function(odd) {
-    var AV = odd.AV, FMP4 = AV.Format.FMP4, HEVC = AV.Codec.HEVC;
+(function(JambuKit) {
+    var AV = JambuKit.AV, FMP4 = AV.Format.FMP4, HEVC = AV.Codec.HEVC;
     function fail(message) {
         throw {
             name: 'DataError',
@@ -438,4 +438,4 @@
         };
     }
     FMP4.Samples = Samples;
-})(odd);
+})(JambuKit);

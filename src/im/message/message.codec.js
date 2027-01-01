@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM,
+(function (JambuKit) {
+    var IM = JambuKit.IM,
         Protocol = IM.Protocol,
         Type = Protocol.Type,
         Opcode = Protocol.Opcode,
@@ -422,5 +422,5 @@
     Protocol.readUint64 = _readUint64;
     Protocol.text = _text;
     Protocol.readText = _readText;
-})(odd);
+})(JambuKit);
 

@@ -1,5 +1,5 @@
-(function (odd) {
-    var MPD = odd.utils.MPD;
+(function (JambuKit) {
+    var MPD = JambuKit.utils.MPD;
 
     // A bounded playback snapshot, separate from the legacy incremental MPD
     // cursor. SegmentList and SegmentTemplate inherit at each DASH level. The
@@ -128,5 +128,5 @@
                 url: state.type === 'template' ? expand(values.media, point, index) : resolve(urls[index].getAttribute('media'), state.base) };
         }) };
     }
-})(odd);
+})(JambuKit);
 

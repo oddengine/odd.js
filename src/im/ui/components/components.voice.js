@@ -1,5 +1,5 @@
-(function (odd) {
-    var components = odd.IM.UI.components, utils = odd.utils, _active = null;
+(function (JambuKit) {
+    var components = JambuKit.IM.UI.components, utils = JambuKit.utils, _active = null;
 
     function VoiceMessage() {
         var _this = this, _data = {}, _closed = false, _controller, _url,
@@ -38,8 +38,8 @@
                     _button.disabled = true; _button.textContent = '正在加载语音…';
                     var blob = await _data.loadVoice(controller.signal);
                     if (_closed || controller.signal.aborted) { return; }
-                    if (!(blob instanceof Blob) || blob.size > odd.IM.Voice.maxBytes) { throw new Error('语音文件无效。'); }
-                    var info = odd.IM.Voice.inspect(await blob.arrayBuffer());
+                    if (!(blob instanceof Blob) || blob.size > JambuKit.IM.Voice.maxBytes) { throw new Error('语音文件无效。'); }
+                    var info = JambuKit.IM.Voice.inspect(await blob.arrayBuffer());
                     if (_closed || controller.signal.aborted) { return; }
                     if (info.durationMs !== _data.durationMs) { throw new Error('语音时长与消息不一致。'); }
                     _url = URL.createObjectURL(blob); _audio.src = _url;
@@ -67,5 +67,5 @@
         _this.destroy = function () { _closed = true; stop(); _button.onclick = null; _audio.onplay = _audio.onpause = _audio.onended = _audio.onerror = _audio.ontimeupdate = null; };
     }
     components.VoiceMessage = VoiceMessage;
-})(odd);
+})(JambuKit);
 

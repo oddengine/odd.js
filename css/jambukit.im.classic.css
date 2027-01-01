@@ -1,9 +1,9 @@
-@import url("odd.common.classic.css");
-@import url("odd.im.material.css");
-@import url("odd.safe-area.css");
-@import url("odd.im.layout.css");
-@import url("odd.im.mobile.css");
-@import url("odd.im.reading.css");
+@import url("jambukit.common.classic.css");
+@import url("jambukit.im.material.css");
+@import url("jambukit.safe-area.css");
+@import url("jambukit.im.layout.css");
+@import url("jambukit.im.mobile.css");
+@import url("jambukit.im.reading.css");
 
 .im-wrapper.im-ui-classic {
     width: 100%;

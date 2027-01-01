@@ -1,10 +1,10 @@
-(function (odd) {
-    var utils = odd.utils,
-        OS = odd.OS,
-        Browser = odd.Browser,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        OS = JambuKit.OS,
+        Browser = JambuKit.Browser,
         WriterState = utils.StreamWriter.WriterState,
         css = utils.css,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         IOEvent = events.IOEvent,
@@ -14,7 +14,7 @@
         UIEvent = events.UIEvent,
         MouseEvent = events.MouseEvent,
         TimerEvent = events.TimerEvent,
-        Player = odd.Player,
+        Player = JambuKit.Player,
 
         CLASS_WRAPPER = 'pe-wrapper',
         CLASS_CONTENT = 'pe-content',
@@ -1175,8 +1175,8 @@
         return UI.get(_id++, logger);
     };
 
-    odd.player.ui = UI.get;
-    odd.player.ui.create = UI.create;
+    JambuKit.player.ui = UI.get;
+    JambuKit.player.ui.create = UI.create;
     Player.UI = UI;
-})(odd);
+})(JambuKit);
 

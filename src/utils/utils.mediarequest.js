@@ -1,4 +1,4 @@
-(function (odd) {
+(function (JambuKit) {
     var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
         ZERO = '00000000-0000-0000-0000-000000000000';
 
@@ -148,6 +148,6 @@
             response.headers.get('WWW-Authenticate') === 'Bearer error="invalid_token"';
     };
 
-    odd.utils.MediaRequest = MediaRequest;
-})(odd);
+    JambuKit.utils.MediaRequest = MediaRequest;
+})(JambuKit);
 

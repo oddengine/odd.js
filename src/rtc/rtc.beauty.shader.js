@@ -1,5 +1,5 @@
-(function (odd) {
-    var RTC = odd.RTC,
+(function (JambuKit) {
+    var RTC = JambuKit.RTC,
         Beauty = RTC.Beauty,
 
         VERTEX_SHADER_SOURCE = `
@@ -224,5 +224,5 @@ void main() {
 
     Beauty.VERTEX_SHADER_SOURCE = VERTEX_SHADER_SOURCE;
     Beauty.FRAGMENT_SHADER_SOURCE = FRAGMENT_SHADER_SOURCE;
-})(odd);
+})(JambuKit);
 

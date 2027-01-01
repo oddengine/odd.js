@@ -9,7 +9,7 @@ const root=fileURLToPath(new URL('../../../',import.meta.url));
 const server=createServer(async(req,res)=>{
  try{
  const name=new URL(req.url,'http://localhost').pathname;
- if(name==='/'){res.setHeader('content-type','text/html');res.end('<!doctype html><body><div id="player" style="width:480px;height:270px"></div><script src="/release/odd.common.min.js"></script><script src="/release/odd.player.min.js"></script>');return;}
+ if(name==='/'){res.setHeader('content-type','text/html');res.end('<!doctype html><body><div id="player" style="width:480px;height:270px"></div><script src="/release/jambukit.common.min.js"></script><script src="/release/jambukit.player.min.js"></script>');return;}
  const path=resolve(root,'.'+name);if(!path.startsWith(root))throw Error('Bad path');
  const data=await readFile(path);res.setHeader('content-type',({'.js':'text/javascript','.mjs':'text/javascript','.wasm':'application/wasm'})[extname(path)]||'application/octet-stream');res.end(data);
  }catch{res.statusCode=404;res.end();}
@@ -24,7 +24,7 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}`);
   const result=await page.evaluate(async({type,name,mode,nativeFailure})=>{
    if(nativeFailure){const supported=MediaSource.isTypeSupported.bind(MediaSource);MediaSource.isTypeSupported=mime=>/hvc1|hev1/.test(mime)||supported(mime);}
-   const api=odd.player(), events=[],stats=[];let seenFrame=null;window.api=api;
+   const api=JambuKit.player(), events=[],stats=[];let seenFrame=null;window.api=api;
    api.addGlobalListener(e=>{if(['error','ended','playing','waiting','seeked','timeupdate'].includes(e.type)){events.push({type:e.type,data:e.data});}if(e.type==='statschange'){stats.push(e.data.stats);const f=api.frame?.();if(f)seenFrame={width:f.width,height:f.height};}});
    await api.setup(document.querySelector('#player'),{autoplay:true,muted:true,retry:{count:0},hevc:{mode},playlist:[{type,vod:true,sources:[{url:location.origin+'/wasm/hevc/test/fixtures/playback/'+name}]}]});
    await new Promise(r=>setTimeout(r,1700));

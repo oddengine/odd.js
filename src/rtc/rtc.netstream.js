@@ -1,15 +1,15 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         WriterState = utils.StreamWriter.WriterState,
         StreamSaver = utils.StreamSaver,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         NetStatusEvent = events.NetStatusEvent,
         SaverEvent = events.SaverEvent,
         Level = events.Level,
         Code = events.Code,
-        RTC = odd.RTC,
+        RTC = JambuKit.RTC,
         State = RTC.State,
         Constraints = RTC.Constraints,
         Mixer = RTC.Mixer,
@@ -780,7 +780,7 @@
                 return Promise.reject(_captureFailure || { name: 'AbortError', message: 'RTC stream has been closed.' });
             }
 
-            _quality = odd.quality ? odd.quality.session('rtc') : null;
+            _quality = JambuKit.quality ? JambuKit.quality.session('rtc') : null;
             _readyState = State.CONNECTING;
 
             try {
@@ -1538,7 +1538,7 @@
                 return Promise.reject({ name: 'AbortError', message: 'RTC stream has been closed.' });
             }
 
-            _quality = odd.quality ? odd.quality.session('rtc') : null;
+            _quality = JambuKit.quality ? JambuKit.quality.session('rtc') : null;
             _readyState = State.CONNECTING;
 
             _name = name;
@@ -1978,5 +1978,5 @@
     NetStream.prototype.CONF = _default;
 
     RTC.NetStream = NetStream;
-})(odd);
+})(JambuKit);
 

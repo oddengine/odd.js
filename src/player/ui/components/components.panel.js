@@ -1,10 +1,10 @@
-(function (odd) {
-    var utils = odd.utils,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
         css = utils.css,
-        events = odd.events,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
-        components = odd.Player.UI.components,
+        components = JambuKit.Player.UI.components,
 
         CLASS_PANEL = 'pe-panel';
 
@@ -83,5 +83,5 @@
     Panel.prototype.kind = 'Panel';
 
     components.Panel = Panel;
-})(odd);
+})(JambuKit);
 

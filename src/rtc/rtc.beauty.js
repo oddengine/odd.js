@@ -1,10 +1,10 @@
-(function (odd) {
-    var utils = odd.utils,
-        events = odd.events,
+(function (JambuKit) {
+    var utils = JambuKit.utils,
+        events = JambuKit.events,
         EventDispatcher = events.EventDispatcher,
         Event = events.Event,
         TimerEvent = events.TimerEvent,
-        RTC = odd.RTC,
+        RTC = JambuKit.RTC,
 
         _default = {
             brightness: 0.5, // 0.0 ~ 1.0
@@ -301,5 +301,5 @@
     };
 
     RTC.Beauty = Beauty;
-})(odd);
+})(JambuKit);
 

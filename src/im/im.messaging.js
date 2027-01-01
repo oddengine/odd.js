@@ -1,5 +1,5 @@
-(function (odd) {
-    var IM = odd.IM, Protocol = IM.Protocol, Type = Protocol.Type, Opcode = Protocol.Opcode;
+(function (JambuKit) {
+    var IM = JambuKit.IM, Protocol = IM.Protocol, Type = Protocol.Type, Opcode = Protocol.Opcode;
 
     function _error(name, message) {
         var error = new Error(message);
@@ -481,5 +481,5 @@
     }
 
     IM.Messaging = Messaging;
-})(odd);
+})(JambuKit);
 

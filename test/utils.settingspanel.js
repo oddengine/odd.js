@@ -14,8 +14,8 @@
         return new Promise(function (resolve, reject) { requests.push({ resolve: resolve, reject: reject }); });
     };
     try {
-        settings = new odd.utils.Settings({ module: 'rtc' });
-        panel = new odd.utils.SettingsPanel(settings);
+        settings = new JambuKit.utils.Settings({ module: 'rtc' });
+        panel = new JambuKit.utils.SettingsPanel(settings);
         var root = panel.element(); document.querySelector('#host').appendChild(root);
         var stage = root.querySelector('.odd-settings-preview-stage'), video = root.querySelector('video'),
             start = root.querySelector('[aria-label="Preview devices"]'), stop = root.querySelector('[aria-label="Stop preview"]'),
