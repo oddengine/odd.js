@@ -1,0 +1,445 @@
+.gitignore
+  s_5ef31ddd4bdbdb::t_ff6874a97c4ddc 1
+NOTICE
+  s_5ef31ddd4bdbdb::t_a5f6de42a74eff 1,6,8-12,18-20
+README.md
+  s_5ef31ddd4bdbdb::t_1217ffa7a3e7ea 1-3,13,17,31-32,66-67,74,76,108,117,137-139,141,147
+compile.bat
+  s_5ef31ddd4bdbdb::t_999dd8da90be5d 3,5,7,10,13,56,64,87,95,124,132,153,161,181,189,199,207,227,235,271,279,307,315,322-330,333,341,348-367
+compile.sh
+  s_5ef31ddd4bdbdb::t_e4c5b5d1732a11 6-7,9,12,54,59,79,84,110,115,132,137,153,158,165,170,186,191,222,227,251,256,260-270,275,278-297
+css/jambukit.common.classic.css
+  s_5ef31ddd4bdbdb::t_b231747c7a8d72 1
+css/jambukit.famicom.classic.css
+  s_5ef31ddd4bdbdb::t_943e52cbd043de 1
+css/jambukit.im.classic.css
+  s_5ef31ddd4bdbdb::t_45b4998efdeb83 1-6
+css/jambukit.player.classic.css
+  s_5ef31ddd4bdbdb::t_5dd3d90b59b91f 1-2
+css/jambukit.products.css
+  s_5ef31ddd4bdbdb::t_ae09900d86bd56 1-7
+css/jambukit.rtc.classic.css
+  s_5ef31ddd4bdbdb::t_4324cd46ddee90 1-3
+examples/famicom/index.html
+  s_5ef31ddd4bdbdb::t_2b2cf858bb5029 5,17,19-20,62,66
+examples/famicom/js/main.js
+  s_5ef31ddd4bdbdb::t_17fe1eebd76453 1,3,5,7
+examples/im/index.html
+  s_5ef31ddd4bdbdb::t_6307d912740b06 7,9,11-12,54,71,85
+examples/im/js/channel.js
+  s_5ef31ddd4bdbdb::t_8e627e2033a308 6,24,41,50
+examples/im/js/main.js
+  s_5ef31ddd4bdbdb::t_4399dab8eb98ff 2-4,309,368
+examples/im/js/reliable.js
+  s_5ef31ddd4bdbdb::t_5fb597cb287707 5,13
+examples/player/index.html
+  s_5ef31ddd4bdbdb::t_abaddd299ed93d 5,18,20-21,63,80,94,122,274
+examples/player/js/main.js
+  s_5ef31ddd4bdbdb::t_eb06a11ab19220 3-4,17,25
+examples/player/js/vod.js
+  s_5ef31ddd4bdbdb::t_35cf190c62e2f1 1,14,28
+examples/rtc/index.html
+  s_5ef31ddd4bdbdb::t_73dbf234133d42 5,19-20,62,79
+examples/rtc/js/main.js
+  s_5ef31ddd4bdbdb::t_35d2536de0e86f 1-3,10-11,18,47,109,485
+examples/rtc/speakers.js
+  s_5ef31ddd4bdbdb::t_55d0bed2078690 15,28
+examples/rtc/voice/index.html
+  s_5ef31ddd4bdbdb::t_93203b409d97a6 7,13
+src/events/events.eventdispatcher.js
+  s_5ef31ddd4bdbdb::t_a4b000bab8ca33 1-8,120,133,180
+src/events/events.js
+  s_5ef31ddd4bdbdb::t_6aa7ee8e5cc972 1,206-207
+src/famicom/famicom.input.js
+  s_5ef31ddd4bdbdb::t_42925a0ec31b70 1-2,353
+src/famicom/famicom.js
+  s_5ef31ddd4bdbdb::t_f6c65c7003aec1 1-2,4,198,1052-1055
+src/famicom/ui/components/components.button.js
+  s_5ef31ddd4bdbdb::t_c83cb3b5584fe4 1-3,6,60
+src/famicom/ui/components/components.input.js
+  s_5ef31ddd4bdbdb::t_8d1f4ca133b120 1-3,6,49
+src/famicom/ui/components/components.joystick.js
+  s_5ef31ddd4bdbdb::t_da601fa45091c5 1-3,6,103
+src/famicom/ui/components/components.js
+  s_5ef31ddd4bdbdb::t_435881f3fbc705 1-3
+src/famicom/ui/components/components.label.js
+  s_5ef31ddd4bdbdb::t_3bb169bc7adb74 1-3,5,62
+src/famicom/ui/components/components.panel.js
+  s_5ef31ddd4bdbdb::t_487ff989f2117c 1-2,4,7,86
+src/famicom/ui/components/components.settings.js
+  s_5ef31ddd4bdbdb::t_98664d0c5eab4e 1-3,6-7,263
+src/famicom/ui/components/components.toggle.js
+  s_5ef31ddd4bdbdb::t_f533822163394f 1-3,6,113
+src/famicom/ui/ui.controlbar.js
+  s_5ef31ddd4bdbdb::t_de4741c7723f7b 1-5,9,130
+src/famicom/ui/ui.dashboard.js
+  s_5ef31ddd4bdbdb::t_8ba4d950719cfb 1-3,6,109
+src/famicom/ui/ui.display.js
+  s_5ef31ddd4bdbdb::t_95a81baac83db2 1-2,4,9,150
+src/famicom/ui/ui.js
+  s_5ef31ddd4bdbdb::t_78b51e6d2850cb 1-3,5,13,1155-1156,1158
+src/im/im.calls.js
+  s_5ef31ddd4bdbdb::t_1163dd7a0c6dd4 1-2,395
+src/im/im.calls.media.js
+  s_5ef31ddd4bdbdb::t_46c2f196d2f1d6 1-2,24,71,76,78,82,118,122,127,186
+src/im/im.calls.protocol.js
+  s_5ef31ddd4bdbdb::t_f1c3d8f029e99b 1-2,113
+src/im/im.events.js
+  s_5ef31ddd4bdbdb::t_f580832c921d68 1-2,843
+src/im/im.history.js
+  s_5ef31ddd4bdbdb::t_a58adbaf844a52 1-2,206
+src/im/im.indexeddb.js
+  s_5ef31ddd4bdbdb::t_3b08eefbf47118 1-2,1199
+src/im/im.js
+  s_5ef31ddd4bdbdb::t_2622f66af7146e 1-3,265,1669-1672
+src/im/im.messaging.js
+  s_5ef31ddd4bdbdb::t_b09521beda1aee 1-2,484
+src/im/im.requesttable.js
+  s_5ef31ddd4bdbdb::t_47f9a443525bc3 1-2,150
+src/im/im.responder.js
+  s_5ef31ddd4bdbdb::t_229a4d2c18f788 1-2,16
+src/im/im.speakers.js
+  s_5ef31ddd4bdbdb::t_9eae70f1c7668b 1-2,237
+src/im/im.voice.js
+  s_5ef31ddd4bdbdb::t_9dc5c4bc7168d6 1,161-163
+src/im/message/message.codec.js
+  s_5ef31ddd4bdbdb::t_b2cce63b43a608 1-2,425
+src/im/message/message.protocol.js
+  s_5ef31ddd4bdbdb::t_c4b09539f57bf0 1-2,143
+src/im/message/message.schema.js
+  s_5ef31ddd4bdbdb::t_4767d1d708d894 1-2,202-203,514
+src/im/ui/components/components.avatar.js
+  s_5ef31ddd4bdbdb::t_c586b81cfe3034 1-3,5,84
+src/im/ui/components/components.button.js
+  s_5ef31ddd4bdbdb::t_d62b00744ef85b 1-3,6,60
+src/im/ui/components/components.composer.js
+  s_5ef31ddd4bdbdb::t_98e5187f52f07e 1-3,6,385
+src/im/ui/components/components.js
+  s_5ef31ddd4bdbdb::t_a21b723f2b8fe5 1-3
+src/im/ui/components/components.label.js
+  s_5ef31ddd4bdbdb::t_9a7078cfb96e2f 1-3,5,62
+src/im/ui/components/components.message.js
+  s_5ef31ddd4bdbdb::t_491425b50fdebc 1-3,5,114,203
+src/im/ui/components/components.messages.js
+  s_5ef31ddd4bdbdb::t_6c1a2056339249 1-3,5,123
+src/im/ui/components/components.panel.js
+  s_5ef31ddd4bdbdb::t_2c080d3aeaabff 1-2,4,7,86
+src/im/ui/components/components.settings.js
+  s_5ef31ddd4bdbdb::t_e4a6322184140c 1-3,5,51,116
+src/im/ui/components/components.tab.js
+  s_5ef31ddd4bdbdb::t_fd2e651087a4ad 1-3,6,150
+src/im/ui/components/components.voice.js
+  s_5ef31ddd4bdbdb::t_9433860cd500d6 1-2,41-42,70
+src/im/ui/ui.calls.js
+  s_5ef31ddd4bdbdb::t_ee5ed3d52fdf2a 1-2,7,226
+src/im/ui/ui.contacts.js
+  s_5ef31ddd4bdbdb::t_175b6685ad6506 1-3,6,130
+src/im/ui/ui.conversation.js
+  s_5ef31ddd4bdbdb::t_574b117dfc383f 1-2,4,607
+src/im/ui/ui.conversations.js
+  s_5ef31ddd4bdbdb::t_c705df17007e77 1-2,4,230
+src/im/ui/ui.dashboard.js
+  s_5ef31ddd4bdbdb::t_74490e9e156337 1-3,6,97
+src/im/ui/ui.history.js
+  s_5ef31ddd4bdbdb::t_677a54d5909a0a 1-2,35,108
+src/im/ui/ui.js
+  s_5ef31ddd4bdbdb::t_893d25e0b8f8f6 1-3,10,557-558,560
+src/im/ui/ui.reading.js
+  s_5ef31ddd4bdbdb::t_ec069fd760bf30 1-2,11,203
+src/im/ui/ui.subscriptions.js
+  s_5ef31ddd4bdbdb::t_4921ffb26e8c54 1-2,56
+src/im/ui/ui.views.js
+  s_5ef31ddd4bdbdb::t_6c24aa65c932d7 1-2,64
+src/io/io.fetch.js
+  s_5ef31ddd4bdbdb::t_78e9fc14f1e846 1-3,7,186
+src/io/io.js
+  s_5ef31ddd4bdbdb::t_3ed7e8d08cf2ca 1-2,74-76
+src/io/io.mozstream.js
+  s_5ef31ddd4bdbdb::t_83229aecdd9b01 1-4,8,185
+src/io/io.msstream.js
+  s_5ef31ddd4bdbdb::t_a08534ca82ef15 1-4,8,199
+src/io/io.websocket.js
+  s_5ef31ddd4bdbdb::t_0abbfcdfad3761 1-3,7,117
+src/io/io.xhr.js
+  s_5ef31ddd4bdbdb::t_7d5a7022d180ae 1-3,7,184
+src/jambukit.js
+  s_5ef31ddd4bdbdb::t_55308a96193c8b 1,5
+src/player/av/av.hevc.js
+  s_5ef31ddd4bdbdb::t_738626eaa8ced4 1-2,270,1004
+src/player/av/av.hevc.worker.js
+  s_5ef31ddd4bdbdb::t_544a53e036b34c 24
+src/player/av/av.js
+  s_5ef31ddd4bdbdb::t_8df1dc303485cd 1,86-87
+src/player/av/av.mediabuffer.js
+  s_5ef31ddd4bdbdb::t_ad177df93a1901 1,134-135
+src/player/av/av.yuv.js
+  s_5ef31ddd4bdbdb::t_160d022a56d56a 1,110-111
+src/player/av/codec/codec.aac.js
+  s_5ef31ddd4bdbdb::t_2ba4ae5b1167de 1-2,4,8,310
+src/player/av/codec/codec.avc.js
+  s_5ef31ddd4bdbdb::t_605df73b013c12 1-3,7,239
+src/player/av/codec/codec.avc.pps.js
+  s_5ef31ddd4bdbdb::t_f129f3a20ffd29 1-2,4,149
+src/player/av/codec/codec.avc.sps.js
+  s_5ef31ddd4bdbdb::t_b17853a5aa6848 1-2,4,501
+src/player/av/codec/codec.hevc.js
+  s_5ef31ddd4bdbdb::t_5d1cda6e782507 1-2,4,8,266
+src/player/av/codec/codec.js
+  s_5ef31ddd4bdbdb::t_033ad66cfe03ef 1-3,118
+src/player/av/codec/codec.opus.js
+  s_5ef31ddd4bdbdb::t_bce6a53f60f72b 1-2,6,112
+src/player/av/format/format.flv.js
+  s_5ef31ddd4bdbdb::t_9a49223ebed885 1-3,6,360
+src/player/av/format/format.fmp4.js
+  s_5ef31ddd4bdbdb::t_c3c03ab2284d5c 1-3,6,547,848
+src/player/av/format/format.fmp4.samples.js
+  s_5ef31ddd4bdbdb::t_318daec29e40f4 1-2,441
+src/player/av/format/format.js
+  s_5ef31ddd4bdbdb::t_8c74bc1835459c 1-3,7,170
+src/player/module/module.dash.js
+  s_5ef31ddd4bdbdb::t_1da8219635a6cd 1-3,197
+src/player/module/module.flv.js
+  s_5ef31ddd4bdbdb::t_6cc996355fa5c0 1-2,5-7,15,17,24,656,1342
+src/player/module/module.fmp4.js
+  s_5ef31ddd4bdbdb::t_e798c3e294eba6 1-2,5-7,14-15,17,650,1052
+src/player/module/module.js
+  s_5ef31ddd4bdbdb::t_e9387b3d024f62 1-2,18,25-27
+src/player/module/module.rtc.js
+  s_5ef31ddd4bdbdb::t_dd469c85cc189e 1-5,13,84,395
+src/player/module/module.src.js
+  s_5ef31ddd4bdbdb::t_542ec26d084284 1-5,9,580
+src/player/player.controller.js
+  s_5ef31ddd4bdbdb::t_3b652a3ad81816 1-3,9,189-190,354
+src/player/player.js
+  s_5ef31ddd4bdbdb::t_8f4048948a2bb9 1-3,191-194
+src/player/player.model.js
+  s_5ef31ddd4bdbdb::t_b75cab6dafd393 1-3,87
+src/player/player.program.js
+  s_5ef31ddd4bdbdb::t_ac4df1851cb2fb 1-3,27,34,109,134
+src/player/player.view.js
+  s_5ef31ddd4bdbdb::t_71242773d7d9b2 1-3,8-9,86,259
+src/player/ui/components/components.button.js
+  s_5ef31ddd4bdbdb::t_e16444806ebbe8 1-3,6,62
+src/player/ui/components/components.js
+  s_5ef31ddd4bdbdb::t_080f3cb35795cd 1-3
+src/player/ui/components/components.label.js
+  s_5ef31ddd4bdbdb::t_0abd3436710374 1-3,5,62
+src/player/ui/components/components.panel.js
+  s_5ef31ddd4bdbdb::t_9b95dea1e2f16e 1-2,4,7,86
+src/player/ui/components/components.select.js
+  s_5ef31ddd4bdbdb::t_f7587766171db6 1-3,7,65
+src/player/ui/components/components.settings.js
+  s_5ef31ddd4bdbdb::t_6439c2a1a7fb55 1-3,5-6,117
+src/player/ui/components/components.slider.js
+  s_5ef31ddd4bdbdb::t_d4958d91d696f7 1-3,5,9,193
+src/player/ui/components/components.toggle.js
+  s_5ef31ddd4bdbdb::t_5ed81e9a3b2c7d 1-3,6,118
+src/player/ui/ui.ad.js
+  s_5ef31ddd4bdbdb::t_1f3723ee4d90ae 1-3,5,71
+src/player/ui/ui.chat.js
+  s_5ef31ddd4bdbdb::t_f69e3761acecde 1-3,5,12,14,45,278
+src/player/ui/ui.comments.js
+  s_5ef31ddd4bdbdb::t_acf9b9f0f4008d 1-2,4,7,97
+src/player/ui/ui.contextmenu.js
+  s_5ef31ddd4bdbdb::t_7d4af9ff27c8d6 1-3,6,38,222
+src/player/ui/ui.controlbar.js
+  s_5ef31ddd4bdbdb::t_954224eae0d9f0 1-5,9,161
+src/player/ui/ui.dashboard.js
+  s_5ef31ddd4bdbdb::t_c2b7f1c0bb5046 1-3,6,201
+src/player/ui/ui.display.js
+  s_5ef31ddd4bdbdb::t_20fccd5862a803 1-3,7,139
+src/player/ui/ui.js
+  s_5ef31ddd4bdbdb::t_03e0d0e1394667 1-4,7,17,1178-1179,1181
+src/player/ui/ui.logo.js
+  s_5ef31ddd4bdbdb::t_eefd4058f5e0db 1-3,5,107
+src/player/ui/ui.playlist.js
+  s_5ef31ddd4bdbdb::t_0359908db46660 1-3,7,217
+src/player/ui/ui.poster.js
+  s_5ef31ddd4bdbdb::t_34869fde112365 1-2,4,6,96
+src/rtc/rtc.audiometer.js
+  s_5ef31ddd4bdbdb::t_5cabcca5d1f7d5 1-2,198
+src/rtc/rtc.audiomixer.js
+  s_5ef31ddd4bdbdb::t_9adc686cf08b54 1-3,6,54
+src/rtc/rtc.beauty.js
+  s_5ef31ddd4bdbdb::t_fb8deabcc09d39 1-3,7,304
+src/rtc/rtc.beauty.shader.js
+  s_5ef31ddd4bdbdb::t_f2efa62d718e6f 1-2,227
+src/rtc/rtc.constraints.js
+  s_5ef31ddd4bdbdb::t_cf27efa7e9deba 1-2,152
+src/rtc/rtc.encodings.js
+  s_5ef31ddd4bdbdb::t_94ec6d4a81656f 1-3,102
+src/rtc/rtc.js
+  s_5ef31ddd4bdbdb::t_f927b93cffecdb 1-2,4,452-455
+src/rtc/rtc.mixer.js
+  s_5ef31ddd4bdbdb::t_d7ef816614e74d 1-2,14
+src/rtc/rtc.netstream.js
+  s_5ef31ddd4bdbdb::t_42520d8721acc3 1-2,5,12,783,1541,1981
+src/rtc/rtc.participation.js
+  s_5ef31ddd4bdbdb::t_3b5932ec3fda66 1-2,64,133,493,567,737
+src/rtc/rtc.stats.js
+  s_5ef31ddd4bdbdb::t_03b4614c9e7d4f 1-2,108
+src/rtc/rtc.videomixer.js
+  s_5ef31ddd4bdbdb::t_452cb7c635cc76 1-3,7,180
+src/rtc/ui/components/components.button.js
+  s_5ef31ddd4bdbdb::t_4e3c8648e864bf 1-3,6,62
+src/rtc/ui/components/components.js
+  s_5ef31ddd4bdbdb::t_8e917fb834d207 1-3
+src/rtc/ui/components/components.label.js
+  s_5ef31ddd4bdbdb::t_e2cf7234a08637 1-3,5,66
+src/rtc/ui/components/components.panel.js
+  s_5ef31ddd4bdbdb::t_6f4986ecc9cd28 1-2,4,7,86
+src/rtc/ui/components/components.settings.js
+  s_5ef31ddd4bdbdb::t_d94a3095f28cb8 1-4,277
+src/rtc/ui/components/components.toggle.js
+  s_5ef31ddd4bdbdb::t_681a5cea0fb031 1-3,6,116
+src/rtc/ui/ui.controlbar.js
+  s_5ef31ddd4bdbdb::t_f5590fa9f28d5c 1-3,6,137
+src/rtc/ui/ui.dashboard.js
+  s_5ef31ddd4bdbdb::t_6afede1dc64a0d 1-3,6,204
+src/rtc/ui/ui.display.js
+  s_5ef31ddd4bdbdb::t_c07ae326e82059 1-3,7,139
+src/rtc/ui/ui.js
+  s_5ef31ddd4bdbdb::t_c3fc5c3d731a10 1-2,4-5,12,1735-1736,1738
+src/rtc/ui/ui.poster.js
+  s_5ef31ddd4bdbdb::t_2ee508497685c3 1-2,4,6,96
+src/rtc/ui/ui.userlist.js
+  s_5ef31ddd4bdbdb::t_ae83198dae8257 1-3,5,12,210
+src/utils/mpd/mpd.js
+  s_5ef31ddd4bdbdb::t_7a05ed9cd7767d 1-2,376
+src/utils/mpd/mpd.manifest.js
+  s_5ef31ddd4bdbdb::t_d0bd1b2e8638ce 1-2,131
+src/utils/mpd/mpd.matchers.datetime.js
+  s_5ef31ddd4bdbdb::t_178d4718b13c30 1-2,49
+src/utils/mpd/mpd.matchers.duration.js
+  s_5ef31ddd4bdbdb::t_ef64746bb69190 1-2,55
+src/utils/mpd/mpd.matchers.js
+  s_5ef31ddd4bdbdb::t_7a6f11982456d1 1-2,5
+src/utils/mpd/mpd.matchers.numeric.js
+  s_5ef31ddd4bdbdb::t_c14749f62c794b 1-2,24
+src/utils/mpd/mpd.matchers.string.js
+  s_5ef31ddd4bdbdb::t_8b40db2156b076 1-2,62
+src/utils/utils.amf.js
+  s_5ef31ddd4bdbdb::t_c885216cb3b420 1-2,467
+src/utils/utils.bitstream.js
+  s_5ef31ddd4bdbdb::t_882c82fde11347 1-2,88
+src/utils/utils.browser.js
+  s_5ef31ddd4bdbdb::t_5ba9f5f4b198e7 1,334-337
+src/utils/utils.controlmenu.js
+  s_5ef31ddd4bdbdb::t_09391e8cda2885 1-2,84
+src/utils/utils.crypt.js
+  s_5ef31ddd4bdbdb::t_672c08ef1c22d4 1-2,167
+src/utils/utils.css.js
+  s_5ef31ddd4bdbdb::t_3aece746130aeb 1-2,69
+src/utils/utils.endian.js
+  s_5ef31ddd4bdbdb::t_cc2a28fad66849 1-2,39
+src/utils/utils.filesaver.js
+  s_5ef31ddd4bdbdb::t_389929ad1a3892 1-3,57
+src/utils/utils.golomb.js
+  s_5ef31ddd4bdbdb::t_9ad8af5faa51bc 1-2,59
+src/utils/utils.icerecovery.js
+  s_5ef31ddd4bdbdb::t_dc6615d0e7335e 116
+src/utils/utils.js
+  s_5ef31ddd4bdbdb::t_ba30099ac4fa79 1,22,293,326-327
+src/utils/utils.logger.js
+  s_5ef31ddd4bdbdb::t_beb90142317c6e 1-5,65,68,78,182
+src/utils/utils.mediacontrols.js
+  s_5ef31ddd4bdbdb::t_a1ab78d5c31a86 1-2,282
+src/utils/utils.mediarequest.js
+  s_5ef31ddd4bdbdb::t_7984b65a372656 1,151-152
+src/utils/utils.playbacksession.js
+  s_5ef31ddd4bdbdb::t_72c457a5867bfc 1-2,158-159
+src/utils/utils.quality.js
+  s_5ef31ddd4bdbdb::t_fd765a41bf828f 1,343-345
+src/utils/utils.routing.js
+  s_5ef31ddd4bdbdb::t_9d52cde58ce223 1-2,472
+src/utils/utils.settings.js
+  s_5ef31ddd4bdbdb::t_0da6e1cfeaa819 1-4,15,17,20,35,41,72,178,197,200,231
+src/utils/utils.settingspanel.js
+  s_5ef31ddd4bdbdb::t_b527ee97087740 1-2,44,111,216,236,324,332,347,371-372
+src/utils/utils.skin.js
+  s_5ef31ddd4bdbdb::t_3c913527073946 1,3,17
+src/utils/utils.streamsaver.js
+  s_5ef31ddd4bdbdb::t_d08d3b1c5326d9 1-3,417
+src/utils/utils.timer.js
+  s_5ef31ddd4bdbdb::t_f62846b8dddd55 1-3,65
+src/utils/utils.url.js
+  s_5ef31ddd4bdbdb::t_135762b460a28f 1-2,61
+src/utils/utils.vod.js
+  s_5ef31ddd4bdbdb::t_87a3ee01c582a8 1,389-390
+src/utils/utils.xml2json.js
+  s_5ef31ddd4bdbdb::t_77d618274906ad 1-2,155
+test/famicom.ice.html
+  s_5ef31ddd4bdbdb::t_4c3e52582625f1 1
+test/famicom.ice.js
+  s_5ef31ddd4bdbdb::t_ca8dd7a75c9eb0 43
+test/famicom.input.html
+  s_5ef31ddd4bdbdb::t_9ac7314f7ad230 1
+test/famicom.input.js
+  s_5ef31ddd4bdbdb::t_36b2d9107db565 2,11,47
+test/im.conversation.html
+  s_5ef31ddd4bdbdb::t_d1bc4a0bfed533 2-3
+test/im.conversation.js
+  s_5ef31ddd4bdbdb::t_812f4547397e1d 19,24-26,65
+test/im.permissions.html
+  s_5ef31ddd4bdbdb::t_5e4551ce70e335 1
+test/im.permissions.js
+  s_5ef31ddd4bdbdb::t_c4e132f0bf86d3 4,12,21
+test/im.receipts.html
+  s_5ef31ddd4bdbdb::t_23693f6f494db8 1
+test/im.receipts.js
+  s_5ef31ddd4bdbdb::t_adc0b765551a63 5,9,14,30
+test/player.segmented.html
+  s_5ef31ddd4bdbdb::t_b59d21553f0380 1
+test/player.segmented.js
+  s_5ef31ddd4bdbdb::t_54542a60282647 17,22-24,38
+test/rtc.ice-recovery.cjs
+  s_5ef31ddd4bdbdb::t_088933c77883e1 1,55,125
+test/rtc.participation.cjs
+  s_5ef31ddd4bdbdb::t_910363c2d24368 16,27
+test/rtc.renegotiation.html
+  s_5ef31ddd4bdbdb::t_04dbbf8d58c002 5
+test/rtc.renegotiation.js
+  s_5ef31ddd4bdbdb::t_74678737ec3fa8 32,58,71,76
+test/utils.quality.html
+  s_5ef31ddd4bdbdb::t_fece813f7819d1 1
+test/utils.quality.js
+  s_5ef31ddd4bdbdb::t_e69ca66959ac60 2
+test/utils.settingspanel.html
+  s_5ef31ddd4bdbdb::t_68977dac3c80d3 1
+test/utils.settingspanel.js
+  s_5ef31ddd4bdbdb::t_ec39392efe9ad2 17-18
+wasm/hevc/README.md
+  s_5ef31ddd4bdbdb::t_91612146e478a7 3,7-15,82
+wasm/hevc/build.sh
+  s_5ef31ddd4bdbdb::t_86fa0adfae3c62 58,78,82,85,90
+wasm/hevc/dist/jambukit.hevc.scalar.mjs
+  s_5ef31ddd4bdbdb::t_3de7b01d3d712e 2,9,16
+wasm/hevc/dist/jambukit.hevc.simd.mjs
+  s_5ef31ddd4bdbdb::t_19eb33025df4fb 2,9,16
+wasm/hevc/dist/manifest.json
+  s_5ef31ddd4bdbdb::t_5e6d0ceb5383b0 15-17,19,23-25,27
+wasm/hevc/test/boundaries.mjs
+  s_5ef31ddd4bdbdb::t_305f20b5756228 11,25,73,76
+wasm/hevc/test/browser.worker.mjs
+  s_5ef31ddd4bdbdb::t_e5bac16426d6d3 2-3
+wasm/hevc/test/decoder.mjs
+  s_5ef31ddd4bdbdb::t_ff7169936eb9dc 9-10
+wasm/hevc/test/playback.mjs
+  s_5ef31ddd4bdbdb::t_061aa741e9129b 12,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "7d40c96c63120273bab361d8f703115a9fb66a61",
+  "prompts": {},
+  "sessions": {
+    "s_5ef31ddd4bdbdb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d0ad-005f-7fb0-91e1-f201fa542de4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Spencer <670292548@qq.com>"
+    }
+  }
+}
